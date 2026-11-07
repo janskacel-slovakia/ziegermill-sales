@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import type { DesignStatus } from '@/app/lib/design';
 import { createClient } from '@supabase/supabase-js';
 
 export type Role = 'admin' | 'agent' | 'architect';
@@ -12,6 +13,8 @@ export type Unit = {
   total_area: number | null; area_with_podium: number | null; orientation: string; price: number; price_per_m2: number;
   status: string; is_public: boolean; description: string | null; walkthrough_url: string | null; sort_order: number | null;
   price_list: string | null; updated_at: string; deals: DealRef[];
+  design: { status: DesignStatus; note: string | null; updated_by?: string | null; updated_at?: string };
+  review: { n: number; title: string; status: 'open' | 'answered' | 'agreed' | 'done'; important: boolean }[];
 };
 export type DealRef = { id: string; unit_id: string; stage: Stage; deal_customers?: { customers: Customer }[] };
 export type Parking = {

@@ -109,6 +109,12 @@ in `.claude\settings.json` as `{"permissions": {"additionalDirectories": ["C:\\U
     - Settings: the server-only table `crm_settings` (`admin_only` rows hidden from agents), edited under Prehľad →
       Nastavenia. Migration `20261009170000_crm_dashboard.sql`.
   - Everything is logged in `activity_log`. Birth numbers and IBANs are logged as changed without their values.
+  - Design status per unit (7 Nov 2026, Jano: "status which I can select in drop down ... it should also be in studio"), apart from
+    the sales status: Nepreverené → Čaká na architekta → Pôdorys na úpravu → Pripravené na predaj → Klientske zmeny → Pripravené
+    na realizáciu (`app/lib/design.ts`), plus a note. Server-only table `unit_design` (migration `20261107120000_unit_design_status.sql`,
+    seeded from the architect's first round). Jednotky: a "Projekt" drop-down (admin; agents see a badge) and filter, and for the
+    admin the open review points naming the unit (`unitIdsIn` reads review_points.unit). The Studio reads / sets it through
+    `/api/studio/design` (Bearer REVIEW_SYNC_KEY; flat ids a14 / byt01); its drop-down is walks-engine's (asked 7 Nov).
   - Look (9 Oct, Jano: "everywhere use Zieger Mill branding"):
     - Google Sans via `next/font/google` in `app/admin/layout.tsx`.
     - Brand colours as Tailwind tokens in `globals.css` (`zm-orange`, `zm-blue`, `zm-accent`, `zm-dark`,
@@ -175,6 +181,10 @@ in `.claude\settings.json` as `{"permissions": {"additionalDirectories": ["C:\\U
       It ends with a "Všeobecné pripomienky" page.
     - The published walkthroughs got a page-only update so `?nv=` works: `_architect\page_update.py` stages it, then
       Jano runs `r2publish.py --src`.
+  - 29 Oct: the sync goes to the Cloudflare Worker, https://ziegermill-sales.real-estate-teaser.workers.dev
+    (`REVIEW_SITE` in `flats\.review.env`). Its secrets `SUPABASE_SERVICE_ROLE_KEY` and `REVIEW_SYNC_KEY` were set by Jano.
+    The script sends its own User-Agent (`zm-review-sync/1.0`), because Cloudflare answers Python's default with error 1010.
+    Vercel's automatic bot check had blocked this computer after a polling loop, so don't poll the site in a loop.
   - Tested 19 Oct with temporary users (zz-test-review-admin, zz-test-architect): now blocked, their messages hidden.
     To delete: `supabase/run_cleanup_review_test.sql`.
 - `/api/units` is the public JSON of the units: `id, name, unit_type, floor_number, rooms, interior_area, exterior_area,
@@ -685,6 +695,22 @@ Running things:
     - Anything added to the layout draws its own random numbers, so the existing trees, cars, people and swap slots
       keep their places. The extension's 7 street trees use `Random(1201)`, its bed plants `Random(1202 + bed)`.
     - A far block that reaches the street is cut back after its random draws.
+    - Street kit (4 Nov, Jano: BlendKit's "Realistic Unmodified Street Floor" on our sidewalks and kerbs, "reversible without
+      errors"; then "switch - yes"): `extsurround.STREET_KIT` (on; `ZM_STREET_KIT=0` gives the old street, identical to the vertex;
+      old script `flats\_bak\extsurround_1103_before_streetkit.py`).
+      - From x −36 to 132 the south street is clean straight bands, fitted to `Plan.section` (`_kit_lines`, a knot every 10 m), instead
+        of the traced pieces (`_kit_bands`). North to south:
+        - the road kerb: separate stones, 1 m × 15 cm on edge, 15 cm over the road, rounded on the road side;
+        - a lawn strip;
+        - the cycle path between 10 cm edge stones, in green-dyed `clean_asphalt`;
+        - a lawn strip;
+        - the sidewalk between 10 cm edge stones.
+      - The pavers are the model's Poly Haven sets (CC0, in `Library\assets\tex`): `patterned_brick_floor_03`, with its height map as
+        the bump (`_relief`), and `concrete_layers_02` as kerb stone. The model's own geometry (a bent slab) is not used.
+      - The lawn strips are `M_Grass`, so the bake's `lawn_split` gives them the lawn carpet.
+      - Trees, lamps, cars and people are still placed from `Plan.section`; the street tree row stays off (`street_by_layer`).
+      - Compass's model has no street along our south side: its ground ends at x ≈ −30.
+      - Checked with a CPU dry run of the walk bake.
   - The invented neighbours are gone (17 Oct, Jano: "replace the 3D walk's invented neighbours with the real planned
     buildings").
     - extsurround no longer builds the block across the street, the glass tower, the brick block or the background
@@ -1115,6 +1141,74 @@ Running things:
     (the legend's "Denný pohľad") for the day; `?hybrid=1` alone (the Studio's Live tab) stays day; selector_pano.mjs asks for
     `night=0|1` explicitly. The interiors load on the website too ("why I can't see the interior furnishings in web?" - they had
     been local-only since 16 Oct); `?interiors=0` turns them off. interiors.glb re-exported 28 Oct (1.85 MB, ~120k triangles).
+  - 29 Oct (Jano: "turn off light pointing from camera to the building ... rely only on floodlights from below. It creates
+    unrealistic shadows"; "why still I don't see the latest 3D model of exterior in 3D selector?"):
+    - Evening: no light over the viewer's shoulder (sun 0, no shadow map). The hemi, the floodlights, the rooms and the lamps only.
+      The far city keeps its moonlight (fSun), so its far picture still matches.
+    - The Exterior's layers as they are now: Compass's Nová Matadorka (`mtd`) replaces OXIO / Accord / Matadorka Living.
+      selector_city.py copies a layer's `<name>_web.glb` (9.7 MB) and puts its trees_from (trees, fairy lights, lamp heads) into
+      layers.json as `extras`. The page then adds the layer's trees (`addLayerTrees`) and, at night, its lights as glow points.
+      Its `project_cut` hides our own model (building.glb, the bake's exterior.glb) inside those outlines.
+    - The city's lit windows now come from citytiles' `cityLit` (1.2 at night); the page's own window shaders are gone.
+    - The tree kit's xbb2d6151 / x7dbc5c1a leaves have opacity 3 (white when blended): cut out by alpha in the page. At night the
+      kit's models are darkened (TREE_NIGHT 0.5), and lamp light on them is capped (TREE_LAMP 0.1).
+    - The interiors mask's varying is `vUmW` (`vCutW` clashed with citytiles' layerEdits).
+    - `AMB` 1.0 for a sunless bake (1.6 stays for the old even-sky one).
+    - 30 Oct: building.glb rebuilt (build_selector.py; 1.39 MB, exterior note 24's smooth grass). The 16 Oct copy is in that
+      session's scratchpad (bak_sel16oct). It goes up with the next "3D selector" upload.
+    - 31 Oct (Jano: "remove option to switch to day and also remove spolocne priestory button and explanation legend"): the page
+      has no legend, no day / evening link and no "Spoločné priestory" button under the logo. `?night=0` (day) and `?demo=1`
+      still work by URL (Studio, tests); the card's "Chodba pred bytom" link stays.
+    - 31 Oct (Jano: "Can't we make it automatic that 3D selector will always show the most recent Exterior?"):
+      `flats\selector_build.py` rebuilds `_export\selector` part by part when its sources are newer (model = build_selector.py,
+      page, walks.json, interiors, city = selector_city.py); `check` prints the stale parts as JSON. The common Studio is to call
+      it (hooks.py) outside bakes. Since 5 Nov also `surround` (Jano: "why 3D selector still has separate model from Exterior?"):
+      surround.glb is made again when extsurround.py, ext_surround_export.py, plan_streets.json, the exterior swaps or the
+      street libraries are newer, or after a model rebuild. Before, only an exterior swap re-made it.
+    - 6 Nov (Jano: "why make a copy of Exterior model? ... Optimize only when uploading to website, but not in studio yet"): in the
+      Studio the page reads the Exterior's live sources (`/walk/city/view.json`, `/walk/city/layers.json` with the full layer models
+      and their extras, `/studio/citytiles.js`; no far panorama). On 3d.ziegermill.sk (or with `?live=0`) it reads the `city\` web
+      copy. `selector_build.py ... studio` leaves out the city part; hooks.py `model_build` (the Studio's idle build) uses it, while
+      the upload still builds the copy first.
+    - 31 Oct (Jano chose "Newest model, unbaked light"): the page uses an Exterior bake only when its `source_time` is not older
+      than `model_time` in flats_geom.json (build_selector.py writes it = building.glb's time). Otherwise it draws building.glb
+      in its live light until the next Exterior bake. `?bake=` still forces one. The evening (default) never used the bake.
+    - 31 Oct (exterior note 41, Jano: "can you make their windows glossy same as ours?"): the page calls citytiles'
+      `C.setGlassEnv(skyEnv(), 0.85 | 0.6 evening, 1)`, so the layers' glass (MTD ...) reflects the same sky as our glass.
+    - 1 Nov (Jano: "A05 has incorrect polygon selector shape and incorrect floor plan. it's missing one room"): the tender gives A05
+      room 2.04 across a load-bearing wall, so `_stage28\dxf_flats.py`'s grouping (walls < 0.22 m) missed it. Its `EXTRA`
+      {(floor, unit): [room no]} adds such rooms (only within 0.5 m of the unit: the corridor has a 2.04 too). A05 = 55.9 m².
+      The marketing plans ("Make plan") had been broken since the engine move: `_marketing\plancfg.py` / `dxfdoors.py` now find
+      the engine's dxfrooms and carry PLANS; make_plan.py needs pymupdf (bakepanel now starts it with Python 3.14). Then
+      `python selector_plans.py` (card plans) and `python selector_build.py`.
+    - 5 Nov (Jano: "the street lights are just yellow circles but they don't light almost anything"): at night every lamp head
+      (layers' extras.lamps, surround.json) throws a warm pool on what lies under it. `lampPools` / `streetLit` in the page: one
+      top-down light map (0.5 m texels, E = h / sqrt(h² + r²) out to 3.2 h, a wide street-luminaire pattern), added to every lit
+      material as albedo × colour × E (walls partly, nothing above the head); no real lights. `?lampk=` strength (2.0), `?lamps=0`
+      off. The Exterior has the same (walks-engine `studio\lamppools.js`, commit 5186295).
+      - Later (Jano: "I don't see the bulbs alight"; then "shouldn't the street lamp model have metal discs on top of them? ... The
+        light doesn't seem to correspond with the design of the lamp"): only the diffuser glows (`lampLenses`, attribute `aLens`).
+        Where a head has white faces (Compass's lamps) those; where it is one colour (the swapped post lamp bkx_bcefc510c220, all
+        grey in the roads layer: frosted cone, then a 7 cm black disc cap) the side faces 0.08–0.45 m below the head's top. The cap
+        never glows. `lampHeads`: a core (0.22 m, ≥ 3.5 px, pulled 0.2 m towards the eye) at the diffuser's middle and a halo
+        (2.2 m, ≥ 10 px, lower half only) from its top, so nothing shows above the cap. Sent to walks-engine for the Exterior.
+      - 6 Nov: one copy with the Exterior. The page imports the engine's `lamppools.js` (`/studio/` in the Studio, else
+        `city\lamppools.js`, which selector_city.py copies like citytiles.js) and only wires it in (`streetLit` / `lampPools` /
+        `lampLenses` / `lampHeads` are thin wrappers; level 1 at night). Jano, 6 Nov: the whole glass glows, the cap's underside
+        too ("It should light up the whole cone from inside, the top disk from the bottom side").
+      - Jano: "and what is this glow?" (a blown-out strip north of hall B): mtd's `extras.lamps` lists 9 of its 3.1 m site lamps
+        twice, and they stand 5–6 m apart. Lamps within 0.5 m are merged (`dedupLamps`, lampPools), and the summed E goes through
+        a soft knee to at most 1.25 (`lpKnee`, `LP_CAP`), so overlapping pools level off just above one lamp's light.
+  - The stair / lift core (6 Nov, Jano: "where I expect the lifts there is opening to the side of the flats. And also on each floor
+    there should be door to the hall with flat entrances"):
+    - The night mask's "shell box within 2 m of the outline" covered the core for flats beside it, so its walls were cut away and the
+      lit flats showed through. Past a flat's outline the mask now counts only the ground under the flat's own level faces in
+      interiors.glb (`floorCover`, one cell in); A32's gallery over the corridor still counts.
+    - The IFC has no front wall to the two lift shafts (IFC x 12.0–14.0, y 13.0–16.9; their door frames are the "HYDRANT" proxies).
+      zm_master `shell()` adds it (lobby face x 14.12, 1.NP floor to the 6.NP ceiling) with two closed steel doors at every stop
+      (`LIFT_STOPS_IFC`; `ZM_LIFT_FRONT=0` without). The Exterior's bake gets it at its next bake.
+    - build_selector.py keeps the lobby's doors to the corridors (D14 1.NP/2.NP, D21 3.NP–6.NP) whole; no ray from outside
+      reached them.
   - Interiors behind the lit windows (16 Oct, Jano: "real interiors, only much simpler ... stairs, mezzanines, furniture roughly
     visible"):
     - Source: walks-studio's `interiors_export.py` → `_export\selector\interiors.glb`. That's 37 flats, one node per flat
@@ -1271,6 +1365,11 @@ Running things:
     - Hall B's roof is anthracite (`roof_zinc`).
     - Lines and solar road studs on the 24 outdoor spaces E01–E24.
     - Grass fills the ~26 m² of holes in the ground.
+    - 31 Oct (Jano: "yes" to trimming our lawn to its real outline): `clip_to_plot()` cuts SiteTerrain and GroundFill to our plot,
+      `_ref\site_plot.json` = the red dashed "hranica riešeného územia" of the tender's `ASR\PDF\zastavovacia situácia.pdf`, taken
+      as vectors and placed by the buildings' outlines at 1:200 (~0.5 m). The old SketchUp terrain's wedges (over the north street,
+      under Accord's block east of the A–B junction, past hall B's east end) are gone; the plot line there runs down to hall B's
+      north face, so that strip is Accord's.
     - The lines, studs and fills come from `flats\site_marks.py` → `_ref\site_marks.json` (a 0.25 m raster of the
       model's own surfaces; the parking from `C:\ZM-WEB\supabase\seed\parking.sql`, the site plan placed on the IFC
       parking strips). `site()` adds them as `SiteMarks` and `GroundFill`. Rerun `site_marks.py` when the site changes.
