@@ -64,8 +64,16 @@ export default function ReviewPage() {
       const want = Number(new URLSearchParams(location.search).get('p'));
       const p = d.points.find(x => x.n === want);
       let pl = ''; try { pl = localStorage.getItem('review.plan') || ''; } catch {}
-      const plans = new Set([...d.sheets.pages.map(x => x.plan), ...(d.points.some(q => q.plan === GENERAL) ? [GENERAL] : [])]);
-      setPlan(p ? p.plan : plans.has(pl) ? pl : (d.sheets.pages.find(x => d.points.some(q => q.plan === x.plan))?.plan || d.sheets.pages[0]?.plan || ''));
+      // 8 Nov 2026, Jano: the architect opens on the orange ones, those waiting for his response. Nothing waiting, or a link to a
+      // point that isn't orange: everything, so the page is never empty and the linked pin shows.
+      const waiting = d.points.filter(q => q.status === 'open');
+      const inbox = d.me.role === 'architect' && waiting.length > 0 && (!p || p.status === 'open');
+      setFilter(inbox ? 'open' : 'all');
+      const candidates = inbox ? waiting : d.points;
+      const plans = new Set([...d.sheets.pages.map(x => x.plan), ...(candidates.some(q => q.plan === GENERAL) ? [GENERAL] : [])]);
+      const first = d.sheets.pages.find(x => candidates.some(q => q.plan === x.plan))?.plan || (candidates.some(q => q.plan === GENERAL) ? GENERAL : '') || d.sheets.pages[0]?.plan || '';
+      const remembered = plans.has(pl) && (pl === GENERAL || !inbox || candidates.some(q => q.plan === pl));
+      setPlan(p ? p.plan : remembered ? pl : first);
       if (p) setSel(p.id);
     };
     start();
@@ -80,13 +88,14 @@ export default function ReviewPage() {
   }, [state, load]);
 
   const page = pages.find(p => p.plan === plan) || null;
-  const shown = useMemo(() => points.filter(p => (filter === 'all' || p.status === filter) && (!onlyImp || p.important)), [points, filter, onlyImp]);
+  const shown = useMemo(() => points.filter(p => p.id === sel || ((filter === 'all' || p.status === filter) && (!onlyImp || p.important))), [points, filter, onlyImp, sel]);
   const point = points.find(p => p.id === sel) || null;
   const counts = useMemo(() => {
-    const c: Record<string, { all: number; open: number }> = {};
-    for (const p of points) { c[p.plan] ??= { all: 0, open: 0 }; c[p.plan].all++; if (p.status === 'open') c[p.plan].open++; }
+    const c: Record<string, { all: number; open: number; shown: number }> = {};
+    for (const p of points) { c[p.plan] ??= { all: 0, open: 0, shown: 0 }; c[p.plan].all++; if (p.status === 'open') c[p.plan].open++; }
+    for (const p of shown) c[p.plan].shown++;
     return c;
-  }, [points]);
+  }, [points, shown]);
   const pick = (p: Point) => { setPlan(p.plan); setSel(p.id); history.replaceState(null, '', `?p=${p.n}`); };
   const close = () => { setSel(null); history.replaceState(null, '', location.pathname); };
 
@@ -112,7 +121,7 @@ export default function ReviewPage() {
           {(['all', 'open', 'answered', 'agreed', 'done'] as const).map(f => (
             <button key={f} onClick={() => setFilter(f)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider ${filter === f ? 'bg-zm-orange text-zm-ink' : 'text-zm-neutral hover:bg-white/10'}`}>
-              {f === 'all' ? `Všetky ${points.length}` : `${ST[f].short} ${points.filter(p => p.status === f).length}`}
+              {f === 'all' ? `Všetky ${points.length}` : `${f === 'open' && me?.role === 'architect' ? 'Čakajú na vás' : ST[f].short} ${points.filter(p => p.status === f).length}`}
             </button>
           ))}
           {points.some(p => p.important) && (
@@ -132,14 +141,14 @@ export default function ReviewPage() {
       <nav className="bg-white border-b border-zm-line px-2 sm:px-4 py-1.5 flex gap-1 overflow-x-auto shrink-0 z-10" aria-label="Pôdorysy">
         {pages.map(p => (
           <button key={p.plan} onClick={() => setPlan(p.plan)} title={p.name}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${plan === p.plan ? 'bg-zm-blue text-white' : 'text-zm-dark hover:bg-zm-paper'} ${counts[p.plan] ? '' : 'opacity-50'}`}>
-            {PLAN_LABEL(p.plan)}{counts[p.plan] && <span className={`ml-1.5 px-1.5 rounded-full text-[10px] ${counts[p.plan].open ? 'bg-zm-orange text-zm-ink' : 'bg-zm-neutral text-zm-dark'}`}>{counts[p.plan].all}</span>}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${plan === p.plan ? 'bg-zm-blue text-white' : 'text-zm-dark hover:bg-zm-paper'} ${counts[p.plan]?.shown ? '' : 'opacity-50'}`}>
+            {PLAN_LABEL(p.plan)}{counts[p.plan]?.shown > 0 && <span className={`ml-1.5 px-1.5 rounded-full text-[10px] ${counts[p.plan].open ? 'bg-zm-orange text-zm-ink' : 'bg-zm-neutral text-zm-dark'}`}>{counts[p.plan].shown}</span>}
           </button>
         ))}
         {counts[GENERAL] && (
           <button onClick={() => setPlan(GENERAL)} title="Pripomienky bez miesta vo výkrese"
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${plan === GENERAL ? 'bg-zm-blue text-white' : 'text-zm-dark hover:bg-zm-paper'}`}>
-            Všeobecné<span className={`ml-1.5 px-1.5 rounded-full text-[10px] ${counts[GENERAL].open ? 'bg-zm-orange text-zm-ink' : 'bg-zm-neutral text-zm-dark'}`}>{counts[GENERAL].all}</span>
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${plan === GENERAL ? 'bg-zm-blue text-white' : 'text-zm-dark hover:bg-zm-paper'} ${counts[GENERAL].shown ? '' : 'opacity-50'}`}>
+            Všeobecné{counts[GENERAL].shown > 0 && <span className={`ml-1.5 px-1.5 rounded-full text-[10px] ${counts[GENERAL].open ? 'bg-zm-orange text-zm-ink' : 'bg-zm-neutral text-zm-dark'}`}>{counts[GENERAL].shown}</span>}
           </button>
         )}
       </nav>
@@ -277,6 +286,7 @@ function List({ points, all, label, onPick }: { points: Point[]; all: Point[]; l
     <div className="flex-1 overflow-y-auto">
       <p className="px-4 pt-4 pb-2 text-xs text-zm-muted">Kliknite na číslo vo výkrese alebo v zozname. Pri každej pripomienke je pohľad v 3D a tlačidlo, ktoré otvorí 3D model presne na tom mieste.</p>
       <h2 className="px-4 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-zm-dark">{label} ({points.length})</h2>
+      {points.length === 0 && <p className="px-4 py-2 text-sm text-zm-muted">Na tomto výkrese nie je nič podľa zvoleného filtra. Všetky pripomienky zobrazí filter „Všetky“.</p>}
       <ul className="divide-y divide-zm-line">{points.map(p => <Row key={p.id} p={p} />)}</ul>
       {rest.length > 0 && <>
         <h2 className="px-4 pt-5 pb-1 text-[11px] font-bold uppercase tracking-wider text-zm-dark">Ostatné výkresy ({rest.length})</h2>

@@ -149,6 +149,8 @@ in `.claude\settings.json` as `{"permissions": {"additionalDirectories": ["C:\\U
     the thread, a status and a reply box (photos: paste or upload). "Otvoriť v 3D" opens the published walkthrough with
     walks-studio's `?nv=` link (`app/lib/review.ts` `walkUrl`).
   - Statuses: open → answered (architect) → agreed → done. The architect may set answered / agreed; Jano may set any.
+    The architect opens on the open (orange) points, labelled "Čakajú na vás", on a sheet that has some (8 Nov, Jano); with none
+    waiting, or a `?p=` link to a point that isn't open, on all. Jano opens on all. The open point stays on the sheet once answered.
   - Role `architect` (migration `20261019120000_architect_review.sql`): only `/api/review/*`. `requireUser()` refuses it
     everywhere in `/api/admin`; `requireReviewer()` lets in admin (`admin_token`) or architect (`review_token`).
   - Personal link: `/review#k=<96 hex>`, valid 90 days, no password.
@@ -196,6 +198,9 @@ in `.claude\settings.json` as `{"permissions": {"additionalDirectories": ["C:\\U
   `package-lock.json` is stale (no framer-motion), so `npm ci` fails. pnpm isn't installed globally; run it via npx:
   `npx pnpm@10 install --frozen-lockfile`, `npx pnpm@10 dev`, `npx pnpm@10 run build`. The dev server is also in
   `.claude/launch.json` ("web", port 3000).
+  - 8 Nov: with `packageManager` pnpm@10.28.0 in package.json, `npx pnpm@10` fails here ("Failed to switch pnpm"). Install with
+    `npm_config_manage_package_manager_versions=false npx pnpm@10.28.0 install --frozen-lockfile`; the launch entry "web-next" runs
+    Next directly.
 - Dotfiles that came through the Linux file bridge can carry the Windows "hidden" flag, and Node then fails with EPERM
   when it overwrites them (seen in `node_modules\.pnpm-workspace-state-v1.json` and `.next\cache\.tsbuildinfo`).
   Clear the flag or delete the cache file.
@@ -1209,6 +1214,10 @@ Running things:
       (`LIFT_STOPS_IFC`; `ZM_LIFT_FRONT=0` without). The Exterior's bake gets it at its next bake.
     - build_selector.py keeps the lobby's doors to the corridors (D14 1.NP/2.NP, D21 3.NP–6.NP) whole; no ray from outside
       reached them.
+  - Blind guide rails (7 Nov, A01 note 55, asked by walks-engine so the Exterior matches its BLIND_RAILS): zm_master `shell()` gives
+    all 188 Obj0003 blinds (114 windows) two 25 × 40 mm rails and the bottom bar under the head, by the engine's rule; champagne
+    (`frame`) in the blind boxes' style "Barva 09 - Zabradlie, kastliky", as the flats (not "Barva 24", which build_selector drops).
+    `ZM_BLIND_RAILS=0` without.
   - Interiors behind the lit windows (16 Oct, Jano: "real interiors, only much simpler ... stairs, mezzanines, furniture roughly
     visible"):
     - Source: walks-studio's `interiors_export.py` → `_export\selector\interiors.glb`. That's 37 flats, one node per flat
