@@ -51,9 +51,9 @@ function Chevron() {
 }
 
 // Figma "ponuka byvania - tabulka" (a table in one white card) and "Mobile - ponuka byvania - tabulka" (one card per unit).
-export default function OfferTable() {
+export default function OfferTable({ initial }: { initial?: Unit[] }) {
   const { lang, t } = useLang();
-  const { units, state } = useUnits();
+  const { units, state } = useUnits(initial);
   const o = t.offer;
 
   const [floors, setFloors] = useState<number[]>([]);

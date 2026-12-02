@@ -1,23 +1,17 @@
-'use client';
+import type { Metadata } from 'next';
+import OfferPage from '../_site/OfferPage';
+import { getPublicUnits } from '../lib/units';
+import { pageMeta } from '../lib/site';
 
-import { googleSans } from '../_site/font';
-import Header from '../_site/Header';
-import Footer from '../_site/Footer';
-import OfferHead from '../_site/OfferHead';
-import OfferTable from '../_site/OfferTable';
+export const dynamic = 'force-dynamic'; // the price list is read from the database for every visit
 
-// Figma "ponuka byvania - tabulka" (desktop 1440) and "Mobile - ponuka byvania - tabulka" (402).
-export default function OfferPage() {
-  return (
-    <div className={`${googleSans.className} bg-zm-orange text-black antialiased`}>
-      <Header />
-      <main className="mx-auto max-w-[1440px] px-5 pb-7 pt-8 lg:px-7 lg:pb-[134px] lg:pt-[49px]">
-        <OfferHead view="table" />
-        <div className="mt-8 lg:mt-[51px]">
-          <OfferTable />
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+export const metadata: Metadata = pageMeta({
+  title: 'Ponuka bývania – cenník ateliérov a bytov',
+  description: 'Aktuálny cenník Ziegermill: ateliéry a byty v Petržalke s plochou, podlažím, orientáciou, cenou s DPH a stavom. Filtrovanie podľa podlažia a počtu izieb.',
+  path: '/cennik',
+});
+
+// Figma "ponuka byvania - tabulka": app/_site/OfferPage.tsx.
+export default async function Page() {
+  return <OfferPage units={await getPublicUnits()} />;
 }

@@ -42,7 +42,8 @@ export default function LocationMap({ className = '' }: { className?: string }) 
         style: STYLE,
         // desktop: the walking-time card covers the left third, so the project sits right of the middle
         center: desktop ? [17.0915, 48.1213] : [17.0957, 48.1211],
-        zoom: desktop ? 15.6 : 15.1,
+        // on screens wider than the design the page is scaled up (--zm-zoom); the map is not, so it zooms in by the same factor
+        zoom: desktop ? 15.6 + Math.log2(Number(getComputedStyle(document.documentElement).getPropertyValue('--zm-zoom')) || 1) : 15.1,
         pitch: 0,
         bearing: 0,
         scrollZoom: false,
@@ -84,5 +85,10 @@ export default function LocationMap({ className = '' }: { className?: string }) 
     };
   }, [near]);
 
-  return <div ref={box} className={`zm-map bg-[#e9ebe0] ${className}`} />;
+  // Mapbox measures its box in screen pixels, so the box steps out of the page's wide-screen scale (.zm-unzoom)
+  return (
+    <div className={`relative overflow-hidden bg-[#e9ebe0] ${className}`}>
+      <div ref={box} className="zm-map zm-unzoom absolute left-0 top-0" />
+    </div>
+  );
 }

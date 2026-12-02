@@ -3,8 +3,13 @@ import React from 'react';
 import { googleSans } from '../_site/font';
 import Header from '../_site/Header';
 import Footer from '../_site/Footer';
+import { pageMeta } from '../lib/site';
 
-export const metadata: Metadata = { title: 'Ochrana osobných údajov | Zieger Mill' };
+export const metadata: Metadata = pageMeta({
+  title: 'Ochrana osobných údajov',
+  description: 'Ako Ziegermill spracúva osobné údaje návštevníkov webu a záujemcov o bývanie.',
+  path: '/ochrana-osobnych-udajov',
+});
 
 // Figma "TEXT stránka". The wording is the designers' placeholder (bracketed gaps, and their section 3 was
 // unrelated filler, left out here) - the final text has to come from the company's lawyer.
@@ -42,7 +47,7 @@ const sections: { title: string; blocks: Block[] }[] = [
 
 export default function Privacy() {
   return (
-    <div className={`${googleSans.className} bg-zm-orange text-black antialiased`}>
+    <div className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased`}>
       <Header />
       <main className="mx-auto max-w-[1440px] px-5 pt-10 lg:grid lg:grid-cols-2 lg:gap-6 lg:px-6 lg:pt-[52px]">
         <div className="lg:max-w-[565px]">

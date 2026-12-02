@@ -53,3 +53,16 @@ body {
   .zm-map .zm-map-project { width: 117px; height: 123px; }
 }
 html { scroll-behavior: smooth; }
+
+/* Wide screens (Ivan Vajda, 2 Dec 2026): the 1440 px design keeps its proportions up to 1920 px; wider than that the
+   content stays 1920 px and the sections' background colours fill the rest. --zm-zoom is set in app/layout.tsx. */
+@media (min-width: 1441px) {
+  .zm-page { zoom: var(--zm-zoom, 1); }
+}
+/* A box that must stay in screen pixels inside the scaled page (the Mapbox map): same place and size, scale undone. */
+.zm-unzoom { width: 100%; height: 100%; }
+@media (min-width: 1441px) {
+  .zm-unzoom { zoom: var(--zm-unzoom, 1); } /* 100 % already resolves to the scaled size */
+  .zm-map .zm-map-pin { width: calc(80px * var(--zm-zoom, 1)); height: calc(80px * var(--zm-zoom, 1)); border-width: calc(4px * var(--zm-zoom, 1)); }
+  .zm-map .zm-map-project { width: calc(117px * var(--zm-zoom, 1)); height: calc(123px * var(--zm-zoom, 1)); }
+}

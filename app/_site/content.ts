@@ -10,13 +10,13 @@ type FaqGroup = { title: string; items: Faq[] };
 
 export type Content = {
   nav: { project: string; location: string; history: string; offer: string; offerShort: string; menu: string; close: string };
-  hero: { lead: string; cta: string; more: string; moreShort: string };
-  gallery: { prev: string; next: string; zoom: string; close: string };
+  hero: { lead: string; cta: string; more: string; moreShort: string; h1: string; imageAlt: string };
+  gallery: { prev: string; next: string; zoom: string; close: string; imageAlt: string };
   about: { title: string; text: string; stat: [string, string, string] };
   history: { title: string; paragraphs: string[] };
   spaces: { title: string; paragraphs: string[] };
   walk: { title: [string, string]; places: { name: string; time: string }[] };
-  model: { title: [string, string]; text: string; cta: string };
+  model: { title: [string, string]; text: string; cta: string; imageAlt: string };
   faq: { title: [string, string]; pending: string; groups: FaqGroup[] };
   contact: { title: [string, string]; unitTitle: [string, string] };
   form: {
@@ -48,11 +48,12 @@ const SK: Content = {
   hero: {
     lead: 'Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu.',
     cta: 'Ponuka bývania', more: 'Viac o projekte', moreShort: 'Viac',
+    h1: 'Ziegermill – loftové byty a ateliéry v Petržalke, Bratislava', imageAlt: 'Vizualizácia projektu Ziegermill v Petržalke',
   },
-  gallery: { prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', zoom: 'Zväčšiť obrázok', close: 'Zavrieť galériu' },
+  gallery: { prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', zoom: 'Zväčšiť obrázok', close: 'Zavrieť galériu', imageAlt: 'Ziegermill – vizualizácia' },
   about: {
     title: 'O projekte',
-    text: 'Projekt ponúkne limitovanú kolekciu **35 ateliérov a** **3 bytov s vysokými stropmi,** kvalitnými materiálmi a výrazným architektonickým riešením. **Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.**',
+    text: 'Projekt ponúkne limitovanú kolekciu **34 ateliérov a** **3 bytov s vysokými stropmi,** kvalitnými materiálmi a výrazným architektonickým riešením. **Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.**',
     stat: ['37', 'ateliérov', 'a bytov'],
   },
   history: {
@@ -66,7 +67,7 @@ const SK: Content = {
   spaces: {
     title: 'Unikátne priestory',
     paragraphs: [
-      'Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. **Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov**, ktoré zachovávajú autentický industriálny charakter miesta.',
+      'Ziegermill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. **Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov**, ktoré zachovávajú autentický industriálny charakter miesta.',
       '**Lokalita sa nachádza len kúsok od centra mesta** a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. **V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne.**',
     ],
   },
@@ -84,7 +85,7 @@ const SK: Content = {
   model: {
     title: ['Prejdite', 'sa vašim novým bytom'],
     text: '**Žiadne statické rendery -** prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí.',
-    cta: 'Vstúpte do 3D modelu',
+    cta: 'Vstúpte do 3D modelu', imageAlt: 'Interiér ateliéru v Ziegermill – vizualizácia',
   },
   faq: {
     title: ['Odpovede', 'na vaše otázky'],
@@ -115,7 +116,7 @@ const SK: Content = {
     title: ['Buďte pri tom', 'ako prví'],
     text: 'Zanechajte nám svoj kontakt a o všetkých novinkách z projektu aj samotnej stavby sa dozviete medzi prvými.',
     name: 'Meno a priezvisko', email: 'E-mail', phone: 'Telefónne číslo',
-    consent: 'Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Zieger Mill.',
+    consent: 'Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Ziegermill.',
     consentLink: 'Viac informácií', submit: 'Odoslať záujem', sending: 'Odosielam…',
     okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
     errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
@@ -147,11 +148,12 @@ const EN: Content = {
   hero: {
     lead: 'Loft apartments and studios in the former mill and smelter in the new centre of Petržalka. Heinrich Zieger’s iconic early-20th-century architecture comes alive in a modern spirit.',
     cta: 'Homes on offer', more: 'More about the project', moreShort: 'More',
+    h1: 'Ziegermill – loft apartments and studios in Petržalka, Bratislava', imageAlt: 'Visualisation of the Ziegermill project in Petržalka',
   },
-  gallery: { prev: 'Previous image', next: 'Next image', zoom: 'Enlarge image', close: 'Close gallery' },
+  gallery: { prev: 'Previous image', next: 'Next image', zoom: 'Enlarge image', close: 'Close gallery', imageAlt: 'Ziegermill – visualisation' },
   about: {
     title: 'The project',
-    text: 'The project offers a limited collection of **35 studios and** **3 apartments with high ceilings,** quality materials and a distinctive architectural design. **Exposed reinforced concrete, generous ceiling heights and huge ribbon windows.**',
+    text: 'The project offers a limited collection of **34 studios and** **3 apartments with high ceilings,** quality materials and a distinctive architectural design. **Exposed reinforced concrete, generous ceiling heights and huge ribbon windows.**',
     stat: ['37', 'studios and', 'apartments'],
   },
   history: {
@@ -165,7 +167,7 @@ const EN: Content = {
   spaces: {
     title: 'Unique spaces',
     paragraphs: [
-      'Zieger Mill is being created in the historic building of the former mill and smelter in the Matador industrial area in Petržalka. **Heinrich Zieger’s original architecture is complemented by a sensitive rooftop and side extension with loft apartments and studios**, which keep the authentic industrial character of the place.',
+      'Ziegermill is being created in the historic building of the former mill and smelter in the Matador industrial area in Petržalka. **Heinrich Zieger’s original architecture is complemented by a sensitive rooftop and side extension with loft apartments and studios**, which keep the authentic industrial character of the place.',
       '**The location is just a short way from the city centre** and is being gradually revitalised, with strong potential for the future. **A railway station with a direct connection to Vienna is nearby.**',
     ],
   },
@@ -183,7 +185,7 @@ const EN: Content = {
   model: {
     title: ['Walk', 'through your new home'],
     text: '**No static renders -** walk through the apartments and corridors of the building in a fully interactive 3D environment.',
-    cta: 'Enter the 3D model',
+    cta: 'Enter the 3D model', imageAlt: 'Interior of a studio in Ziegermill – visualisation',
   },
   faq: {
     title: ['Answers', 'to your questions'],
@@ -214,7 +216,7 @@ const EN: Content = {
     title: ['Be the first', 'to know'],
     text: 'Leave us your contact details and you will be among the first to hear all the news about the project and the construction.',
     name: 'Full name', email: 'E-mail', phone: 'Phone number',
-    consent: 'I agree to the processing of my personal data for the purpose of being contacted about the Zieger Mill project.',
+    consent: 'I agree to the processing of my personal data for the purpose of being contacted about the Ziegermill project.',
     consentLink: 'More information', submit: 'Send my interest', sending: 'Sending…',
     okTitle: ['Thank you', 'for your interest'], okText: 'We have received your details. **Our sales team will contact you soon.**',
     errTitle: ['Something', 'went wrong'], errText: 'Please try filling in the form again.', close: 'Close',
@@ -246,11 +248,12 @@ const DE: Content = {
   hero: {
     lead: 'Loftwohnungen und Ateliers im Gebäude der ehemaligen Mühle und Schmelzerei im neuen Zentrum von Petržalka. Die ikonische Architektur Heinrich Ziegers vom Anfang des 20. Jahrhunderts lebt in modernem Geist wieder auf.',
     cta: 'Wohnangebot', more: 'Mehr zum Projekt', moreShort: 'Mehr',
+    h1: 'Ziegermill – Loftwohnungen und Ateliers in Petržalka, Bratislava', imageAlt: 'Visualisierung des Projekts Ziegermill in Petržalka',
   },
-  gallery: { prev: 'Vorheriges Bild', next: 'Nächstes Bild', zoom: 'Bild vergrößern', close: 'Galerie schließen' },
+  gallery: { prev: 'Vorheriges Bild', next: 'Nächstes Bild', zoom: 'Bild vergrößern', close: 'Galerie schließen', imageAlt: 'Ziegermill – Visualisierung' },
   about: {
     title: 'Das Projekt',
-    text: 'Das Projekt bietet eine limitierte Kollektion von **35 Ateliers und** **3 Wohnungen mit hohen Decken,** hochwertigen Materialien und markanter Architektur. **Sichtbeton, überdurchschnittliche Raumhöhen und riesige Fensterbänder.**',
+    text: 'Das Projekt bietet eine limitierte Kollektion von **34 Ateliers und** **3 Wohnungen mit hohen Decken,** hochwertigen Materialien und markanter Architektur. **Sichtbeton, überdurchschnittliche Raumhöhen und riesige Fensterbänder.**',
     stat: ['37', 'Ateliers und', 'Wohnungen'],
   },
   history: {
@@ -264,7 +267,7 @@ const DE: Content = {
   spaces: {
     title: 'Einzigartige Räume',
     paragraphs: [
-      'Zieger Mill entsteht im historischen Gebäude der ehemaligen Mühle und Schmelzerei im Industrieareal Matador in Petržalka. **Die ursprüngliche Architektur Heinrich Ziegers wird durch eine behutsame Aufstockung und einen Anbau mit Loftwohnungen und Ateliers ergänzt**, die den authentischen Industriecharakter des Ortes bewahren.',
+      'Ziegermill entsteht im historischen Gebäude der ehemaligen Mühle und Schmelzerei im Industrieareal Matador in Petržalka. **Die ursprüngliche Architektur Heinrich Ziegers wird durch eine behutsame Aufstockung und einen Anbau mit Loftwohnungen und Ateliers ergänzt**, die den authentischen Industriecharakter des Ortes bewahren.',
       '**Die Lage ist nur einen Katzensprung vom Stadtzentrum entfernt** und wird schrittweise revitalisiert, mit großem Potenzial für die Zukunft. **In der Nähe liegt ein Bahnhof mit direkter Verbindung nach Wien.**',
     ],
   },
@@ -282,7 +285,7 @@ const DE: Content = {
   model: {
     title: ['Gehen Sie', 'durch Ihr neues Zuhause'],
     text: '**Keine statischen Renderings -** gehen Sie durch die Wohnungen und Gänge des Gebäudes in einer vollständig interaktiven 3D-Umgebung.',
-    cta: 'Zum 3D-Modell',
+    cta: 'Zum 3D-Modell', imageAlt: 'Innenraum eines Ateliers im Ziegermill – Visualisierung',
   },
   faq: {
     title: ['Antworten', 'auf Ihre Fragen'],
@@ -313,7 +316,7 @@ const DE: Content = {
     title: ['Seien Sie', 'als Erste dabei'],
     text: 'Hinterlassen Sie uns Ihren Kontakt und Sie erfahren alle Neuigkeiten zum Projekt und zum Bau als Erste.',
     name: 'Vor- und Nachname', email: 'E-Mail', phone: 'Telefonnummer',
-    consent: 'Ich stimme der Verarbeitung meiner personenbezogenen Daten zum Zweck der Kontaktaufnahme zum Projekt Zieger Mill zu.',
+    consent: 'Ich stimme der Verarbeitung meiner personenbezogenen Daten zum Zweck der Kontaktaufnahme zum Projekt Ziegermill zu.',
     consentLink: 'Mehr Informationen', submit: 'Interesse senden', sending: 'Wird gesendet…',
     okTitle: ['Vielen Dank', 'für Ihr Interesse'], okText: 'Wir haben Ihren Kontakt erhalten. **Unser Verkaufsteam meldet sich bald bei Ihnen.**',
     errTitle: ['Etwas ist', 'schiefgelaufen'], errText: 'Bitte füllen Sie das Formular erneut aus.', close: 'Schließen',
@@ -345,4 +348,4 @@ export const content: Record<Lang, Content> = { SK, EN, DE };
 // Contact for direct sale. Placeholder values from the design - replace with the real agent before going live.
 export const directSale = { name: 'Peter Vzorovič', phone: '+421 910 221 112', email: 'vzorovic@ziegermill.sk', placeholder: true };
 
-export const company = { name: 'Zieger Mill s. r. o.', address: 'Zochova 760/16 811 03 Bratislava', copyright: '©2026 Zieger Mill' };
+export const company = { name: 'Mlyn Matadorka s. r. o.', address: 'Zochova 760/16 811 03 Bratislava', copyright: '©2026 Ziegermill' };

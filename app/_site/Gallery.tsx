@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLang } from './lang';
 
 // Figma homepage gallery: one large render, arrows, the zoom square and the thumbnail strip.
-export default function Gallery({ images }: { images: string[] }) {
+export default function Gallery({ images, alt }: { images: string[]; alt: string }) {
   const { t } = useLang();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -48,7 +48,7 @@ export default function Gallery({ images }: { images: string[] }) {
     <>
       <div className="relative h-[550px] overflow-hidden lg:h-[800px]" {...swipe}>
         {images.map((src, i) => (
-          <img key={src} src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+          <img key={src} src={src} alt={`${alt} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
             className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${i === index ? 'opacity-100' : 'opacity-0'}`} />
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black/40 lg:hidden" />
@@ -81,7 +81,7 @@ export default function Gallery({ images }: { images: string[] }) {
             <img src="/site/close-white.svg" alt="" width={32} height={32} className="size-8" />
           </button>
           {arrow('prev', 'absolute left-2 z-10 lg:left-8')}
-          <img src={images[index]} alt="" className="max-h-[88vh] max-w-[92vw] object-contain lg:max-w-[84vw]" />
+          <img src={images[index]} alt={`${alt} ${index + 1}`} className="max-h-[88vh] max-w-[92vw] object-contain lg:max-w-[84vw]" />
           {arrow('next', 'absolute right-2 z-10 lg:right-8')}
           <p className="absolute bottom-6 text-[14px] font-bold tracking-[-0.28px] text-white" aria-live="polite">{index + 1} / {n}</p>
         </div>

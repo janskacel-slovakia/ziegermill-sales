@@ -1,0 +1,115 @@
+# Ziegermill website: what is still missing (audit, 2 Dec 2026)
+
+Checked: the code on branch `atelier-walkthrough` (commit `be0aff8`) and the live addresses `test.ziegermill.sk`,
+`ziegermill.vercel.app` and `ziegermill.sk`. Not checked: speed measured in a real browser (Lighthouse), real phones,
+a screen reader, the admin CRM.
+
+Where things stand: `ziegermill.sk` shows an "Už čoskoro" page. The new site (homepage, price table, unit page, 3D page,
+privacy page) is on the two test addresses.
+
+Update, 2 Dec afternoon: the search basics were built the same day; finished lines are struck through below.
+
+Priority: **A** = needed before the site goes public, **B** = soon after, **C** = nice to have.
+
+## 1. Content that is still a stand-in
+
+| # | What | Where | Priority | Who |
+|---|---|---|---|---|
+| 1.1 | Direct-sale contact is a made-up person ("Peter Vzorovič", phone, e-mail) | footer card on every page | A | Jano |
+| 1.2 | Privacy text has 14 bracketed gaps ("[názov spoločnosti]" ...) and is the designers' sample | `/ochrana-osobnych-udajov` | A | lawyer |
+| 1.3 | 9 of 10 FAQ answers are missing ("Odpoveď pripravujeme.") | homepage | A | Jano |
+| 1.4 | Floor plans: no unit has one; the unit page says "Pôdorys pripravujeme" | `/cennik/<unit>` | A | architect / Jano |
+| 1.5 | Technical standard document does not exist; its button is switched off | unit page | A | Jano |
+| 1.6 | Pictures are older renders; the designers' final ones are not supplied | homepage, unit page | B | Jano |
+| 1.7 | English and German are working translations, not proofread | whole site | B | translator |
+| 1.8 | 3D walks: 3 of 37 units have one (Ateliér 25, Ateliér 32, Byt 01) | price table, unit page | B | Studio |
+| 1.9 | Large numerals use Google Sans; the design uses PP Frama (paid font) | homepage | C | Jano (licence) |
+| 1.10 | The form's thank-you says nothing about an e-mail, because none is sent | lead form | B | see 3.2 |
+
+## 2. Search engines (SEO)
+
+| # | Finding | Priority |
+|---|---|---|
+| 2.1 | ~~Every page has the same title "Zieger Mill" and the same one-line description. Each page needs its own (homepage, offer, each unit, 3D, privacy).~~ **Done 2 Dec.** | A |
+| 2.2 | ~~The brand is written "Zieger Mill" in the title, the footer and the consent text, but the identity says "Ziegermill". One spelling everywhere.~~ **Done 2 Dec in the texts; the footer's company line waits for 4.4.** | A |
+| 2.3 | ~~No sitemap (`/sitemap.xml` returns 404).~~ **Done 2 Dec.** | A |
+| 2.4 | ~~No picture and title for sharing (Facebook, WhatsApp, LinkedIn previews are blank).~~ **Done 2 Dec with a stand-in picture (a render + logo).** | A |
+| 2.5 | ~~The test addresses are open to Google. `ziegermill.vercel.app` has no rule against indexing; `test.ziegermill.sk` has Cloudflare's default file. Both should carry "noindex", or the test copy can outrank or duplicate the real site.~~ **Done 2 Dec: only ziegermill.sk can be indexed.** | A |
+| 2.6 | ~~No canonical address on any page (the same site answers on three domains).~~ **Done 2 Dec.** | A |
+| 2.7 | ~~Unit pages are filled in by the browser after loading. Google sees an empty "Ateliér" page with the generic title. They should be built on the server with the unit's name, area and price in the title and text. Same for the price table.~~ **Done 2 Dec.** | A |
+| 2.8 | One address serves three languages (the visitor's choice is remembered in the browser). Google can only ever index the Slovak version. Proper EN / DE need their own addresses (`/en/...`, `/de/...`) and language links between them. | B |
+| 2.9 | ~~No structured data (schema.org: the project as a residential development, units as offers with price and availability, the company, FAQ). This is what produces rich results.~~ **Started 2 Dec: project and units; FAQ and company still to add.** | B |
+| 2.10 | ~~Homepage's main heading is only "Ziegermill", hidden from view; the visible headings carry no location words ("byty", "ateliéry", "Petržalka", "Bratislava").~~ **Done 2 Dec (the hidden main heading now names the location).** | B |
+| 2.11 | ~~62 of 70 pictures on the homepage have no description. Decorative bars are right to have none; the renders and the map should have one.~~ **Done 2 Dec for the renders; the map has none.** | B |
+| 2.12 | ~~The site's icon in the browser tab is the framework's default, not the Ziegermill mark.~~ **Done 2 Dec.** | A |
+| 2.13 | No Google Search Console / Bing set-up, no Google Business Profile for the sales office. | B |
+| 2.14 | ~~Internal pages `/mapper`, `/makler`, `/review`, `/admin` answer publicly with no "noindex" checked here. `/mapper` is a leftover tool and can go.~~ **Done 2 Dec: all four say noindex; /mapper is still there.** | A |
+
+## 3. Functions that are missing or half done
+
+| # | What | Priority |
+|---|---|---|
+| 3.1 | Leads are saved only in the website's own list. Raynet hand-over waits for Michal Tichý's API access. A lead from a unit's page does not say which unit. | A |
+| 3.2 | No e-mail goes out: not to the visitor (confirmation), not to sales (new lead alert). | A |
+| 3.3 | No visitor statistics at all (no Google Analytics, Plausible or similar), so no way to see which units and pages people look at or where leads come from. | A |
+| 3.4 | No cookie notice. Needed as soon as statistics or advertising pixels are added; also the site already calls two outside services (see 4.1). | A with 3.3 |
+| 3.5 | No protection of the form against robots beyond a hidden field; no limit on how often it can be sent. | B |
+| 3.6 | ~~No own "page not found" page (a wrong address shows the framework's plain 404; a wrong unit shows a small note).~~ **Done 2 Dec.** | B |
+| 3.7 | The 3D page shows the selector with its own logo and "Späť na web" button inside the frame, and it does not open at a chosen unit. Handed over to the selector's session. | B |
+| 3.8 | Homepage button "Vstúpte do 3D modelu" still leaves the site for 3d.ziegermill.sk instead of opening `/cennik/3d`. | B |
+| 3.9 | Unit page: no way to step to the next / previous unit, no similar units, no print or PDF sheet of the unit. | C |
+| 3.10 | No parking / storage offer on the public site (the admin has parking). | C |
+
+## 4. Privacy, security, legal
+
+| # | Finding | Priority |
+|---|---|---|
+| 4.1 | On first visit the site sends the visitor's address to `ipapi.co` to guess the language, and loads the map from Mapbox. Neither is named in the privacy text, and `ipapi.co`'s free plan has a daily limit. The browser's own language setting does the same job without an outside call. | A |
+| 4.2 | Next.js 16.4.3 reports a known security vulnerability on every build and recommends upgrading. You asked not to upgrade without your word; it should be done before going public. | A |
+| 4.3 | No security headers set by the site (no content-security policy, no frame rule) - checked on the test address. | B |
+| 4.4 | Footer company: **name set to Mlyn Matadorka s. r. o. (Jano, 2 Dec)**; address "Zochova 760/16" still to confirm. Add IČO and the commercial-register line that Slovak law expects on a company site. | A |
+| 4.5 | Prices: add the usual notes (prices with VAT, the list is informative, not a binding offer; date of the list). | A |
+| 4.6 | Consent wording covers "contacting about the project". If leads go to Raynet and newsletters follow, the wording and the privacy text must say so. | A |
+
+## 5. Speed and technique
+
+| # | Finding | Priority |
+|---|---|---|
+| 5.1 | Pictures are plain JPGs of 0.5-0.9 MB each, served at one size to phones and desktops (about 8 MB for the gallery). Modern formats and sizes per screen would cut this by two thirds or more. | A |
+| 5.2 | The layout still loads two fonts the new design does not use (Lato, Playfair Display). | B |
+| 5.3 | Unused leftovers in the project: `framer-motion`, old pictures (`selector.png`, `hero.jpg`, `feature-*.jpg`, `icon-*.png`, `map.jpg`), the framework's sample icons. | C |
+| 5.4 | Whole pages are browser-rendered components. Fine for the look, but it is the cause of 2.7 and makes first load heavier than needed. | with 2.7 |
+| 5.5 | Dark-mode leftovers in the base style (a dark background rule) that the design does not have. | C |
+| 5.6 | No automatic tests; each change is checked by hand in the browser. | C |
+| 5.7 | The same site is set up for both Vercel and Cloudflare. **Decided 2 Dec: Cloudflare.** Still to do: remove the Vercel set-up, redirect the spare domains. | A |
+
+## 6. Accessibility
+
+| # | Finding | Priority |
+|---|---|---|
+| 6.1 | White text on the orange and on the blue buttons, and the grey placeholder text in the form, are likely below the recommended contrast. To be measured; it is the designers' palette. | B |
+| 6.2 | The pop-up dialogs (thank-you, menu, gallery) do not keep keyboard focus inside while open. | B |
+| 6.3 | The page's language tag stays "sk" until the browser switches it; fine for Slovak, wrong for a first paint in EN / DE (goes away with 2.8). | C |
+| 6.4 | Not tested with a screen reader or keyboard only from start to end. | B |
+
+## 7. Further ideas
+
+- **"Hlídací pes"**: let a visitor ask to be told when a unit's status or price changes, or when sales start.
+- **Compare units**: tick two or three units in the table and see them side by side.
+- **Mortgage calculator** on the unit page (monthly payment from price, own funds, rate, years).
+- **Favourites**: a heart on a unit, kept in the browser, and a shareable list for a partner.
+- **Book a viewing / call**: a calendar of free slots instead of only "leave your contact".
+- **Construction diary**: dated photos and short notes; gives a reason to come back and is good for search.
+- **Neighbourhood page**: the location map as a page of its own with travel times, schools, shops (search traffic for "byty Petržalka").
+- **Standards and materials page** with the technical standard as readable content, not only a PDF.
+- **Downloads**: one PDF sheet per unit (plan, areas, price, QR to the 3D walk) made from the price list.
+- **WhatsApp / phone button** fixed on mobile.
+- **Unit status in real time** from Raynet once it is connected, so the table never disagrees with sales.
+
+## Suggested order
+
+1. Decisions and material from you: 1.1-1.5, 4.4, 5.7 (where production runs).
+2. Search basics in one go: 2.1-2.7, 2.12, 2.14 (about a day of work).
+3. Leads: 3.1-3.4 once Raynet access arrives, with the privacy text (1.2, 4.1, 4.6) written to match.
+4. Next.js upgrade (4.2) and pictures (5.1) before the switch from "Už čoskoro".
+5. Languages with their own addresses (2.8) and structured data (2.9).

@@ -65,9 +65,10 @@ export default function Header({ home = false }: { home?: boolean }) {
   const [menu, setMenu] = useState(false);
   const base = home ? '' : '/';
   const links = [
+    // the page's own order (Ivan Vajda, 2 Dec 2026: "O projekte, História, Lokalita")
     { href: `${base}#projekt`, label: t.nav.project },
-    { href: `${base}#lokalita`, label: t.nav.location },
     { href: `${base}#historia`, label: t.nav.history },
+    { href: `${base}#lokalita`, label: t.nav.location },
   ];
 
   useEffect(() => {

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 // 1. Import the fonts
 import { Lato, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL, isProductionHost } from "./lib/site";
 
 // 2. Configure Lato (Body Font)
 const lato = Lato({
@@ -19,10 +21,23 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Zieger Mill",
-  description: "Loftové byty a ateliéry v budove bývalého mlyna",
-};
+// Sets --zm-zoom (window width / 1440, between 1 and 1920 / 1440) and its inverse --zm-unzoom, before the first paint and on resize.
+const ZOOM_SCRIPT = "(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;var z=Math.min(Math.max(w/1440,1),1920/1440);d.style.setProperty('--zm-zoom',String(z));d.style.setProperty('--zm-unzoom',String(1/z))}s();window.addEventListener('resize',s)})()";
+
+// Titles, descriptions and link previews (each page adds its own title and address). Search engines are let in only on
+// ziegermill.sk; on the test addresses every page says "noindex".
+export async function generateMetadata(): Promise<Metadata> {
+  const live = await isProductionHost();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
+    description: DEFAULT_DESCRIPTION,
+    applicationName: SITE_NAME,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "sk_SK" },
+    twitter: { card: "summary_large_image" },
+    robots: live ? { index: true, follow: true } : { index: false, follow: false },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -31,9 +46,11 @@ export default function RootLayout({
 }>) {
   return (
     // 4. Inject the CSS variables into the HTML tag
-    <html lang="sk" className={`${lato.variable} ${playfair.variable}`}>
+    <html lang="sk" suppressHydrationWarning className={`${lato.variable} ${playfair.variable}`}>
       {/* 5. Set Lato as the default font for the whole body */}
       <body className="font-sans antialiased bg-[#FAF8F5] text-gray-900">
+        {/* the public pages' scale on screens wider than the 1440 px design (see .zm-page in globals.css) */}
+        <Script id="zm-zoom" strategy="beforeInteractive">{ZOOM_SCRIPT}</Script>
         {children}
       </body>
     </html>

@@ -1,167 +1,56 @@
-'use client';
-/* eslint-disable @next/next/no-img-element */
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import UnitPage from '../../_site/UnitPage';
+import { content } from '../../_site/content';
+import { area, layoutOf, orientationLong, price } from '../../_site/offer-format';
+import { getPublicUnits } from '../../lib/units';
+import { SITE_NAME, SITE_URL, jsonLd, pageMeta } from '../../lib/site';
 
-import { useState } from 'react';
-import { useParams } from 'next/navigation';
-import { googleSans } from '../../_site/font';
-import { useLang } from '../../_site/lang';
-import Header, { OFFER_URL } from '../../_site/Header';
-import Footer from '../../_site/Footer';
-import { badge } from '../../_site/OfferTable';
-import { area, layoutOf, orientationLong, price, unitName, useUnits, walkUrl } from '../../_site/offer';
+export const dynamic = 'force-dynamic'; // price and status come from the database for every visit
 
-// A render already on the site; the designers' own picture replaces it later.
-const STANDARD_IMAGE = '/gallery-8.jpg';
-// The technical standard document: not supplied yet, the button stays switched off until it is.
-const STANDARD_URL: string | null = null;
+type Props = { params: Promise<{ id: string }> };
+const t = content.SK; // search engines get the Slovak page
 
-const iconButton = 'flex size-[54px] items-center justify-center bg-zm-dark transition-colors hover:bg-black focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black';
-const action = 'flex h-12 items-center justify-center text-[16px] font-bold uppercase leading-none transition-colors lg:h-[62px] lg:text-[18px] lg:tracking-[-0.54px]';
+async function load(params: Props['params']) {
+  const id = decodeURIComponent((await params).id).toUpperCase();
+  const units = await getPublicUnits();
+  return { id, units, unit: units?.find((u) => u.id === id) };
+}
 
-// Figma "ponuka byvania - detail jednotky" (desktop 1440) and "Mobile - ponuka byvania - detail jednotky" (402).
-export default function UnitPage() {
-  const { id } = useParams<{ id: string }>();
-  const { lang, t } = useLang();
-  const { units, state } = useUnits();
-  const [copied, setCopied] = useState(false);
-  const o = t.offer;
-  const unit = units.find((u) => u.id === decodeURIComponent(id));
-  const name = unit ? unitName(unit, lang, t) : state === 'ready' ? o.detail : ' ';
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { unit } = await load(params);
+  if (!unit) return { title: 'Stránka sa nenašla', robots: { index: false, follow: false } };
+  const sold = unit.status === 'sold';
+  const outside = unit.exterior_area ? ` + ${area(unit.exterior_area, 'SK')} ${unit.exterior_type || 'exteriér'}` : '';
+  const title = `${unit.name} – ${layoutOf(unit, t)}, ${area(unit.interior_area, 'SK')}, ${unit.floor_number}. podlažie`;
+  const description = `${unit.name} v ${SITE_NAME}, Petržalka: ${layoutOf(unit, t)}, ${area(unit.interior_area, 'SK')}${outside}, ${unit.floor_number}. podlažie, orientácia ${orientationLong(unit, t)}`
+    + `${sold ? '' : `, cena ${price(unit.price, 'SK')} s DPH`}. ${t.offer.status[unit.status]}.`;
+  return pageMeta({ title, description, path: `/cennik/${unit.id}` });
+}
 
-  const share = async () => {
-    const data = { title: `${name} | Ziegermill`, url: window.location.href };
-    try {
-      if (navigator.share) { await navigator.share(data); return; }
-    } catch { return; /* the visitor closed the share sheet */ }
-    // no share sheet (desktop browsers): copy the link, the old way where the clipboard is not allowed
-    let ok = false;
-    try { await navigator.clipboard.writeText(data.url); ok = true; } catch {
-      const field = document.createElement('textarea');
-      field.value = data.url;
-      field.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(field);
-      field.select();
-      try { ok = document.execCommand('copy'); } catch { /* stays false */ }
-      field.remove();
-    }
-    if (!ok) return;
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+// Figma "ponuka byvania - detail jednotky": app/_site/UnitPage.tsx.
+export default async function Page({ params }: Props) {
+  const { id, units, unit } = await load(params);
+  if (units && !unit) notFound(); // the list was read and has no such unit
+  const data = unit && {
+    '@context': 'https://schema.org',
+    '@type': 'Apartment',
+    name: `${unit.name} – ${SITE_NAME}`,
+    url: `${SITE_URL}/cennik/${unit.id}`,
+    numberOfRooms: parseInt(unit.rooms || '', 10) || undefined,
+    floorLevel: String(unit.floor_number),
+    floorSize: unit.interior_area ? { '@type': 'QuantitativeValue', value: unit.interior_area, unitCode: 'MTK' } : undefined,
+    address: { '@type': 'PostalAddress', addressLocality: 'Bratislava-Petržalka', addressCountry: 'SK' },
+    containedInPlace: { '@id': `${SITE_URL}/#projekt` },
+    offers: unit.status === 'sold' || !unit.price ? undefined : {
+      '@type': 'Offer', price: unit.price, priceCurrency: 'EUR', url: `${SITE_URL}/cennik/${unit.id}`,
+      availability: unit.status === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/LimitedAvailability',
+    },
   };
-
-  const sold = unit?.status === 'sold';
-  const walk = unit ? walkUrl(unit, lang) : null;
-  const status = unit && (
-    <span className={`whitespace-nowrap border-[3px] px-[10px] py-[6px] text-[14px] font-bold leading-[1.2] lg:flex lg:h-[50px] lg:items-center lg:border-4 lg:px-[18px] lg:py-0 lg:text-[20px] ${badge[unit.status] ?? badge.sold}`}>
-      {o.status[unit.status] ?? unit.status}
-    </span>
-  );
-  const exterior = unit ? area(unit.exterior_area, lang) : '-';
-  // the design's order: desktop Podlažie, Plocha, Dispozícia, Orientácia, Exteriér; mobile Podlažie, Dispozícia, Plocha, Exteriér, Orientácia
-  const facts: { k: string; v: React.ReactNode; order: string }[] = unit ? [
-    { k: o.facts.floor, v: unit.floor_number, order: 'lg:order-1' },
-    { k: o.facts.layout, v: layoutOf(unit, t), order: 'lg:order-3' },
-    { k: o.facts.area, v: <>{area(unit.interior_area, lang)}{exterior !== '-' && <span className="hidden lg:inline"> + {exterior} {o.outside}</span>}</>, order: 'lg:order-2' },
-    { k: o.facts.exterior, v: exterior, order: 'lg:order-5' },
-    { k: o.facts.orientation, v: orientationLong(unit, t), order: 'lg:order-4' },
-  ] : [];
-  const big = 'mt-[6px] text-[32px] font-bold leading-none tracking-[-0.96px] text-black lg:mt-2 lg:text-[52px] lg:tracking-[-1.56px]';
-  const small = 'text-[14px] leading-none text-zm-dark lg:text-[18px]';
-
   return (
-    <div className={`${googleSans.className} bg-zm-orange text-black antialiased`}>
-      <Header />
-      <main>
-        {/* the brown band of the next section starts behind the card's lower part */}
-        <div className="bg-[linear-gradient(to_bottom,transparent_calc(100%-96px),var(--color-zm-dark)_calc(100%-96px))] lg:bg-[linear-gradient(to_bottom,transparent_calc(100%-175px),var(--color-zm-dark)_calc(100%-175px))]">
-          <div className="mx-auto max-w-[1440px] px-5 pt-8 lg:px-6 lg:pt-[52px]">
-            <div className="flex items-center gap-5 lg:items-start lg:gap-8">
-              <a href={OFFER_URL} aria-label={o.back} className="flex size-[52px] shrink-0 items-center justify-center gap-[10px] bg-white text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-neutral lg:mt-2 lg:w-auto lg:pl-[14px] lg:pr-5">
-                <img src="/site/arrow-left.svg" alt="" width={17} height={17} className="m-[3.5px] size-[17px]" />
-                <span className="hidden whitespace-nowrap lg:inline">{o.back}</span>
-              </a>
-              <h1 className="text-[40px] font-bold leading-none tracking-[-1.2px] lg:text-[72px] lg:tracking-[-2.16px]">{name}</h1>
-            </div>
-
-            {unit ? (
-              <div className="mt-5 lg:mt-8 lg:flex lg:h-[702px]">
-                {/* Floor plan */}
-                <div className="relative h-[292px] bg-white lg:h-auto lg:w-[50.86%]">
-                  <p className="absolute inset-x-5 top-[40%] text-center text-[16px] text-zm-dark/70 lg:top-[45%] lg:text-[20px]">{o.soon}</p>
-                  <div className="absolute inset-x-5 bottom-5 flex items-center justify-between lg:inset-x-12 lg:bottom-[49px] lg:justify-start">
-                    <div className="lg:hidden">{status}</div>
-                    <div className="flex gap-2 lg:gap-3">
-                      {unit.floor_plan_pdf_url && (
-                        <a href={unit.floor_plan_pdf_url} target="_blank" rel="noopener noreferrer" aria-label={o.download} title={o.download} className={iconButton}>
-                          <img src="/site/download.svg" alt="" width={20} height={19} className="h-[19px] w-5" />
-                        </a>
-                      )}
-                      <button type="button" onClick={share} aria-label={o.share} title={o.share} className={iconButton}>
-                        <img src="/site/send.svg" alt="" width={22} height={22} className="size-[22px]" />
-                      </button>
-                    </div>
-                  </div>
-                  <p role="status" className={`absolute bottom-[84px] right-5 bg-zm-dark px-3 py-2 text-[14px] text-white lg:bottom-[115px] lg:left-12 lg:right-auto ${copied ? '' : 'hidden'}`}>{copied ? o.copied : ''}</p>
-                </div>
-
-                {/* The unit */}
-                <div className="relative flex flex-col bg-zm-neutral px-5 py-6 lg:flex-1 lg:justify-between lg:py-8 lg:pl-[43px] lg:pr-8">
-                  <div>
-                    <div className="grid grid-cols-2 gap-x-3 lg:flex lg:flex-col lg:gap-6">
-                      <div>
-                        <p className={small}>{name}</p>
-                        <p className={big}>{area(unit.interior_area, lang)}</p>
-                      </div>
-                      {!sold && (
-                        <div>
-                          <p className={small}>{o.priceVat}</p>
-                          <p className={`${big} whitespace-nowrap`}>{price(unit.price, lang)}</p>
-                        </div>
-                      )}
-                    </div>
-                    <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 lg:mt-[52px] lg:flex lg:flex-col lg:gap-3">
-                      {facts.map((f) => (
-                        <div key={f.k} className={`flex flex-col gap-[6px] lg:flex-row lg:gap-2 ${f.order}`}>
-                          <dt className={`${small} lg:w-[132px] lg:shrink-0`}>{f.k}</dt>
-                          <dd className="text-[16px] leading-none text-black lg:text-[18px]">{f.v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                  <div className="absolute right-8 top-8 hidden lg:block">{status}</div>
-                  {(!sold || walk) && (
-                    <div className="mt-6 flex flex-col gap-2">
-                      {!sold && <a href="#kontakt" className={`${action} bg-zm-blue text-white hover:bg-[#28809f]`}>{o.interested}</a>}
-                      {walk && <a href={walk} className={`${action} bg-zm-orange text-black hover:bg-[#f09a20]`}>{o.walk}</a>}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="mt-5 bg-white p-6 text-[18px] text-zm-dark lg:mt-8 lg:p-12" aria-busy={state === 'loading'}>
-                {state === 'loading' ? o.loading : state === 'error' ? o.error : o.notFound}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Technical standard */}
-        <section className="bg-zm-dark text-zm-neutral">
-          <div className="relative mx-auto max-w-[1440px] px-5 pt-[76px] lg:min-h-[916px] lg:px-6 lg:pt-[104px]">
-            <div className="lg:w-[566px]">
-              <h2 className="text-[32px] font-bold uppercase leading-none tracking-[-0.96px] lg:text-[52px] lg:tracking-[-1.56px]">{o.standardTitle}</h2>
-              <p className="mt-6 text-[20px] leading-none lg:mt-[52px] lg:text-[24px] lg:leading-[1.1]">{o.standardText}</p>
-              {STANDARD_URL ? (
-                <a href={STANDARD_URL} target="_blank" rel="noopener noreferrer" className="mt-6 flex h-16 items-center justify-center bg-white px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark hover:bg-zm-neutral lg:mt-[52px] lg:inline-flex lg:h-[62px]">{o.standardCta}</a>
-              ) : (
-                <span aria-disabled="true" title={o.soon} className="mt-6 flex h-16 cursor-not-allowed items-center justify-center bg-white/60 px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark lg:mt-[52px] lg:inline-flex lg:h-[62px]">{o.standardCta}</span>
-              )}
-            </div>
-            <img src={STANDARD_IMAGE} alt="" loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
-          </div>
-        </section>
-      </main>
-      <Footer unit={unit ? { name, floor: unit.floor_number } : undefined} />
-    </div>
+    <>
+      {data && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />}
+      <UnitPage id={id} initial={units} />
+    </>
   );
 }

@@ -44,6 +44,23 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
     - 2 Dec: Figma's free-plan read limit was reached, so Jano exported every screen of "DEV obrazovky" as a 1:1 PNG:
       `design/figma/export/` (18 pictures). Screens are measured on these (sharp from node_modules reads pixels); the
       layer names and boxes are in `dev-obrazovky-metadata.xml`.
+  - Public pages, how they are put together (2 Dec 2026): every `page.tsx` is a server page with its own title, description,
+    canonical address and link-preview data (`pageMeta` in `app/lib/site.ts`); the visible part is a browser component in
+    `app/_site/` (`HomePage`, `OfferPage`, `Offer3dPage`, `UnitPage`). `/cennik` and `/cennik/<id>` read the price list on the
+    server (`app/lib/units.ts`), so the units are in the HTML; `offer-format.ts` holds the helpers both sides use.
+    - Search engines: only `ziegermill.sk` / `www.ziegermill.sk` may be indexed. On any other host (test.ziegermill.sk,
+      *.vercel.app, *.workers.dev) the layout says "noindex" and `/robots.txt` disallows everything (`isProductionHost`,
+      by the request's Host). `/sitemap.xml` lists the pages and every unit. `/mapper` is "noindex" too.
+    - schema.org data: homepage (WebSite, ApartmentComplex), unit page (Apartment with its Offer; no offer when sold).
+    - Icon `app/icon.png`, `apple-icon.png`, `favicon.ico` (the orange ZM mark from `public/site/map-pin.svg`); the sharing
+      picture is `public/og.jpg` (made from `gallery-8.jpg` + the logo; replace with the designers' picture).
+    - Brand in running text is "Ziegermill" (was "Zieger Mill" in six places); the company line in the footer is as the designers wrote it.
+    - Production runs on Cloudflare (Jano, 2 Dec). Not done yet: one address per language, the Vercel set-up's removal.
+    - Wide screens (Ivan Vajda, 2 Dec): the 1440 px design keeps its proportions up to 1920 px, beyond that the content stays
+      1920 px and the sections' colours fill the sides. Done with `zoom` on `.zm-page` (`--zm-zoom`, set by a small script in
+      `app/layout.tsx`); the Mapbox map steps out of the scale (`.zm-unzoom`) because it measures in screen pixels.
+      Menu order (Vajda): O projekte, História, Lokalita.
+    - Audit of what is still missing: `docs/website-audit-2026-12-02.md`.
   - `/cennik` is the price list in the designers' look (2 Dec 2026; frames "ponuka byvania - tabulka" 3424:5528 and
     "Mobile - ponuka byvania - tabulka" 4901:7064; measured values in `design/figma/tabulka/notes.md`).
     - `app/_site/OfferTable.tsx` (filters, the table from `lg` up, one card per unit under it), `app/_site/offer.ts`
