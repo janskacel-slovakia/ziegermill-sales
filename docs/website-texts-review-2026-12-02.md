@@ -199,3 +199,8 @@ buttons switch between homepage, price table and unit page, and between desktop 
 `app/_site/content-proposal.ts`. Differences from the tables above, made to fit the layout: section heading
 "Lokalita Petržalka"; form heading "Ozveme sa vám" without the "one working day" promise (sales must confirm it first);
 no "pošleme pôdorysy" (floor plans do not exist yet). Page titles and descriptions (section 10) are not in the view.
+## Second version of the proposal (Jano, 2 Dec: "factually better but dry and boring ... too much detail ... weird connections like 'náš dom'")
+
+The texts in `app/_site/content-proposal.ts` were rewritten: fewer numbers, general where a detail adds nothing, natural
+wording, the facts kept true (rebuilt house, high ceilings only on the upper floors, real walking times). The tables above
+show the first, drier version and stay as the record of the fact check; the current wording is the one on `/porovnanie`.
