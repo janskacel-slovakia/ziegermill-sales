@@ -53,7 +53,8 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
       it through) - Jano, 2 Dec: "Hide the price".
     - Not in the design, chosen here: a pressed filter button is brown with white text; the status and sort lists are the
       browser's own `<select>`; under 1280 px the table's columns narrow and long EN / DE heads are cut with "…".
-    - "3D zobrazenie" and each row's "3D" go to `/cennik/3d` (`?unit=<id>` from a row).
+    - "3D zobrazenie" goes to `/cennik/3d`. A row's "3D" opens that unit's own walkthrough (`walkthrough_url`), not the selector
+      (Jano, 2 Dec); a unit without a walkthrough has no "3D" button (3 have one on 2 Dec: A25, A32, B01).
   - `/cennik/3d` is the page around the 3D (2 Dec 2026; frames "ponuka byvania - 3D" 3424:5465 and mobile 4901:7165):
     `app/cennik/3d/page.tsx` shows the selector from 3d.ziegermill.sk in an iframe (`&embed=1`, `&unit=<id>` - the selector
     reads neither yet); the head with the switch is `app/_site/OfferHead.tsx`. Jano, 2 Dec: the website builds the page

@@ -3,8 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLang } from './lang';
-import { unit3dUrl } from './OfferHead';
-import { area, detailUrl, orientation, price, roomsOf, unitName, useUnits, SHOW_SOLD_PRICE, type Unit, type UnitStatus } from './offer';
+import { area, detailUrl, orientation, price, roomsOf, unitName, walkUrl, useUnits, SHOW_SOLD_PRICE, type Unit, type UnitStatus } from './offer';
 
 type SortKey = 'name' | 'floor' | 'area' | 'exterior' | 'rooms' | 'orientation' | 'price';
 type Sort = { key: SortKey; dir: 1 | -1 };
@@ -176,6 +175,7 @@ export default function OfferTable() {
             {rows.map((u) => {
               const sold = u.status === 'sold';
               const name = unitName(u, lang, t);
+              const walk = walkUrl(u, lang); // "3D" is the unit's own walkthrough (Jano, 2 Dec); no button without one
               return (
                 <div key={u.id} role="row" className={`${grid} h-[64px] border-b border-zm-dark/10 text-[16px] text-zm-dark`}>
                   <div role="cell" className="truncate font-bold uppercase">{name}</div>
@@ -191,7 +191,7 @@ export default function OfferTable() {
                   <div role="cell" className="flex justify-end gap-2">
                     {!sold && (
                       <>
-                        <a href={unit3dUrl(u.id)} aria-label={`${o.open3d}: ${name}`} className={btn3d}>3D</a>
+                        {walk && <a href={walk} aria-label={`${o.walk}: ${name}`} className={btn3d}>3D</a>}
                         <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`} className="flex size-[44px] items-center justify-center bg-zm-dark transition-colors hover:bg-black">
                           <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
                         </a>
@@ -212,6 +212,7 @@ export default function OfferTable() {
           {(all ? rows : rows.slice(0, MOBILE_FIRST)).map((u) => {
             const sold = u.status === 'sold';
             const name = unitName(u, lang, t);
+            const walk = walkUrl(u, lang);
             const facts: [string, React.ReactNode][] = [
               [o.cols.floor, u.floor_number], [o.cols.rooms, roomsOf(u) ?? '-'], [o.cols.orientation, orientation(u, t)],
               [o.cols.area, area(u.interior_area, lang)], [o.cols.exterior, area(u.exterior_area, lang)],
@@ -236,7 +237,7 @@ export default function OfferTable() {
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
                     <div className="flex gap-2">
-                      <a href={unit3dUrl(u.id)} aria-label={`${o.open3d}: ${name}`} className={btn3d}>3D</a>
+                      {walk && <a href={walk} aria-label={`${o.walk}: ${name}`} className={btn3d}>3D</a>}
                       <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`}
                         className="flex h-[44px] items-center gap-[13px] bg-zm-dark px-[17px] text-[16px] font-bold uppercase leading-none text-white">
                         {o.detailShort}
