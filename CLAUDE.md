@@ -57,7 +57,22 @@ in `.claude\settings.json` as `{"permissions": {"additionalDirectories": ["C:\\U
     B01-B03 (flats, named "Byt 01"...); price_per_m2 = price / total_area ("Spolu").
 - Git remote: `janskacel-slovakia/ziegermill-sales`. Vercel project `ziegermill-sales`.
 - Pages:
-  - `/` is the teaser. Its hero button "Ponuka priestorov" links the 3D selector `/walk/selector/index.html`.
+  - `/` is the homepage in the designers' look (2 Dec 2026, Jano: "redesign of the existing app"; Figma file
+    "ZIEGERMILL FINAL WEB", key `3JbDqGsovOQNIx5s72v1Vn`, frames "v3" = desktop 1440 and "HP Mobile - 402w").
+    - Shared parts in `app/_site/`: `Header`, `Footer` (lead form -> `leads`, success / error overlay, direct-sale
+      card), `Faq`, `Gallery`, `LocationMap` (Mapbox, beige tone, square pins), `content.ts` (all texts, SK / EN / DE),
+      `lang.ts` (one language for the site: `?lang=`, then the visitor's choice, then the country guess).
+    - The design's vectors (logo, bar motifs, icons) are in `public/site/`; the Figma exports, the screen map
+      (`dev-obrazovky-metadata.xml`: every frame's id) and reference screenshots are in `design/figma/`.
+    - Jano has free Figma: the connector's reads are limited, so read one frame per call and save what comes back.
+    - Pictures: the renders already in `public/` for now (Jano supplies the final ones, floor plans too).
+    - Placeholders still to replace: the FAQ answers (the design has one), the direct-sale contact
+      (`directSale` in `content.ts`), the privacy text (`/ochrana-osobnych-udajov`, bracketed gaps), EN / DE
+      (working translations). The large numerals are PP Frama in the design; Google Sans here (PP Frama is paid).
+    - The design's success overlay promises a confirmation e-mail; none is sent yet, so the overlay thanks instead.
+    - "Ponuka bývania" goes to `/cennik`, "Vstúpte do 3D modelu" to the 3D selector (`NEXT_PUBLIC_SELECTOR_URL`).
+    - Not redesigned yet: `/cennik` (frames "ponuka byvania - 3D / tabulka / detail jednotky", "Varianty karta" =
+      the selector's flat-card states, "v2" = the form inputs' states) and their mobile frames.
   - `/cennik` is the price list. It still uses `public/selector.png` as the building picture.
   - `/mapper`.
   - `/admin`: the sales CRM (`/api/admin/*`, login), see below.

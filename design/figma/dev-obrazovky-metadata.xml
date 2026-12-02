@@ -1,0 +1,1598 @@
+Currently selected nodes:
+- 4901:7120: Mobile - ponuka byvania - 3D
+
+
+<canvas id="2:12" name="DEV obrazovky" x="0" y="0" width="0" height="0">
+  <frame id="3424:5465" name="ponuka byvania - 3D" x="23416" y="7268" width="1440" height="2910">
+    <instance id="3424:5466" name="Header" x="0" y="0" width="1440" height="70" />
+    <instance id="3424:5467" name="FOOTER" x="0" y="1382" width="1440" height="1474" />
+    <rounded-rectangle id="3424:5468" name="Rectangle 4" x="25" y="246" width="1391" height="1027" />
+    <text id="3424:5469" name="PONUKA BÝVANIA" x="25" y="122" width="683" height="72" />
+    <frame id="3424:5470" name="Frame 14529" x="1094" y="119" width="322" height="76">
+      <frame id="3424:5471" name="Frame 63" x="10" y="10" width="302" height="56">
+        <instance id="3424:5472" name="Button / Primary" x="0" y="0" width="182" height="56" />
+        <instance id="3424:5473" name="Button / Primary" x="182" y="0" width="120" height="56" />
+      </frame>
+    </frame>
+    <instance id="3424:5474" name="smer" x="89" y="1045" width="164" height="164" />
+  </frame>
+  <frame id="3424:5475" name="ponuka byvania - 3D - po kliku" x="24980" y="7268" width="1440" height="2910">
+    <instance id="3424:5476" name="Header" x="0" y="0" width="1440" height="70" />
+    <instance id="3424:5477" name="FOOTER" x="0" y="1382" width="1440" height="1474" />
+    <rounded-rectangle id="3424:5478" name="Rectangle 4" x="25" y="246" width="1391" height="1027" />
+    <instance id="3424:5479" name="smer" x="89" y="1045" width="164" height="164" />
+    <vector id="3424:5480" name="Vector 3" x="415" y="623" width="270.5" height="78.50001525878906" />
+    <vector id="3424:5481" name="Vector 2" x="415" y="646" width="117" height="188.5" />
+    <text id="3424:5482" name="PONUKA BÝVANIA" x="25" y="122" width="683" height="72" />
+    <vector id="3424:5483" name="Vector 1" x="529" y="672.5" width="156.5" height="162" />
+    <instance id="3424:5484" name="hand-cursor" x="564" y="745" width="30" height="30" />
+    <frame id="3424:5485" name="Frame 64" x="598" y="707" width="207" height="89">
+      <frame id="3424:5486" name="Frame 66" x="16" y="12" width="175" height="22">
+        <text id="3424:5487" name="Ateliér 23" x="0" y="0" width="83" height="22" />
+        <text id="3424:5488" name="5 podlažie" x="91" y="0" width="84" height="22" />
+      </frame>
+      <instance id="3424:5489" name="Status-tabulka" x="16" y="46" width="62" height="31" />
+    </frame>
+    <frame id="3520:5266" name="Frame 14530" x="1068" y="594" width="328" height="659">
+      <instance id="3520:5267" name="Status-tabulka" x="24" y="24" width="62" height="31" />
+      <frame id="3520:5268" name="Frame 73" x="24" y="79" width="280" height="170">
+        <rounded-rectangle id="3520:5269" name="Rectangle 17" x="61" y="8" width="159" height="155" />
+        <instance id="3520:5270" name="Button / Zoom" x="94" y="39" width="92" height="92" />
+      </frame>
+      <frame id="3520:5271" name="Frame 72" x="24" y="273" width="280" height="54">
+        <text id="3520:5272" name="Ateliér 23" x="0" y="0" width="161" height="32" />
+        <frame id="3520:5273" name="Frame 69" x="0" y="40" width="244" height="14">
+          <text id="3520:5274" name="3. podlažie" x="0" y="0" width="83" height="14" />
+          <ellipse id="3520:5275" name="Ellipse 1" x="93" y="5" width="4" height="4" />
+          <text id="3520:5276" name="Ateliér s galériou" x="107" y="0" width="137" height="14" />
+        </frame>
+      </frame>
+      <text id="3520:5277" name="280 500 €" x="24" y="351" width="116" height="24" />
+      <frame id="3520:5278" name="Frame 77" x="24" y="399" width="280" height="80">
+        <frame id="3520:5279" name="Frame 71" x="0" y="0" width="280" height="14">
+          <frame id="3520:5280" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="3520:5281" name="Plocha" x="0" y="0" width="86" height="14" />
+            <text id="3520:5282" name="49,8 m² + 5,6 m2 vonku" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="3520:5283" name="Frame 74" x="0" y="22" width="280" height="14">
+          <frame id="3520:5284" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="3520:5285" name="Dispozícia" x="0" y="0" width="86" height="14" />
+            <text id="3520:5286" name="3-izbový" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="3520:5287" name="Frame 75" x="0" y="44" width="280" height="14">
+          <frame id="3520:5288" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="3520:5289" name="Orientácia" x="0" y="0" width="86" height="14" />
+            <text id="3520:5290" name="juhozápad" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="3520:5291" name="Frame 76" x="0" y="66" width="280" height="14">
+          <frame id="3520:5292" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="3520:5293" name="Exteriér" x="0" y="0" width="86" height="14" />
+            <text id="3520:5294" name="5,6 m²" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="3520:5295" name="Frame 79" x="24" y="503" width="280" height="132">
+        <instance id="3520:5296" name="Button / Primary" x="0" y="0" width="280" height="62" />
+        <instance id="3520:5297" name="Button / Primary" x="0" y="70" width="280" height="62" />
+      </frame>
+      <frame id="3520:5298" name="Frame 78" x="276" y="0" width="52" height="52">
+        <instance id="3520:5299" name="x-close" x="10" y="10" width="32" height="32" />
+      </frame>
+    </frame>
+    <frame id="3424:5524" name="Frame 14529" x="1094" y="119" width="322" height="76">
+      <frame id="3424:5525" name="Frame 63" x="10" y="10" width="302" height="56">
+        <instance id="3424:5526" name="Button / Primary" x="0" y="0" width="182" height="56" />
+        <instance id="3424:5527" name="Button / Primary" x="182" y="0" width="120" height="56" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="3424:5528" name="ponuka byvania - tabulka" x="28108" y="7268" width="1440" height="4516">
+    <instance id="3424:5529" name="Header" x="0" y="0" width="1440" height="70" />
+    <text id="3424:5530" name="PONUKA BÝVANIA" x="25" y="122" width="683" height="72" />
+    <rounded-rectangle id="3424:5531" name="Rectangle 18" x="28" y="246" width="1388" height="2590" />
+    <frame id="3424:5532" name="Frame 14515" x="60" y="387" width="1324" height="2412">
+      <frame id="3424:5533" name="header row" x="0" y="0" width="1324" height="44">
+        <frame id="3424:5534" name="vrch" x="0" y="13" width="950" height="18">
+          <frame id="3424:5535" name="top-row-item" x="0" y="0" width="200" height="18">
+            <text id="3424:5536" name="Názov jednotky" x="0" y="0" width="105" height="18" />
+            <instance id="3424:5537" name="icon-withFA" x="110" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5538" name="top-row-item" x="220" y="0" width="80" height="18">
+            <text id="3424:5539" name="Podlažie" x="0" y="0" width="55" height="18" />
+            <instance id="3424:5540" name="chevron-selector-vertical" x="59" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5541" name="top-row-item" x="320" y="0" width="130" height="18">
+            <text id="3424:5542" name="Celková plocha" x="0" y="0" width="100" height="18" />
+            <instance id="3424:5543" name="chevron-selector-vertical" x="104" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5544" name="top-row-item" x="470" y="0" width="100" height="18">
+            <text id="3424:5545" name="Exteriér" x="0" y="0" width="52" height="18" />
+            <instance id="3424:5546" name="chevron-selector-vertical" x="56" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5547" name="top-row-item" x="590" y="0" width="100" height="18">
+            <text id="3424:5548" name="Počet izieb" x="0" y="0" width="72" height="18" />
+            <instance id="3424:5549" name="chevron-selector-vertical" x="76" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5550" name="top-row-item" x="710" y="0" width="100" height="18">
+            <text id="3424:5551" name="Orientácia" x="0" y="0" width="69" height="18" />
+            <instance id="3424:5552" name="chevron-selector-vertical" x="73" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5553" name="top-row-item" x="830" y="0" width="120" height="18">
+            <text id="3424:5554" name="Cena" x="0" y="0" width="35" height="18" />
+            <instance id="3424:5555" name="chevron-selector-vertical" x="39" y="3" width="12" height="12" />
+          </frame>
+          <frame id="3424:5556" name="top-row-item" x="1174" y="2.5" width="115" height="15" hidden="true">
+            <text id="3424:5557" name="Odpracovaný čas" x="0" y="0" width="98" height="15" />
+          </frame>
+        </frame>
+      </frame>
+      <instance id="3424:5558" name="Tabuľka" x="0" y="44" width="1324" height="64" />
+      <instance id="3424:5559" name="Ateliér 02" x="0" y="108" width="1324" height="64" />
+      <instance id="3424:5560" name="Ateliér 03" x="0" y="172" width="1324" height="64" />
+      <instance id="3424:5561" name="Ateliér 04" x="0" y="236" width="1324" height="64" />
+      <instance id="3424:5562" name="Ateliér 05" x="0" y="300" width="1324" height="64" />
+      <instance id="3424:5563" name="Ateliér 06" x="0" y="364" width="1324" height="64" />
+      <instance id="3424:5564" name="Ateliér 07" x="0" y="428" width="1324" height="64" />
+      <instance id="3424:5565" name="Ateliér 08" x="0" y="492" width="1324" height="64" />
+      <instance id="3424:5566" name="Ateliér 09" x="0" y="556" width="1324" height="64" />
+      <instance id="3424:5567" name="Ateliér 10" x="0" y="620" width="1324" height="64" />
+      <instance id="3424:5568" name="Ateliér 11" x="0" y="684" width="1324" height="64" />
+      <instance id="3424:5569" name="Ateliér 12" x="0" y="748" width="1324" height="64" />
+      <instance id="3424:5570" name="Ateliér 13" x="0" y="812" width="1324" height="64" />
+      <instance id="3424:5571" name="Ateliér 14" x="0" y="876" width="1324" height="64" />
+      <instance id="3424:5572" name="Ateliér 15" x="0" y="940" width="1324" height="64" />
+      <instance id="3424:5573" name="Ateliér 16" x="0" y="1004" width="1324" height="64" />
+      <instance id="3424:5574" name="Ateliér 17" x="0" y="1068" width="1324" height="64" />
+      <instance id="3424:5575" name="Ateliér 18" x="0" y="1132" width="1324" height="64" />
+      <instance id="3424:5576" name="Ateliér 19" x="0" y="1196" width="1324" height="64" />
+      <instance id="3424:5577" name="Ateliér 20" x="0" y="1260" width="1324" height="64" />
+      <instance id="3424:5578" name="Ateliér 21" x="0" y="1324" width="1324" height="64" />
+      <instance id="3424:5579" name="Ateliér 22" x="0" y="1388" width="1324" height="64" />
+      <instance id="3424:5580" name="Ateliér 23" x="0" y="1452" width="1324" height="64" />
+      <instance id="3424:5581" name="Ateliér 24" x="0" y="1516" width="1324" height="64" />
+      <instance id="3424:5582" name="Ateliér 25" x="0" y="1580" width="1324" height="64" />
+      <instance id="3424:5583" name="Ateliér 26" x="0" y="1644" width="1324" height="64" />
+      <instance id="3424:5584" name="Ateliér 27" x="0" y="1708" width="1324" height="64" />
+      <instance id="3424:5585" name="Ateliér 28" x="0" y="1772" width="1324" height="64" />
+      <instance id="3424:5586" name="Ateliér 29" x="0" y="1836" width="1324" height="64" />
+      <instance id="3424:5587" name="Ateliér 30" x="0" y="1900" width="1324" height="64" />
+      <instance id="3424:5588" name="Ateliér 31" x="0" y="1964" width="1324" height="64" />
+      <instance id="3424:5589" name="Ateliér 32" x="0" y="2028" width="1324" height="64" />
+      <instance id="3424:5590" name="Ateliér 33" x="0" y="2092" width="1324" height="64" />
+      <instance id="3424:5591" name="Ateliér 34" x="0" y="2156" width="1324" height="64" />
+      <instance id="3424:5592" name="Byt 01" x="0" y="2220" width="1324" height="64" />
+      <instance id="3424:5593" name="Byt 02" x="0" y="2284" width="1324" height="64" />
+      <instance id="3424:5594" name="Byt 03" x="0" y="2348" width="1324" height="64" />
+    </frame>
+    <frame id="3424:5595" name="Frame 14522" x="28" y="246" width="1388" height="109">
+      <frame id="3424:5596" name="Frame 14521" x="24" y="24" width="729" height="61">
+        <frame id="3424:5597" name="Frame 14519" x="0" y="0" width="226" height="61">
+          <text id="3424:5598" name="Podlažie" x="0" y="0" width="226" height="15" />
+          <frame id="3424:5599" name="Frame 14516" x="0" y="19" width="226" height="42">
+            <instance id="3424:5600" name="Button / Primary" x="0" y="0" width="42" height="42" />
+            <instance id="3424:5601" name="Button / Primary" x="46" y="0" width="42" height="42" />
+            <instance id="3424:5602" name="Button / Primary" x="92" y="0" width="42" height="42" />
+            <instance id="3424:5603" name="Button / Primary" x="138" y="0" width="42" height="42" />
+            <instance id="3424:5604" name="Button / Primary" x="184" y="0" width="42" height="42" />
+          </frame>
+        </frame>
+        <frame id="3424:5605" name="Frame 14518" x="290" y="0" width="180" height="61">
+          <text id="3424:5606" name="Počet izieb" x="0" y="0" width="180" height="15" />
+          <frame id="3424:5607" name="Frame 14517" x="0" y="19" width="180" height="42">
+            <instance id="3424:5608" name="Button / Primary" x="0" y="0" width="42" height="42" />
+            <instance id="3424:5609" name="Button / Primary" x="46" y="0" width="42" height="42" />
+            <instance id="3424:5610" name="Button / Primary" x="92" y="0" width="42" height="42" />
+            <instance id="3424:5611" name="Button / Primary" x="138" y="0" width="42" height="42" />
+          </frame>
+        </frame>
+        <frame id="3424:5612" name="Frame 14520" x="534" y="0" width="195" height="61">
+          <text id="3424:5613" name="Stav" x="0" y="0" width="195" height="15" />
+          <frame id="3424:5614" name="Button / Language" x="0" y="19" width="195" height="42">
+            <text id="3424:5615" name="SK" x="12" y="12" width="51" height="18" />
+            <instance id="3424:5616" name="chevron-down" x="183" y="9" width="24" height="24" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <instance id="3424:5617" name="FOOTER" x="0" y="3042" width="1440" height="1474" />
+    <frame id="3424:5618" name="Frame 14529" x="1094" y="119" width="322" height="76">
+      <frame id="3424:5619" name="Frame 63" x="10" y="10" width="302" height="56">
+        <instance id="3424:5620" name="Button / Primary" x="0" y="0" width="182" height="56" />
+        <instance id="3424:5621" name="Button / Primary" x="182" y="0" width="120" height="56" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="3424:5622" name="ponuka byvania - detail jednotky" x="29672" y="7268" width="1440" height="3389">
+    <rounded-rectangle id="3424:5623" name="Rectangle 11" x="-2" y="753" width="1442" height="1091" />
+    <instance id="3424:5624" name="Header" x="0" y="0" width="1440" height="70" />
+    <rounded-rectangle id="3424:5625" name="Rectangle 18" x="24" y="226" width="1392" height="702" />
+    <frame id="3424:5626" name="Frame 14532" x="775" y="258" width="609" height="638">
+      <frame id="3424:5627" name="Frame 14537" x="0" y="0" width="609" height="370">
+        <frame id="3424:5628" name="Frame 14533" x="0" y="0" width="609" height="180">
+          <frame id="3424:5629" name="Frame 14535" x="0" y="0" width="609" height="78">
+            <text id="3424:5630" name="Ateliér 09" x="0" y="0" width="132" height="18" />
+            <text id="3424:5631" name="49,48 m²" x="0" y="26" width="609" height="52" />
+          </frame>
+          <frame id="3424:5632" name="Frame 14534" x="0" y="102" width="609" height="78">
+            <text id="3424:5633" name="Cena s DPH" x="0" y="0" width="132" height="18" />
+            <text id="3424:5634" name="280 500 €" x="0" y="26" width="609" height="52" />
+          </frame>
+        </frame>
+        <frame id="3424:5635" name="Frame 78" x="0" y="232" width="609" height="138">
+          <frame id="3424:5636" name="Frame 71" x="0" y="0" width="609" height="18">
+            <frame id="3424:5637" name="Frame 67" x="0" y="0" width="609" height="18">
+              <text id="3424:5638" name="Podlažie" x="0" y="0" width="132" height="18" />
+              <text id="3424:5639" name="3" x="140" y="0" width="469" height="18" />
+            </frame>
+          </frame>
+          <frame id="3424:5640" name="Frame 77" x="0" y="30" width="609" height="18">
+            <frame id="3424:5641" name="Frame 67" x="0" y="0" width="609" height="18">
+              <text id="3424:5642" name="Plocha" x="0" y="0" width="132" height="18" />
+              <text id="3424:5643" name="49,8 m² + 5,6 m2 vonku" x="140" y="0" width="469" height="18" />
+            </frame>
+          </frame>
+          <frame id="3424:5644" name="Frame 74" x="0" y="60" width="609" height="18">
+            <frame id="3424:5645" name="Frame 67" x="0" y="0" width="609" height="18">
+              <text id="3424:5646" name="Dispozícia" x="0" y="0" width="132" height="18" />
+              <text id="3424:5647" name="3-izbový" x="140" y="0" width="469" height="18" />
+            </frame>
+          </frame>
+          <frame id="3424:5648" name="Frame 75" x="0" y="90" width="609" height="18">
+            <frame id="3424:5649" name="Frame 67" x="0" y="0" width="609" height="18">
+              <text id="3424:5650" name="Orientácia" x="0" y="0" width="132" height="18" />
+              <text id="3424:5651" name="juhozápad" x="140" y="0" width="469" height="18" />
+            </frame>
+          </frame>
+          <frame id="3424:5652" name="Frame 76" x="0" y="120" width="609" height="18">
+            <frame id="3424:5653" name="Frame 67" x="0" y="0" width="609" height="18">
+              <text id="3424:5654" name="Exteriér" x="0" y="0" width="132" height="18" />
+              <text id="3424:5655" name="5,6 m²" x="140" y="0" width="469" height="18" />
+            </frame>
+          </frame>
+        </frame>
+        <instance id="3424:5656" name="Status-tabulka" x="510" y="0" width="99" height="50" />
+      </frame>
+      <frame id="3424:5657" name="Frame 79" x="0" y="506" width="609" height="132">
+        <instance id="3424:5658" name="Button / Primary" x="0" y="0" width="609" height="62" />
+        <instance id="3424:5659" name="Button / Primary" x="0" y="70" width="609" height="62" />
+      </frame>
+    </frame>
+    <frame id="3424:5660" name="Button / Primary" x="24" y="130" width="218" height="52">
+      <instance id="3424:5661" name="arrow-left" x="14" y="14" width="24" height="24" />
+      <text id="3424:5662" name="späť na ponuku" x="48" y="17" width="150" height="18" />
+    </frame>
+    <text id="3424:5663" name="Ateliér 09" x="274" y="122" width="320" height="72" />
+    <rounded-rectangle id="3424:5664" name="render 1" x="24" y="226" width="708" height="701" />
+    <frame id="3424:5665" name="Frame 14" x="24" y="1032" width="566" height="504">
+      <text id="3424:5666" name="Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="-5.684341886080802e-14" width="566" height="312" />
+      <text id="3424:5667" name="Stiahnite si dokument s technickým štandardom." x="0" y="364" width="566" height="26" />
+      <instance id="3424:5668" name="Button / Primary" x="0" y="442" width="347" height="62" />
+    </frame>
+    <instance id="3424:5669" name="FOOTER" x="0" y="1893" width="1440" height="1474" />
+    <rounded-rectangle id="3424:5670" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="732" y="1032" width="708" height="708" />
+    <frame id="3424:5671" name="Frame 14536" x="72" y="825" width="120" height="54">
+      <instance id="3424:5672" name="Button / Menu" x="54" y="0" width="54" height="54" />
+      <instance id="3424:5673" name="Button / Menu" x="66" y="0" width="54" height="54" />
+    </frame>
+  </frame>
+  <frame id="3424:5674" name="výber bytu - 3D walking" x="26544" y="7268" width="1440" height="900" />
+  <frame id="3589:5297" name="v3" x="21852" y="7268" width="1440" height="9178">
+    <vector id="3589:5298" name="Vector" x="735.296875" y="1976" width="72" height="845" />
+    <vector id="3589:5299" name="Vector" x="807.296875" y="1976" width="39" height="845" />
+    <vector id="3589:5300" name="Vector" x="878.296875" y="1976" width="40" height="845" />
+    <vector id="3589:5301" name="Vector" x="949.296875" y="1976" width="40" height="845" />
+    <vector id="3589:5302" name="Vector" x="1020.296875" y="1976" width="40" height="845" />
+    <vector id="3589:5303" name="Vector" x="1092.296875" y="1976" width="71" height="845" />
+    <vector id="3589:5304" name="Vector" x="1163.296875" y="1976" width="40" height="845" />
+    <vector id="3589:5305" name="Vector" x="1234.296875" y="1976" width="40" height="845" />
+    <vector id="3589:5306" name="Vector" x="1305.296875" y="1976" width="72" height="845" />
+    <vector id="3589:5307" name="Vector" x="1377.296875" y="1976" width="39" height="845" />
+    <vector id="3589:5308" name="Vector" x="735.296875" y="2757" width="681" height="39" />
+    <vector id="3589:5309" name="Vector" x="735.296875" y="2591" width="681" height="39" />
+    <vector id="3589:5310" name="Vector" x="735" y="2020" width="468" height="311" />
+    <frame id="3589:5311" name="Frame 2" x="24" y="100" width="1392" height="974">
+      <frame id="3589:5312" name="pasy" x="0" y="0" width="1392.0546875" height="974">
+        <vector id="3589:5313" name="Vector" x="0" y="0" width="39.74073791503906" height="974" />
+        <vector id="3589:5314" name="Vector" x="70.88888549804688" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="3589:5315" name="Vector" x="142.85159301757812" y="0.000022464328139903955" width="70.88888549804688" height="974" />
+        <vector id="3589:5316" name="Vector" x="213.740234375" y="0" width="39.74073791503906" height="974" />
+        <vector id="3589:5317" name="Vector" x="284.62890625" y="0.00002288818359375" width="39.74073791503906" height="974" />
+        <vector id="3589:5318" name="Vector" x="355.5185546875" y="0.00002288818359375" width="39.74073791503906" height="974" />
+        <vector id="3589:5319" name="Vector" x="427.4814453125" y="0.00002288818359375" width="38.66666793823242" height="974" />
+        <vector id="3589:5320" name="Vector" x="498.37109375" y="0.00002288818359375" width="75.18518829345703" height="974" />
+        <vector id="3589:5321" name="Vector" x="569.259765625" y="0" width="39.74073791503906" height="974" />
+        <vector id="3589:5322" name="Vector" x="640.1484375" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="3589:5323" name="Vector" x="712.0556640625" y="0" width="71" height="974" />
+        <vector id="3589:5324" name="Vector" x="783.0556640625" y="0" width="40" height="974" />
+        <vector id="3589:5325" name="Vector" x="854.0556640625" y="0" width="40" height="974" />
+        <vector id="3589:5326" name="Vector" x="926.0556640625" y="0" width="39" height="974" />
+        <vector id="3589:5327" name="Vector" x="997.0556640625" y="0" width="39" height="974" />
+        <vector id="3589:5328" name="Vector" x="1068.0556640625" y="0" width="71" height="974" />
+        <vector id="3589:5329" name="Vector" x="1139.0556640625" y="0" width="39" height="974" />
+        <vector id="3589:5330" name="Vector" x="1210.0556640625" y="0" width="39" height="974" />
+        <vector id="3589:5331" name="Vector" x="1281.0556640625" y="0" width="71" height="974" />
+        <vector id="3589:5332" name="Vector" x="1352.0556640625" y="0" width="40" height="974" />
+      </frame>
+      <frame id="3589:5333" name="logo" x="0" y="43" width="651.07421875" height="232.99993896484375">
+        <vector id="3589:5334" name="Vector" x="1.07421875" y="148.99993896484375" width="650" height="127" />
+        <vector id="3589:5335" name="Vector" x="13.07421875" y="167.99993896484375" width="59" height="89" />
+        <vector id="3589:5336" name="Vector" x="81.07421875" y="167.99993896484375" width="14" height="89" />
+        <vector id="3589:5337" name="Vector" x="109.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="3589:5338" name="Vector" x="165.07421875" y="166.99993896484375" width="91" height="92" />
+        <vector id="3589:5339" name="Vector" x="265.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="3589:5340" name="Vector" x="326.07421875" y="167.99993896484375" width="64" height="89" />
+        <vector id="3589:5341" name="Vector" x="396.07421875" y="167.99993896484375" width="93" height="89" />
+        <vector id="3589:5342" name="Vector" x="502.07421875" y="167.99993896484375" width="16" height="89" />
+        <vector id="3589:5343" name="Vector" x="531.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="3589:5344" name="Vector" x="589.07421875" y="167.99993896484375" width="50" height="89" />
+        <vector id="3589:5345" name="Vector" x="154.666015625" y="43" width="85.9259262084961" height="106.33333587646484" />
+        <vector id="3589:5346" name="Vector" x="0" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+        <vector id="3589:5347" name="Vector" x="309.333984375" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+      </frame>
+    </frame>
+    <text id="3589:5348" name="37 ateliérov a bytov" x="846" y="2050" width="313" height="237" />
+    <rounded-rectangle id="3589:5349" name="Rectangle 4" x="25" y="1104" width="1391" height="800" />
+    <instance id="3589:5350" name="Button / Gallery arrow" x="1340" y="1482" width="44" height="44" />
+    <instance id="3589:5351" name="Button / Gallery arrow" x="101" y="1482" width="44" height="44" />
+    <rounded-rectangle id="3589:5352" name="cam_03_Upd 4" x="765" y="134" width="619" height="776" />
+    <rounded-rectangle id="3589:5353" name="Rectangle 2" x="64" y="454" width="600" height="275" />
+    <instance id="3589:5354" name="Button / Primary" x="96" y="624" width="252" height="72" />
+    <text id="3589:5355" name="Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu." x="95" y="480" width="523" height="120" />
+    <instance id="3589:5356" name="Button / Text link / Large" x="460" y="648" width="173" height="27" />
+    <frame id="3589:5357" name="Frame 12" x="722" y="1768" width="664" height="104">
+      <rounded-rectangle id="3589:5358" name="Rectangle 7" x="0" y="0" width="104" height="104" />
+      <rounded-rectangle id="3589:5359" name="Rectangle 8" x="112" y="0" width="104" height="104" />
+      <rounded-rectangle id="3589:5360" name="Rectangle 9" x="224" y="0" width="104" height="104" />
+      <rounded-rectangle id="3589:5361" name="Rectangle 6" x="336" y="0" width="104" height="104" />
+      <rounded-rectangle id="3589:5362" name="Rectangle 10" x="448" y="0" width="104" height="104" />
+      <rounded-rectangle id="3589:5363" name="Rectangle 5" x="560" y="0" width="104" height="104" />
+    </frame>
+    <frame id="3589:5364" name="Frame 14" x="24" y="1976" width="449" height="332">
+      <text id="3589:5365" name="O PROJEKTE" x="0" y="0" width="449" height="72" />
+      <text id="3589:5366" name="Projekt ponúkne limitovanú kolekciu 35 ateliérov a 3 bytov s vysokými stropmi, kvalitnými materiálmi a výrazným architektonickým riešením. Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="176" width="449" height="156" />
+    </frame>
+    <text id="3589:5367" name="unikátne priestory" x="24" y="3876" width="449" height="144" />
+    <text id="3589:5368" name="odpovede na vaše otázky" x="24" y="6352" width="576" height="144" />
+    <rounded-rectangle id="3589:5369" name="Rectangle 11" x="-2" y="2893" width="1442" height="911" />
+    <frame id="3589:5370" name="Frame 15" x="850" y="3080" width="449" height="582">
+      <text id="3589:5371" name="HISTÓRIA" x="0" y="0" width="449" height="72" />
+      <text id="3589:5372" name="Projekt nadväzuje na priemyselnú históriu už z roku 1899, kedy bola založená továreň Petra Westena na smaltované nádoby. Pôvodné stavby však boli asanované a časť z nich poškodil požiar. Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss &amp; Freytag. Ich súčasťou bola budova taviarne, mlynu a skladu." x="0" y="176" width="449" height="406" />
+    </frame>
+    <frame id="3589:5373" name="Frame 35" x="24" y="6600" width="1392" height="1032">
+      <frame id="3589:5374" name="Frame 31" x="0" y="0" width="1392" height="220">
+        <text id="3589:5375" name="Predaj, registrácia a termíny" x="0" y="0" width="676" height="84" />
+        <frame id="3589:5376" name="Frame 30" x="708" y="0" width="684" height="220">
+          <instance id="3589:5377" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="3589:5378" name="FAQ" x="0" y="76" width="684" height="68" />
+          <instance id="3589:5379" name="FAQ" x="0" y="152" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="3589:5380" name="Frame 32" x="0" y="272" width="1392" height="368">
+        <text id="3589:5381" name="Ponuka a typológia" x="0" y="0" width="676" height="56" />
+        <frame id="3589:5382" name="Frame 30" x="708" y="0" width="684" height="368">
+          <instance id="3589:5383" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="3589:5384" name="FAQ" x="0" y="76" width="684" height="82" />
+          <instance id="3589:5385" name="FAQ" x="0" y="166" width="684" height="202" />
+        </frame>
+      </frame>
+      <frame id="3589:5386" name="Frame 33" x="0" y="692" width="1392" height="144">
+        <text id="3589:5387" name="Parkovanie a zázemie" x="0" y="0" width="676" height="28" />
+        <frame id="3589:5388" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="3589:5389" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="3589:5390" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="3589:5391" name="Frame 34" x="0" y="888" width="1392" height="144">
+        <text id="3589:5392" name="Financovanie" x="0" y="0" width="676" height="28" />
+        <frame id="3589:5393" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="3589:5394" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="3589:5395" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="3589:5396" name="2019-10-15_15-35-45_c 2" x="25" y="3080" width="305" height="472" />
+    <rounded-rectangle id="3589:5397" name="2019-10-15_15-35-45_c 3" x="380" y="3132" width="366" height="265" />
+    <text id="3589:5398" name="1905" x="25" y="3510" width="167" height="79" />
+    <text id="3589:5399" name="1922" x="380" y="3080" width="159" height="79" />
+    <instance id="3589:5400" name="FOOTER" x="0" y="7704" width="1440" height="1474" />
+    <rounded-rectangle id="3589:5401" name="Snímka obrazovky 2026-10-12 o 16.43.20 1" x="0" y="4208" width="1440" height="1047" />
+    <frame id="3589:5402" name="Layer_1" x="697" y="4804" width="117" height="123" />
+    <frame id="3589:5404" name="Layer_1" x="982" y="4657" width="80" height="80">
+      <frame id="3589:5405" name="bus-stop 1" x="11.000075340270996" y="11.000162124633789" width="57.43589401245117" height="57.43589401245117" />
+    </frame>
+    <frame id="3589:5437" name="Layer_1" x="1123" y="4699" width="80" height="80" />
+    <frame id="3589:5452" name="Layer_1" x="736" y="4461" width="80" height="80">
+      <frame id="3589:5453" name="swimming-pool 1" x="7" y="7" width="66" height="66" />
+    </frame>
+    <text id="3589:5461" name="Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov, ktoré zachovávajú autentický industriálny charakter miesta. Lokalita sa nachádza len kúsok od centra mesta a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne." x="732" y="3876" width="684" height="260" />
+    <frame id="3589:5462" name="Frame 25" x="24" y="4443" width="447" height="578">
+      <text id="3589:5463" name="Pešo. na skok." x="32" y="32" width="235" height="104" />
+      <frame id="3589:5464" name="Frame 26" x="32" y="240" width="383" height="306">
+        <frame id="3589:5465" name="Frame 26" x="0" y="0" width="383" height="51">
+          <text id="3589:5466" name="Vienna Gate (lekáreň, potraviny)" x="0" y="16" width="240" height="18" />
+          <text id="3589:5467" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="3589:5468" name="Frame 25" x="0" y="51" width="383" height="51">
+          <text id="3589:5469" name="Kúpalisko matadorka" x="0" y="16" width="157" height="18" />
+          <text id="3589:5470" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="3589:5471" name="Frame 24" x="0" y="102" width="383" height="51">
+          <text id="3589:5472" name="ŽST Petržalka" x="0" y="16" width="100" height="18" />
+          <text id="3589:5473" name="6 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="3589:5474" name="Frame 27" x="0" y="153" width="383" height="51">
+          <text id="3589:5475" name="Väčšie potraviny" x="0" y="16" width="124" height="18" />
+          <text id="3589:5476" name="10 min." x="332" y="16" width="51" height="18" />
+        </frame>
+        <frame id="3589:5477" name="Frame 29" x="0" y="204" width="383" height="51">
+          <text id="3589:5478" name="Sad Janka Kráľa" x="0" y="16" width="119" height="18" />
+          <text id="3589:5479" name="25 min." x="331" y="16" width="52" height="18" />
+        </frame>
+        <frame id="3589:5480" name="Frame 28" x="0" y="255" width="383" height="51">
+          <text id="3589:5481" name="Bratislavský hrad" x="0" y="16" width="128" height="18" />
+          <text id="3589:5482" name="40 min." x="329" y="16" width="54" height="18" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="3589:5483" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="732" y="5413" width="708" height="868" />
+    <frame id="3589:5484" name="Frame 45" x="24" y="5413" width="449" height="424">
+      <text id="3589:5485" name="prejdite sa vašim novým bytom" x="0" y="0" width="449" height="288" />
+      <text id="3589:5486" name="Žiadne statické rendery - prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí." x="0" y="320" width="332" height="104" />
+    </frame>
+    <instance id="3589:5487" name="Button / Primary" x="928" y="5811" width="316" height="72" />
+    <instance id="3589:5488" name="Header" x="0" y="0" width="1440" height="70" />
+    <instance id="3589:5489" name="Button / Zoom" x="658" y="1441" width="126" height="126" />
+    <instance id="3589:5490" name="LOGO" x="380" y="3516" width="207.04766845703125" height="62" />
+  </frame>
+  <frame id="4905:8613" name="overlay - success" x="24234" y="14436" width="1440" height="900">
+    <vector id="4905:8614" name="Vector" x="735.296875" y="-5763" width="72" height="845" />
+    <vector id="4905:8615" name="Vector" x="807.296875" y="-5763" width="39" height="845" />
+    <vector id="4905:8616" name="Vector" x="878.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:8617" name="Vector" x="949.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:8618" name="Vector" x="1020.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:8619" name="Vector" x="1092.296875" y="-5763" width="71" height="845" />
+    <vector id="4905:8620" name="Vector" x="1163.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:8621" name="Vector" x="1234.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:8622" name="Vector" x="1305.296875" y="-5763" width="72" height="845" />
+    <vector id="4905:8623" name="Vector" x="1377.296875" y="-5763" width="39" height="845" />
+    <vector id="4905:8624" name="Vector" x="735.296875" y="-4982" width="681" height="39" />
+    <vector id="4905:8625" name="Vector" x="735.296875" y="-5148" width="681" height="39" />
+    <vector id="4905:8626" name="Vector" x="735" y="-5719" width="468" height="311" />
+    <frame id="4905:8627" name="Frame 2" x="24" y="-7639" width="1392" height="974">
+      <frame id="4905:8628" name="pasy" x="0" y="0" width="1392.0546875" height="974">
+        <vector id="4905:8629" name="Vector" x="0" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:8630" name="Vector" x="70.88888549804688" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="4905:8631" name="Vector" x="142.85159301757812" y="0.000022464328139903955" width="70.88888549804688" height="974" />
+        <vector id="4905:8632" name="Vector" x="213.740234375" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:8633" name="Vector" x="284.62890625" y="0.00002288818359375" width="39.74073791503906" height="974" />
+        <vector id="4905:8634" name="Vector" x="355.51953125" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:8635" name="Vector" x="427.48046875" y="0" width="38.66666793823242" height="974" />
+        <vector id="4905:8636" name="Vector" x="498.37109375" y="0.00002288818359375" width="75.18518829345703" height="974" />
+        <vector id="4905:8637" name="Vector" x="569.259765625" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:8638" name="Vector" x="640.1484375" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="4905:8639" name="Vector" x="712.0546875" y="0" width="71" height="974" />
+        <vector id="4905:8640" name="Vector" x="783.0546875" y="0" width="40" height="974" />
+        <vector id="4905:8641" name="Vector" x="854.0546875" y="0" width="40" height="974" />
+        <vector id="4905:8642" name="Vector" x="926.0546875" y="0" width="39" height="974" />
+        <vector id="4905:8643" name="Vector" x="997.0546875" y="0" width="39" height="974" />
+        <vector id="4905:8644" name="Vector" x="1068.0546875" y="0" width="71" height="974" />
+        <vector id="4905:8645" name="Vector" x="1139.0546875" y="0" width="39" height="974" />
+        <vector id="4905:8646" name="Vector" x="1210.0546875" y="0" width="39" height="974" />
+        <vector id="4905:8647" name="Vector" x="1281.0546875" y="0" width="71" height="974" />
+        <vector id="4905:8648" name="Vector" x="1352.0546875" y="0" width="40" height="974" />
+      </frame>
+      <frame id="4905:8649" name="logo" x="0" y="43" width="651.07421875" height="232.99993896484375">
+        <vector id="4905:8650" name="Vector" x="1.07421875" y="148.99993896484375" width="650" height="127" />
+        <vector id="4905:8651" name="Vector" x="13.07421875" y="167.99993896484375" width="59" height="89" />
+        <vector id="4905:8652" name="Vector" x="81.07421875" y="167.99993896484375" width="14" height="89" />
+        <vector id="4905:8653" name="Vector" x="109.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:8654" name="Vector" x="165.07421875" y="166.99993896484375" width="91" height="92" />
+        <vector id="4905:8655" name="Vector" x="265.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:8656" name="Vector" x="326.07421875" y="167.99993896484375" width="64" height="89" />
+        <vector id="4905:8657" name="Vector" x="396.07421875" y="167.99993896484375" width="93" height="89" />
+        <vector id="4905:8658" name="Vector" x="502.07421875" y="167.99993896484375" width="16" height="89" />
+        <vector id="4905:8659" name="Vector" x="531.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:8660" name="Vector" x="589.07421875" y="167.99993896484375" width="50" height="89" />
+        <vector id="4905:8661" name="Vector" x="154.666015625" y="43" width="85.9259262084961" height="106.33333587646484" />
+        <vector id="4905:8662" name="Vector" x="0" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+        <vector id="4905:8663" name="Vector" x="309.333984375" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+      </frame>
+    </frame>
+    <text id="4905:8664" name="37 ateliérov a bytov" x="846" y="-5689" width="313" height="237" />
+    <rounded-rectangle id="4905:8665" name="Rectangle 4" x="25" y="-6635" width="1391" height="800" />
+    <instance id="4905:8666" name="Button / Gallery arrow" x="1340" y="-6257" width="44" height="44" />
+    <instance id="4905:8667" name="Button / Gallery arrow" x="101" y="-6257" width="44" height="44" />
+    <rounded-rectangle id="4905:8668" name="cam_03_Upd 4" x="765" y="-7605" width="619" height="776" />
+    <rounded-rectangle id="4905:8669" name="Rectangle 2" x="64" y="-7285" width="600" height="275" />
+    <instance id="4905:8670" name="Button / Primary" x="96" y="-7115" width="252" height="72" />
+    <text id="4905:8671" name="Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu." x="95" y="-7259" width="523" height="120" />
+    <instance id="4905:8672" name="Button / Text link / Large" x="460" y="-7091" width="173" height="27" />
+    <frame id="4905:8673" name="Frame 12" x="722" y="-5971" width="664" height="104">
+      <rounded-rectangle id="4905:8674" name="Rectangle 7" x="0" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:8675" name="Rectangle 8" x="112" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:8676" name="Rectangle 9" x="224" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:8677" name="Rectangle 6" x="336" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:8678" name="Rectangle 10" x="448" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:8679" name="Rectangle 5" x="560" y="0" width="104" height="104" />
+    </frame>
+    <frame id="4905:8680" name="Frame 14" x="24" y="-5763" width="449" height="332">
+      <text id="4905:8681" name="O PROJEKTE" x="0" y="0" width="449" height="72" />
+      <text id="4905:8682" name="Projekt ponúkne limitovanú kolekciu 35 ateliérov a 3 bytov s vysokými stropmi, kvalitnými materiálmi a výrazným architektonickým riešením. Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="176" width="449" height="156" />
+    </frame>
+    <text id="4905:8683" name="unikátne priestory" x="24" y="-3863" width="449" height="144" />
+    <text id="4905:8684" name="odpovede na vaše otázky" x="24" y="-1387" width="576" height="144" />
+    <rounded-rectangle id="4905:8685" name="Rectangle 11" x="-2" y="-4846" width="1442" height="911" />
+    <frame id="4905:8686" name="Frame 15" x="850" y="-4659" width="449" height="582">
+      <text id="4905:8687" name="HISTÓRIA" x="0" y="0" width="449" height="72" />
+      <text id="4905:8688" name="Projekt nadväzuje na priemyselnú históriu už z roku 1899, kedy bola založená továreň Petra Westena na smaltované nádoby. Pôvodné stavby však boli asanované a časť z nich poškodil požiar. Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss &amp; Freytag. Ich súčasťou bola budova taviarne, mlynu a skladu." x="0" y="176" width="449" height="406" />
+    </frame>
+    <frame id="4905:8689" name="Frame 35" x="24" y="-1139" width="1392" height="1032">
+      <frame id="4905:8690" name="Frame 31" x="0" y="0" width="1392" height="220">
+        <text id="4905:8691" name="Predaj, registrácia a termíny" x="0" y="0" width="676" height="84" />
+        <frame id="4905:8692" name="Frame 30" x="708" y="0" width="684" height="220">
+          <instance id="4905:8693" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:8694" name="FAQ" x="0" y="76" width="684" height="68" />
+          <instance id="4905:8695" name="FAQ" x="0" y="152" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="4905:8696" name="Frame 32" x="0" y="272" width="1392" height="368">
+        <text id="4905:8697" name="Ponuka a typológia" x="0" y="0" width="676" height="56" />
+        <frame id="4905:8698" name="Frame 30" x="708" y="0" width="684" height="368">
+          <instance id="4905:8699" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:8700" name="FAQ" x="0" y="76" width="684" height="82" />
+          <instance id="4905:8701" name="FAQ" x="0" y="166" width="684" height="202" />
+        </frame>
+      </frame>
+      <frame id="4905:8702" name="Frame 33" x="0" y="692" width="1392" height="144">
+        <text id="4905:8703" name="Parkovanie a zázemie" x="0" y="0" width="676" height="28" />
+        <frame id="4905:8704" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="4905:8705" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:8706" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="4905:8707" name="Frame 34" x="0" y="888" width="1392" height="144">
+        <text id="4905:8708" name="Financovanie" x="0" y="0" width="676" height="28" />
+        <frame id="4905:8709" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="4905:8710" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:8711" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="4905:8712" name="2019-10-15_15-35-45_c 2" x="25" y="-4659" width="305" height="472" />
+    <rounded-rectangle id="4905:8713" name="2019-10-15_15-35-45_c 3" x="380" y="-4607" width="366" height="265" />
+    <text id="4905:8714" name="1905" x="25" y="-4229" width="167" height="79" />
+    <text id="4905:8715" name="1922" x="380" y="-4659" width="159" height="79" />
+    <instance id="4905:8716" name="FOOTER" x="0" y="-35" width="1440" height="1474" />
+    <rounded-rectangle id="4905:8717" name="Snímka obrazovky 2026-10-12 o 16.43.20 1" x="0" y="-3531" width="1440" height="1047" />
+    <frame id="4905:8718" name="Layer_1" x="697" y="-2935" width="117" height="123" />
+    <frame id="4905:8720" name="Layer_1" x="982" y="-3082" width="80" height="80">
+      <frame id="4905:8721" name="bus-stop 1" x="11.000075340270996" y="11.000162124633789" width="57.43589401245117" height="57.43589401245117" />
+    </frame>
+    <frame id="4905:8753" name="Layer_1" x="1123" y="-3040" width="80" height="80" />
+    <frame id="4905:8768" name="Layer_1" x="736" y="-3278" width="80" height="80">
+      <frame id="4905:8769" name="swimming-pool 1" x="7" y="7" width="66" height="66" />
+    </frame>
+    <text id="4905:8777" name="Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov, ktoré zachovávajú autentický industriálny charakter miesta. Lokalita sa nachádza len kúsok od centra mesta a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne." x="732" y="-3863" width="684" height="260" />
+    <frame id="4905:8778" name="Frame 25" x="24" y="-3296" width="447" height="578">
+      <text id="4905:8779" name="Pešo. na skok." x="32" y="32" width="235" height="104" />
+      <frame id="4905:8780" name="Frame 26" x="32" y="240" width="383" height="306">
+        <frame id="4905:8781" name="Frame 26" x="0" y="0" width="383" height="51">
+          <text id="4905:8782" name="Vienna Gate (lekáreň, potraviny)" x="0" y="16" width="240" height="18" />
+          <text id="4905:8783" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:8784" name="Frame 25" x="0" y="51" width="383" height="51">
+          <text id="4905:8785" name="Kúpalisko matadorka" x="0" y="16" width="157" height="18" />
+          <text id="4905:8786" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:8787" name="Frame 24" x="0" y="102" width="383" height="51">
+          <text id="4905:8788" name="ŽST Petržalka" x="0" y="16" width="100" height="18" />
+          <text id="4905:8789" name="6 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:8790" name="Frame 27" x="0" y="153" width="383" height="51">
+          <text id="4905:8791" name="Väčšie potraviny" x="0" y="16" width="124" height="18" />
+          <text id="4905:8792" name="10 min." x="332" y="16" width="51" height="18" />
+        </frame>
+        <frame id="4905:8793" name="Frame 29" x="0" y="204" width="383" height="51">
+          <text id="4905:8794" name="Sad Janka Kráľa" x="0" y="16" width="119" height="18" />
+          <text id="4905:8795" name="25 min." x="331" y="16" width="52" height="18" />
+        </frame>
+        <frame id="4905:8796" name="Frame 28" x="0" y="255" width="383" height="51">
+          <text id="4905:8797" name="Bratislavský hrad" x="0" y="16" width="128" height="18" />
+          <text id="4905:8798" name="40 min." x="329" y="16" width="54" height="18" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="4905:8799" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="732" y="-2326" width="708" height="868" />
+    <frame id="4905:8800" name="Frame 45" x="24" y="-2326" width="449" height="424">
+      <text id="4905:8801" name="prejdite sa vašim novým bytom" x="0" y="0" width="449" height="288" />
+      <text id="4905:8802" name="Žiadne statické rendery - prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí." x="0" y="320" width="332" height="104" />
+    </frame>
+    <instance id="4905:8803" name="Button / Primary" x="928" y="-1928" width="316" height="72" />
+    <instance id="4905:8804" name="Header" x="0" y="-7739" width="1440" height="70" />
+    <rounded-rectangle id="4905:8985" name="Rectangle 19" x="0" y="0" width="1440" height="900" />
+    <frame id="4905:8986" name="success" x="370" y="159" width="700" height="582">
+      <frame id="4905:8987" name="Layer_1" x="269" y="0" width="163" height="222" />
+      <text id="4905:8991" name="potvrdzovací e-mail je na ceste" x="106" y="274" width="488" height="104" />
+      <text id="4905:8992" name="Na vašu e-mailovú adresu bol odoslaný potvrdzovací odkaz. Pre potvrdenie naň, prosím, kliknite." x="94" y="402" width="512" height="48" />
+      <instance id="4905:8993" name="x-close" x="644" y="24" width="32" height="32" />
+      <frame id="4905:8994" name="Frame 46" x="287" y="474" width="126" height="64">
+        <text id="4905:8995" name="Zavrieť" x="24" y="22" width="78" height="20" />
+      </frame>
+    </frame>
+    <instance id="4905:8805" name="Button / Zoom" x="658" y="-6298" width="126" height="126" />
+    <instance id="4905:8806" name="LOGO" x="380" y="-4223" width="207.04766845703125" height="62" />
+  </frame>
+  <frame id="4905:8999" name="overlay - error" x="24234" y="15469" width="1440" height="900">
+    <vector id="4905:9000" name="Vector" x="735.296875" y="-5763" width="72" height="845" />
+    <vector id="4905:9001" name="Vector" x="807.296875" y="-5763" width="39" height="845" />
+    <vector id="4905:9002" name="Vector" x="878.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:9003" name="Vector" x="949.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:9004" name="Vector" x="1020.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:9005" name="Vector" x="1092.296875" y="-5763" width="71" height="845" />
+    <vector id="4905:9006" name="Vector" x="1163.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:9007" name="Vector" x="1234.296875" y="-5763" width="40" height="845" />
+    <vector id="4905:9008" name="Vector" x="1305.296875" y="-5763" width="72" height="845" />
+    <vector id="4905:9009" name="Vector" x="1377.296875" y="-5763" width="39" height="845" />
+    <vector id="4905:9010" name="Vector" x="735.296875" y="-4982" width="681" height="39" />
+    <vector id="4905:9011" name="Vector" x="735.296875" y="-5148" width="681" height="39" />
+    <vector id="4905:9012" name="Vector" x="735" y="-5719" width="468" height="311" />
+    <frame id="4905:9013" name="Frame 2" x="24" y="-7639" width="1392" height="974">
+      <frame id="4905:9014" name="pasy" x="0" y="0" width="1392.0546875" height="974">
+        <vector id="4905:9015" name="Vector" x="0" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:9016" name="Vector" x="70.88888549804688" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="4905:9017" name="Vector" x="142.85159301757812" y="0.000022464328139903955" width="70.88888549804688" height="974" />
+        <vector id="4905:9018" name="Vector" x="213.740234375" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:9019" name="Vector" x="284.62890625" y="0.00002288818359375" width="39.74073791503906" height="974" />
+        <vector id="4905:9020" name="Vector" x="355.51953125" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:9021" name="Vector" x="427.48046875" y="0" width="38.66666793823242" height="974" />
+        <vector id="4905:9022" name="Vector" x="498.37109375" y="0.00002288818359375" width="75.18518829345703" height="974" />
+        <vector id="4905:9023" name="Vector" x="569.259765625" y="0" width="39.74073791503906" height="974" />
+        <vector id="4905:9024" name="Vector" x="640.1484375" y="0.000022464328139903955" width="39.74073791503906" height="974" />
+        <vector id="4905:9025" name="Vector" x="712.0546875" y="0" width="71" height="974" />
+        <vector id="4905:9026" name="Vector" x="783.0546875" y="0" width="40" height="974" />
+        <vector id="4905:9027" name="Vector" x="854.0546875" y="0" width="40" height="974" />
+        <vector id="4905:9028" name="Vector" x="926.0546875" y="0" width="39" height="974" />
+        <vector id="4905:9029" name="Vector" x="997.0546875" y="0" width="39" height="974" />
+        <vector id="4905:9030" name="Vector" x="1068.0546875" y="0" width="71" height="974" />
+        <vector id="4905:9031" name="Vector" x="1139.0546875" y="0" width="39" height="974" />
+        <vector id="4905:9032" name="Vector" x="1210.0546875" y="0" width="39" height="974" />
+        <vector id="4905:9033" name="Vector" x="1281.0546875" y="0" width="71" height="974" />
+        <vector id="4905:9034" name="Vector" x="1352.0546875" y="0" width="40" height="974" />
+      </frame>
+      <frame id="4905:9035" name="logo" x="0" y="43" width="651.07421875" height="232.99993896484375">
+        <vector id="4905:9036" name="Vector" x="1.07421875" y="148.99993896484375" width="650" height="127" />
+        <vector id="4905:9037" name="Vector" x="13.07421875" y="167.99993896484375" width="59" height="89" />
+        <vector id="4905:9038" name="Vector" x="81.07421875" y="167.99993896484375" width="14" height="89" />
+        <vector id="4905:9039" name="Vector" x="109.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:9040" name="Vector" x="165.07421875" y="166.99993896484375" width="91" height="92" />
+        <vector id="4905:9041" name="Vector" x="265.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:9042" name="Vector" x="326.07421875" y="167.99993896484375" width="64" height="89" />
+        <vector id="4905:9043" name="Vector" x="396.07421875" y="167.99993896484375" width="93" height="89" />
+        <vector id="4905:9044" name="Vector" x="502.07421875" y="167.99993896484375" width="16" height="89" />
+        <vector id="4905:9045" name="Vector" x="531.07421875" y="167.99993896484375" width="51" height="89" />
+        <vector id="4905:9046" name="Vector" x="589.07421875" y="167.99993896484375" width="50" height="89" />
+        <vector id="4905:9047" name="Vector" x="154.666015625" y="43" width="85.9259262084961" height="106.33333587646484" />
+        <vector id="4905:9048" name="Vector" x="0" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+        <vector id="4905:9049" name="Vector" x="309.333984375" y="61.25927734375" width="85.9259262084961" height="88.0740737915039" />
+      </frame>
+    </frame>
+    <text id="4905:9050" name="37 ateliérov a bytov" x="846" y="-5689" width="313" height="237" />
+    <rounded-rectangle id="4905:9051" name="Rectangle 4" x="25" y="-6635" width="1391" height="800" />
+    <instance id="4905:9052" name="Button / Gallery arrow" x="1340" y="-6257" width="44" height="44" />
+    <instance id="4905:9053" name="Button / Gallery arrow" x="101" y="-6257" width="44" height="44" />
+    <rounded-rectangle id="4905:9054" name="cam_03_Upd 4" x="765" y="-7605" width="619" height="776" />
+    <rounded-rectangle id="4905:9055" name="Rectangle 2" x="64" y="-7285" width="600" height="275" />
+    <instance id="4905:9056" name="Button / Primary" x="96" y="-7115" width="252" height="72" />
+    <text id="4905:9057" name="Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu." x="95" y="-7259" width="523" height="120" />
+    <instance id="4905:9058" name="Button / Text link / Large" x="460" y="-7091" width="173" height="27" />
+    <frame id="4905:9059" name="Frame 12" x="722" y="-5971" width="664" height="104">
+      <rounded-rectangle id="4905:9060" name="Rectangle 7" x="0" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:9061" name="Rectangle 8" x="112" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:9062" name="Rectangle 9" x="224" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:9063" name="Rectangle 6" x="336" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:9064" name="Rectangle 10" x="448" y="0" width="104" height="104" />
+      <rounded-rectangle id="4905:9065" name="Rectangle 5" x="560" y="0" width="104" height="104" />
+    </frame>
+    <frame id="4905:9066" name="Frame 14" x="24" y="-5763" width="449" height="332">
+      <text id="4905:9067" name="O PROJEKTE" x="0" y="0" width="449" height="72" />
+      <text id="4905:9068" name="Projekt ponúkne limitovanú kolekciu 35 ateliérov a 3 bytov s vysokými stropmi, kvalitnými materiálmi a výrazným architektonickým riešením. Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="176" width="449" height="156" />
+    </frame>
+    <text id="4905:9069" name="unikátne priestory" x="24" y="-3863" width="449" height="144" />
+    <text id="4905:9070" name="odpovede na vaše otázky" x="24" y="-1387" width="576" height="144" />
+    <rounded-rectangle id="4905:9071" name="Rectangle 11" x="-2" y="-4846" width="1442" height="911" />
+    <frame id="4905:9072" name="Frame 15" x="850" y="-4659" width="449" height="582">
+      <text id="4905:9073" name="HISTÓRIA" x="0" y="0" width="449" height="72" />
+      <text id="4905:9074" name="Projekt nadväzuje na priemyselnú históriu už z roku 1899, kedy bola založená továreň Petra Westena na smaltované nádoby. Pôvodné stavby však boli asanované a časť z nich poškodil požiar. Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss &amp; Freytag. Ich súčasťou bola budova taviarne, mlynu a skladu." x="0" y="176" width="449" height="406" />
+    </frame>
+    <frame id="4905:9075" name="Frame 35" x="24" y="-1139" width="1392" height="1032">
+      <frame id="4905:9076" name="Frame 31" x="0" y="0" width="1392" height="220">
+        <text id="4905:9077" name="Predaj, registrácia a termíny" x="0" y="0" width="676" height="84" />
+        <frame id="4905:9078" name="Frame 30" x="708" y="0" width="684" height="220">
+          <instance id="4905:9079" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:9080" name="FAQ" x="0" y="76" width="684" height="68" />
+          <instance id="4905:9081" name="FAQ" x="0" y="152" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="4905:9082" name="Frame 32" x="0" y="272" width="1392" height="368">
+        <text id="4905:9083" name="Ponuka a typológia" x="0" y="0" width="676" height="56" />
+        <frame id="4905:9084" name="Frame 30" x="708" y="0" width="684" height="368">
+          <instance id="4905:9085" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:9086" name="FAQ" x="0" y="76" width="684" height="82" />
+          <instance id="4905:9087" name="FAQ" x="0" y="166" width="684" height="202" />
+        </frame>
+      </frame>
+      <frame id="4905:9088" name="Frame 33" x="0" y="692" width="1392" height="144">
+        <text id="4905:9089" name="Parkovanie a zázemie" x="0" y="0" width="676" height="28" />
+        <frame id="4905:9090" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="4905:9091" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:9092" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+      <frame id="4905:9093" name="Frame 34" x="0" y="888" width="1392" height="144">
+        <text id="4905:9094" name="Financovanie" x="0" y="0" width="676" height="28" />
+        <frame id="4905:9095" name="Frame 30" x="708" y="0" width="684" height="144">
+          <instance id="4905:9096" name="FAQ" x="0" y="0" width="684" height="68" />
+          <instance id="4905:9097" name="FAQ" x="0" y="76" width="684" height="68" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="4905:9098" name="2019-10-15_15-35-45_c 2" x="25" y="-4659" width="305" height="472" />
+    <rounded-rectangle id="4905:9099" name="2019-10-15_15-35-45_c 3" x="380" y="-4607" width="366" height="265" />
+    <text id="4905:9100" name="1905" x="25" y="-4229" width="167" height="79" />
+    <text id="4905:9101" name="1922" x="380" y="-4659" width="159" height="79" />
+    <instance id="4905:9102" name="FOOTER" x="0" y="-35" width="1440" height="1474" />
+    <rounded-rectangle id="4905:9103" name="Snímka obrazovky 2026-10-12 o 16.43.20 1" x="0" y="-3531" width="1440" height="1047" />
+    <frame id="4905:9104" name="Layer_1" x="697" y="-2935" width="117" height="123" />
+    <frame id="4905:9106" name="Layer_1" x="982" y="-3082" width="80" height="80">
+      <frame id="4905:9107" name="bus-stop 1" x="11.000075340270996" y="11.000162124633789" width="57.43589401245117" height="57.43589401245117" />
+    </frame>
+    <frame id="4905:9139" name="Layer_1" x="1123" y="-3040" width="80" height="80" />
+    <frame id="4905:9154" name="Layer_1" x="736" y="-3278" width="80" height="80">
+      <frame id="4905:9155" name="swimming-pool 1" x="7" y="7" width="66" height="66" />
+    </frame>
+    <text id="4905:9163" name="Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov, ktoré zachovávajú autentický industriálny charakter miesta. Lokalita sa nachádza len kúsok od centra mesta a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne." x="732" y="-3863" width="684" height="260" />
+    <frame id="4905:9164" name="Frame 25" x="24" y="-3296" width="447" height="578">
+      <text id="4905:9165" name="Pešo. na skok." x="32" y="32" width="235" height="104" />
+      <frame id="4905:9166" name="Frame 26" x="32" y="240" width="383" height="306">
+        <frame id="4905:9167" name="Frame 26" x="0" y="0" width="383" height="51">
+          <text id="4905:9168" name="Vienna Gate (lekáreň, potraviny)" x="0" y="16" width="240" height="18" />
+          <text id="4905:9169" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:9170" name="Frame 25" x="0" y="51" width="383" height="51">
+          <text id="4905:9171" name="Kúpalisko matadorka" x="0" y="16" width="157" height="18" />
+          <text id="4905:9172" name="4 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:9173" name="Frame 24" x="0" y="102" width="383" height="51">
+          <text id="4905:9174" name="ŽST Petržalka" x="0" y="16" width="100" height="18" />
+          <text id="4905:9175" name="6 min." x="339" y="16" width="44" height="18" />
+        </frame>
+        <frame id="4905:9176" name="Frame 27" x="0" y="153" width="383" height="51">
+          <text id="4905:9177" name="Väčšie potraviny" x="0" y="16" width="124" height="18" />
+          <text id="4905:9178" name="10 min." x="332" y="16" width="51" height="18" />
+        </frame>
+        <frame id="4905:9179" name="Frame 29" x="0" y="204" width="383" height="51">
+          <text id="4905:9180" name="Sad Janka Kráľa" x="0" y="16" width="119" height="18" />
+          <text id="4905:9181" name="25 min." x="331" y="16" width="52" height="18" />
+        </frame>
+        <frame id="4905:9182" name="Frame 28" x="0" y="255" width="383" height="51">
+          <text id="4905:9183" name="Bratislavský hrad" x="0" y="16" width="128" height="18" />
+          <text id="4905:9184" name="40 min." x="329" y="16" width="54" height="18" />
+        </frame>
+      </frame>
+    </frame>
+    <rounded-rectangle id="4905:9185" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="732" y="-2326" width="708" height="868" />
+    <frame id="4905:9186" name="Frame 45" x="24" y="-2326" width="449" height="424">
+      <text id="4905:9187" name="prejdite sa vašim novým bytom" x="0" y="0" width="449" height="288" />
+      <text id="4905:9188" name="Žiadne statické rendery - prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí." x="0" y="320" width="332" height="104" />
+    </frame>
+    <instance id="4905:9189" name="Button / Primary" x="928" y="-1928" width="316" height="72" />
+    <instance id="4905:9190" name="Header" x="0" y="-7739" width="1440" height="70" />
+    <rounded-rectangle id="4905:9191" name="Rectangle 19" x="0" y="0" width="1440" height="900" />
+    <frame id="4905:9192" name="success" x="370" y="159" width="700" height="582">
+      <frame id="4905:9193" name="Layer_1" x="269" y="0" width="163" height="222" />
+      <text id="4905:9197" name="niečo sa pokazilo" x="222" y="274" width="256" height="104" />
+      <text id="4905:9198" name="Skúste znovu vyplniť formulár." x="94" y="402" width="512" height="24" />
+      <instance id="4905:9199" name="x-close" x="644" y="24" width="32" height="32" />
+      <frame id="4905:9200" name="Frame 46" x="287" y="474" width="126" height="64">
+        <text id="4905:9201" name="Zavrieť" x="24" y="22" width="78" height="20" />
+      </frame>
+    </frame>
+    <instance id="4905:9202" name="Button / Zoom" x="658" y="-6298" width="126" height="126" />
+    <instance id="4905:9203" name="LOGO" x="380" y="-4223" width="207.04766845703125" height="62" />
+  </frame>
+  <frame id="3604:10168" name="TEXT stránka" x="31236" y="7268" width="1440" height="3838">
+    <instance id="3604:10169" name="Header" x="0" y="0" width="1440" height="70" />
+    <text id="3604:10170" name="Ochrana osobných údajov" x="25" y="122" width="565" height="144" />
+    <instance id="3604:10171" name="FOOTER" x="0" y="2364" width="1440" height="1474" />
+    <frame id="3604:10284" name="Frame 37" x="732" y="122" width="684" height="2190">
+      <frame id="3604:10285" name="Frame 35" x="52" y="52" width="580" height="2086">
+        <frame id="3604:10286" name="Frame 48" x="0" y="0" width="580" height="170">
+          <text id="3604:10287" name="1. Kto spracúva Vaše osobné údaje?" x="0" y="0" width="580" height="35" />
+          <text id="3604:10288" name="Prevádzkovateľom je [názov spoločnosti], so sídlom [adresa sídla], IČO [IČO] (ďalej „my“ alebo „prevádzkovateľ“)." x="0" y="55" width="580" height="115" />
+        </frame>
+        <frame id="3604:10289" name="Frame 49" x="0" y="222" width="580" height="316">
+          <text id="3604:10290" name="2. Na koho sa tieto zásady vzťahujú?" x="0" y="0" width="580" height="35" />
+          <text id="3604:10291" name="Tieto zásady vysvetľujú spracúvanie osobných údajov návštevníkov nášho webu [webová adresa] a fyzických osôb, ktoré nás kontaktujú alebo zas" x="0" y="55" width="580" height="261" />
+        </frame>
+        <frame id="3604:10292" name="Frame 50" x="0" y="590" width="580" height="568">
+          <text id="3604:10293" name="3. Aké osobné údaje spracúvame a odkiaľ ich získavame?" x="0" y="0" width="580" height="70" />
+          <text id="3604:10294" name="Vďaka zápisu v ZHS dodávateľ nebude pri verejných obstarávaniach musieť opakovane predkladať najmä Výpis z registra trestov preukazujúci, že dodávateľ a ani osoby oprávnené konať za neho neboli právoplatne odsúdené za trestné činy uvedené v zákone Potvrdenia zo zdravotných poisťovní, Sociálnej poisťovne a daňového úradu preukazujúce, že subjekt nemá nedoplatky. Potvrdenie súdu o tom, nebol na jeho majetok vyhlásený konkurz, nie je v reštrukturalizácii, nie je v likvidácii, ani nebolo proti nemu zastavené konkurzné konanie pre nedostatok majetku alebo zrušený konkurz pre nedostatok majetku. Podnikateľské oprávnenie. Čestné vyhlásnie o tom, že nemá uložený zákaz účasti vo verejnom obstarávaní potvrdený konečným rozhodnutím. Treba poznamenať, že stav nedoplatkov sa môže každý mesiac meniť, a preto si ho môže obstarávateľ kedykoľvek overovať." x="0" y="90" width="580" height="478" />
+        </frame>
+        <frame id="3604:10295" name="Frame 51" x="0" y="1210" width="580" height="876">
+          <text id="3604:10296" name="4. Na aké účely a na akom právnom základe údaje používame?" x="0" y="0" width="580" height="70" />
+          <text id="3604:10297" name="Vybavenie dopytu a obchodná spolupráca Osobné údaje kontaktných osôb používame na zodpovedanie dopytov, dohodnutie rokovania, prípravu cenových ponúk, objednávok a zmlúv, overenie oprávnenia zastupovať organizáciu, koordináciu dodávok a služieb a komunikáciu súvisiacu s konkrétnym dopytom alebo obchodnou spoluprácou. Právnym základom je oprávnený záujem podľa čl. 6 ods. 1 písm. f) GDPR. Týmto záujmom je účelná komunikácia s organizáciami a riadne vytváranie a plnenie obchodných vzťahov. Oprávnený záujem uplatňujeme len vtedy, ak je spracúvanie nevyhnutné a nad týmto záujmom neprevažujú Vaše záujmy alebo základné práva a slobody. Účtovné a zákonné povinnosti Údaje v účtovných dokladoch a súvisiacich evidenciách spracúvame na vedenie účtovníctva, preukázanie obchodných prípadov a plnenie súvisiacich zákonných povinností. Právnym základom je čl. 6 ods. 1 písm. c) GDPR, najmä v spojení so zákonom č. 431/2002 Z. z. o účtovníctve. Ochrana práv a bezpečnosť V potrebnom rozsahu spracúvame údaje aj na preukazovanie, uplatňovanie alebo obhajovanie právnych nárokov a na ochranu webu a informačných systémov pred zneužitím. Právnym základom je čl. 6 ods. 1 písm. f) GDPR. Oprávnenými záujmami sú ochrana našich práv, bezpečnosť komunikácie a spoľahlivá prevádzka služieb. Vybavovanie žiadostí podľa GDPR Osobné údaje spracúvame na vybavovanie Vašich žiadostí o výkon práv podľa GDPR a na preukázanie ich vybavenia. Právnym základom je plnenie zákonnej povinnosti podľa čl. 6 ods. 1 písm. c) GDPR." x="0" y="90" width="580" height="786" />
+        </frame>
+      </frame>
+    </frame>
+    <text id="3604:10186" name="Podľa nariadenia GDPR (Nariadenie (EÚ) 2016/679) a vnútroštátnym predpisom" x="25" y="295" width="565" height="52" />
+  </frame>
+  <frame id="4901:7064" name="Mobile - ponuka byvania - tabulka" x="36290" y="7204" width="402" height="5862">
+    <ellipse id="4901:7065" name="Ellipse 3" x="162" y="809" width="76" height="76" />
+    <ellipse id="4901:7066" name="Ellipse 2" x="272" y="809" width="76" height="76" />
+    <instance id="4901:7067" name="footer-mobile" x="0" y="4421" width="402" height="1390" />
+    <frame id="4901:7068" name="Ponuka bývania" x="0" y="122" width="402" height="4299">
+      <text id="4901:7069" name="PONUKA BÝVANIA" x="20" y="32" width="362" height="40" />
+      <frame id="4901:7070" name="Frame 14529" x="20" y="104" width="362" height="68">
+        <frame id="4901:7071" name="Frame 63" x="10" y="10" width="342" height="48">
+          <instance id="4901:7072" name="Button / Primary" x="0" y="0" width="171" height="48" />
+          <instance id="4901:7073" name="Button / Primary" x="171" y="0" width="171" height="48" />
+        </frame>
+      </frame>
+      <frame id="4901:7074" name="Filtre" x="20" y="204" width="362" height="303">
+        <frame id="4901:7075" name="Frame 14526" x="20" y="20" width="322" height="105">
+          <frame id="4901:7076" name="Frame 14519" x="0" y="0" width="153" height="105">
+            <text id="4901:7077" name="Podlažie" x="0" y="0" width="153" height="13" />
+            <frame id="4901:7078" name="Frame 14516" x="0" y="21" width="153" height="84">
+              <instance id="4901:7079" name="Button / Primary" x="0" y="0" width="40" height="40" />
+              <instance id="4901:7080" name="Button / Primary" x="44" y="0" width="40" height="40" />
+              <instance id="4901:7081" name="Button / Primary" x="88" y="0" width="40" height="40" />
+              <instance id="4901:7082" name="Button / Primary" x="0" y="44" width="40" height="40" />
+              <instance id="4901:7083" name="Button / Primary" x="44" y="44" width="40" height="40" />
+            </frame>
+          </frame>
+          <frame id="4901:7084" name="Frame 14518" x="169" y="0" width="153" height="105">
+            <text id="4901:7085" name="Počet izieb" x="0" y="0" width="153" height="13" />
+            <frame id="4901:7086" name="Frame 14517" x="0" y="21" width="153" height="84">
+              <instance id="4901:7087" name="Button / Primary" x="0" y="0" width="40" height="40" />
+              <instance id="4901:7088" name="Button / Primary" x="44" y="0" width="40" height="40" />
+              <instance id="4901:7089" name="Button / Primary" x="88" y="0" width="40" height="40" />
+              <instance id="4901:7090" name="Button / Primary" x="0" y="44" width="40" height="40" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4901:7091" name="Frame 14520" x="20" y="141" width="322" height="63">
+          <text id="4901:7092" name="Stav" x="0" y="0" width="322" height="13" />
+          <frame id="4901:7093" name="Button / Language" x="0" y="21" width="322" height="42">
+            <text id="4901:7094" name="Všetky" x="12" y="13.5" width="45" height="15" />
+            <instance id="4901:7095" name="chevron-down" x="310" y="9" width="24" height="24" />
+          </frame>
+        </frame>
+        <frame id="4901:7096" name="Frame 14527" x="20" y="220" width="322" height="63">
+          <text id="4901:7097" name="Zoradiť podľa" x="0" y="0" width="322" height="13" />
+          <frame id="4901:7098" name="Button / Language" x="0" y="21" width="322" height="42">
+            <text id="4901:7099" name="Celková plocha" x="12" y="13.5" width="99" height="15" />
+            <instance id="4901:7100" name="chevron-down" x="310" y="9" width="24" height="24" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4901:7101" name="Jednotky" x="20" y="539" width="362" height="3572">
+        <instance id="4901:7102" name="Ateliér 01" x="0" y="0" width="362" height="228" />
+        <instance id="4901:7103" name="Ateliér 02" x="0" y="244" width="362" height="228" />
+        <instance id="4901:7104" name="Ateliér 03" x="0" y="488" width="362" height="228" />
+        <instance id="4901:7105" name="Ateliér 04" x="0" y="732" width="362" height="204" />
+        <instance id="4901:7106" name="Ateliér 05" x="0" y="952" width="362" height="228" />
+        <instance id="4901:7107" name="Ateliér 06" x="0" y="1196" width="362" height="228" />
+        <instance id="4901:7108" name="Ateliér 07" x="0" y="1440" width="362" height="228" />
+        <instance id="4901:7109" name="Ateliér 08" x="0" y="1684" width="362" height="228" />
+        <instance id="4901:7110" name="Ateliér 09" x="0" y="1928" width="362" height="228" />
+        <instance id="4901:7111" name="Ateliér 10" x="0" y="2172" width="362" height="204" />
+        <instance id="4901:7112" name="Ateliér 11" x="0" y="2392" width="362" height="228" />
+        <instance id="4901:7113" name="Ateliér 12" x="0" y="2636" width="362" height="228" />
+        <instance id="4901:7114" name="Ateliér 13" x="0" y="2880" width="362" height="228" />
+        <instance id="4901:7115" name="Ateliér 14" x="0" y="3124" width="362" height="228" />
+        <instance id="4901:7116" name="Ateliér 15" x="0" y="3368" width="362" height="204" />
+      </frame>
+      <instance id="4901:7117" name="Button / Primary" x="20" y="4143" width="362" height="64" />
+    </frame>
+    <instance id="4901:7118" name="Status bar - iPhone" x="0" y="0" width="402" height="62" />
+    <instance id="4901:7119" name="Header" x="0" y="62" width="402" height="60" />
+  </frame>
+  <frame id="4901:7120" name="Mobile - ponuka byvania - 3D" x="37342" y="7204" width="402" height="2429">
+    <instance id="4901:7121" name="Status bar - iPhone" x="0" y="0" width="402" height="62" />
+    <frame id="4901:7122" name="Ponuka bývania" x="0" y="122" width="402" height="204">
+      <text id="4901:7123" name="PONUKA BÝVANIA" x="20" y="32" width="362" height="40" />
+      <frame id="4901:7124" name="Frame 14529" x="20" y="104" width="362" height="68">
+        <frame id="4901:7125" name="Frame 63" x="10" y="10" width="342" height="48">
+          <instance id="4901:7126" name="Button / Primary" x="0" y="0" width="171" height="48" />
+          <instance id="4901:7127" name="Button / Primary" x="171" y="0" width="171" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4901:7128" name="Frame 14527" x="0" y="326" width="402" height="2069">
+      <rounded-rectangle id="4901:7129" name="Rectangle 5" x="0" y="0" width="402" height="627" />
+      <instance id="4901:7130" name="footer-mobile" x="0" y="679" width="402" height="1390" />
+      <frame id="4901:7131" name="Frame 25" x="0" y="172" width="402" height="455">
+        <frame id="4901:7132" name="Frame 14528" x="24" y="24" width="354" height="147">
+          <frame id="4901:7133" name="Frame 72" x="0" y="0" width="165" height="139">
+            <text id="4901:7134" name="Ateliér 23" x="0" y="0" width="101" height="20" />
+            <frame id="4901:7135" name="Frame 69" x="0" y="32" width="137" height="32">
+              <text id="4901:7136" name="5. podlažie" x="0" y="0" width="83" height="14" />
+              <text id="4901:7137" name="Ateliér s galériou" x="0" y="18" width="137" height="14" />
+            </frame>
+            <text id="4901:7138" name="280 500 €" x="0" y="76" width="98" height="20" />
+            <instance id="4901:7139" name="Status-tabulka" x="0" y="108" width="62" height="31" />
+          </frame>
+          <frame id="4901:7140" name="Frame 73" x="181" y="0" width="173" height="147">
+            <rounded-rectangle id="4901:7141" name="Rectangle 17" x="25" y="14" width="123" height="119" />
+            <instance id="4901:7142" name="Button / Zoom" x="52" y="39" width="70" height="70" />
+          </frame>
+        </frame>
+        <frame id="4901:7143" name="Frame 77" x="24" y="191" width="354" height="80">
+          <frame id="4901:7144" name="Frame 71" x="0" y="0" width="354" height="14">
+            <frame id="4901:7145" name="Frame 67" x="0" y="0" width="354" height="14">
+              <text id="4901:7146" name="Plocha" x="0" y="0" width="173" height="14" />
+              <text id="4901:7147" name="44,2 m2 + 44,2 m2 vonku" x="181" y="0" width="173" height="14" />
+            </frame>
+          </frame>
+          <frame id="4901:7148" name="Frame 74" x="0" y="22" width="354" height="14">
+            <frame id="4901:7149" name="Frame 67" x="0" y="0" width="354" height="14">
+              <text id="4901:7150" name="Dispozícia" x="0" y="0" width="173" height="14" />
+              <text id="4901:7151" name="3-izbový" x="181" y="0" width="173" height="14" />
+            </frame>
+          </frame>
+          <frame id="4901:7152" name="Frame 75" x="0" y="44" width="354" height="14">
+            <frame id="4901:7153" name="Frame 67" x="0" y="0" width="354" height="14">
+              <text id="4901:7154" name="Orientácia" x="0" y="0" width="173" height="14" />
+              <text id="4901:7155" name="juhozápad" x="181" y="0" width="173" height="14" />
+            </frame>
+          </frame>
+          <frame id="4901:7156" name="Frame 76" x="0" y="66" width="354" height="14">
+            <frame id="4901:7157" name="Frame 67" x="0" y="0" width="354" height="14">
+              <text id="4901:7158" name="Exteriér" x="0" y="0" width="173" height="14" />
+              <text id="4901:7159" name="5,6 m²" x="181" y="0" width="173" height="14" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4901:7160" name="Frame 79" x="24" y="291" width="354" height="104">
+          <instance id="4901:7161" name="Button / Primary" x="0" y="0" width="354" height="48" />
+          <instance id="4901:7162" name="Button / Primary" x="0" y="56" width="354" height="48" />
+        </frame>
+        <text id="4901:7163" name="Zavrieť" x="173.5" y="415" width="55" height="16" />
+      </frame>
+    </frame>
+    <instance id="4901:7164" name="Header" x="0" y="62" width="402" height="60" />
+  </frame>
+  <frame id="4901:7165" name="Mobile - ponuka byvania - 3D" x="36816" y="7204" width="402" height="2429">
+    <instance id="4901:7166" name="Status bar - iPhone" x="0" y="0" width="402" height="62" />
+    <frame id="4901:7167" name="Ponuka bývania" x="0" y="122" width="402" height="204">
+      <text id="4901:7168" name="PONUKA BÝVANIA" x="20" y="32" width="362" height="40" />
+      <frame id="4901:7169" name="Frame 14529" x="20" y="104" width="362" height="68">
+        <frame id="4901:7170" name="Frame 63" x="10" y="10" width="342" height="48">
+          <instance id="4901:7171" name="Button / Primary" x="0" y="0" width="171" height="48" />
+          <instance id="4901:7172" name="Button / Primary" x="171" y="0" width="171" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4901:7173" name="Frame 14527" x="0" y="326" width="402" height="2069">
+      <rounded-rectangle id="4901:7174" name="Rectangle 4" x="0" y="0" width="402" height="627" />
+      <instance id="4901:7175" name="footer-mobile" x="0" y="679" width="402" height="1390" />
+    </frame>
+    <instance id="4901:7176" name="Header" x="0" y="62" width="402" height="60" />
+  </frame>
+  <frame id="4901:7177" name="Mobile - ponuka byvania - 3D detail" x="37868" y="7204" width="402" height="874" />
+  <frame id="4901:7208" name="Mobile - ponuka byvania - detail jednotky" x="38394" y="7204" width="402" height="3280">
+    <instance id="4901:7209" name="Status bar - iPhone" x="0" y="0" width="402" height="62" />
+    <frame id="4901:7210" name="Technický štandard" x="0" y="810" width="402" height="910">
+      <frame id="4901:7211" name="Frame 14" x="20" y="172" width="362" height="344">
+        <text id="4901:7212" name="Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="-2.842170943040401e-14" width="362" height="192" />
+        <text id="4901:7213" name="Stiahnite si dokument s technickým štandardom." x="0" y="216" width="362" height="40" />
+        <instance id="4901:7214" name="Button / Primary" x="0" y="280" width="362" height="64" />
+      </frame>
+      <rounded-rectangle id="4901:7215" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="0" y="548" width="402" height="362" />
+    </frame>
+    <frame id="4901:7216" name="Ateliér 09" x="0" y="122" width="402" height="784">
+      <frame id="4901:7217" name="Frame 14540" x="20" y="32" width="250" height="52">
+        <frame id="4901:7218" name="Button / Primary" x="0" y="0" width="52" height="52">
+          <instance id="4901:7219" name="arrow-left" x="14" y="14" width="24" height="24" />
+          <text id="4901:7220" name="späť na ponuku" x="48" y="17" width="150" height="18" hidden="true" />
+        </frame>
+        <text id="4901:7221" name="Ateliér 09" x="72" y="6" width="178" height="40" />
+      </frame>
+      <frame id="4901:7222" name="Detail jednotky" x="20" y="104" width="362" height="680">
+        <frame id="4901:7223" name="Vizualizácia" x="0" y="0" width="362" height="292">
+          <rounded-rectangle id="4901:7224" name="render 1" x="0" y="0" width="362" height="358" />
+          <frame id="4901:7225" name="Frame 14541" x="20" y="218" width="322" height="54">
+            <instance id="4901:7226" name="Status-tabulka" x="0" y="8.5" width="68" height="37" />
+            <frame id="4901:7227" name="Frame 14536" x="206" y="0" width="116" height="54">
+              <instance id="4901:7228" name="Button / Menu" x="54" y="0" width="54" height="54" />
+              <instance id="4901:7229" name="Button / Menu" x="62" y="0" width="54" height="54" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="4901:7230" name="Informácie o jednotke" x="0" y="292" width="362" height="388">
+          <frame id="4901:7231" name="Frame 14532" x="20" y="24" width="322" height="340">
+            <frame id="4901:7232" name="Frame 14537" x="0" y="0" width="322" height="212">
+              <frame id="4901:7233" name="Frame 14533" x="0" y="0" width="322" height="52">
+                <frame id="4901:7234" name="Frame 14535" x="0" y="0" width="155" height="52">
+                  <text id="4901:7235" name="Ateliér 09" x="0" y="0" width="132" height="14" />
+                  <text id="4901:7236" name="49,48 m²" x="0" y="20" width="155" height="32" />
+                </frame>
+                <frame id="4901:7237" name="Frame 14534" x="167" y="0" width="155" height="52">
+                  <text id="4901:7238" name="Cena s DPH" x="0" y="0" width="132" height="14" />
+                  <text id="4901:7239" name="280 500 €" x="0" y="20" width="155" height="32" />
+                </frame>
+              </frame>
+              <frame id="4901:7240" name="Frame 78" x="0" y="72" width="322" height="140">
+                <frame id="4901:7241" name="Frame 67" x="0" y="0" width="155" height="36">
+                  <text id="4901:7242" name="Podlažie" x="0" y="0" width="90" height="14" />
+                  <text id="4901:7243" name="3" x="0" y="20" width="155" height="16" />
+                </frame>
+                <frame id="4901:7244" name="Frame 67" x="167" y="0" width="155" height="36">
+                  <text id="4901:7245" name="Dispozícia" x="0" y="0" width="90" height="14" />
+                  <text id="4901:7246" name="3-izbový" x="0" y="20" width="155" height="16" />
+                </frame>
+                <frame id="4901:7247" name="Frame 67" x="0" y="52" width="155" height="36">
+                  <text id="4901:7248" name="Plocha" x="0" y="0" width="90" height="14" />
+                  <text id="4901:7249" name="49,8 m²" x="0" y="20" width="155" height="16" />
+                </frame>
+                <frame id="4901:7250" name="Frame 67" x="167" y="52" width="155" height="36">
+                  <text id="4901:7251" name="Exteriér" x="0" y="0" width="90" height="14" />
+                  <text id="4901:7252" name="5,6 m²" x="0" y="20" width="155" height="16" />
+                </frame>
+                <frame id="4901:7253" name="Frame 67" x="0" y="104" width="155" height="36">
+                  <text id="4901:7254" name="Orientácia" x="0" y="0" width="90" height="14" />
+                  <text id="4901:7255" name="juhozápad" x="0" y="20" width="155" height="16" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="4901:7256" name="Frame 14538" x="0" y="236" width="322" height="104">
+              <instance id="4901:7257" name="Button / Primary" x="0" y="0" width="322" height="48" />
+              <instance id="4901:7258" name="Button / Primary" x="0" y="56" width="322" height="48" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <instance id="4901:7259" name="footer-mobile" x="0" y="1792" width="402" height="1421" />
+    <instance id="4901:7260" name="Header" x="0" y="62" width="402" height="60" />
+  </frame>
+  <frame id="4901:7261" name="HP Mobile - 402w" x="35764" y="7204" width="402" height="9434">
+    <frame id="4901:7262" name="Frame 43" x="10" y="130" width="382" height="507">
+      <frame id="4901:7263" name="pasy" x="0" y="0" width="382" height="441">
+        <vector id="4901:7264" name="Vector" x="0" y="0" width="23" height="441" />
+        <vector id="4901:7265" name="Vector" x="39" y="0" width="23" height="441" />
+        <vector id="4901:7266" name="Vector" x="81" y="0" width="39" height="441" />
+        <vector id="4901:7267" name="Vector" x="120" y="0" width="23" height="441" />
+        <vector id="4901:7268" name="Vector" x="160" y="0" width="23" height="441" />
+        <vector id="4901:7269" name="Vector" x="199" y="0" width="23" height="441" />
+        <vector id="4901:7270" name="Vector" x="240" y="0" width="22" height="441" />
+        <vector id="4901:7271" name="Vector" x="279" y="0" width="43" height="441" />
+        <vector id="4901:7272" name="Vector" x="320" y="0" width="23" height="441" />
+        <vector id="4901:7273" name="Vector" x="359" y="0" width="23" height="441" />
+      </frame>
+      <frame id="4901:7274" name="logo" x="0" y="22.4912109375" width="381.9986877441406" height="133.31797790527344">
+        <vector id="4901:7275" name="Vector" x="0.62890625" y="81.29541015625" width="381.3697814941406" height="74.51377868652344" />
+        <vector id="4901:7276" name="Vector" x="7.669921875" y="92.44329833984375" width="34.616634368896484" height="52.218318939208984" />
+        <vector id="4901:7277" name="Vector" x="47.56640625" y="92.44329833984375" width="8.214118003845215" height="52.218318939208984" />
+        <vector id="4901:7278" name="Vector" x="63.99609375" y="92.44329833984375" width="29.9228572845459" height="52.218318939208984" />
+        <vector id="4901:7279" name="Vector" x="96.8515625" y="91.85662841796875" width="53.391761779785156" height="53.978485107421875" />
+        <vector id="4901:7280" name="Vector" x="155.525390625" y="92.44329833984375" width="29.9228572845459" height="52.218318939208984" />
+        <vector id="4901:7281" name="Vector" x="191.31431579589844" y="92.44329833984375" width="37.55025100708008" height="52.218318939208984" />
+        <vector id="4901:7282" name="Vector" x="232.384765625" y="92.44329833984375" width="54.56521224975586" height="52.218318939208984" />
+        <vector id="4901:7283" name="Vector" x="294.578125" y="92.44329833984375" width="9.38756275177002" height="52.218318939208984" />
+        <vector id="4901:7284" name="Vector" x="311.5936279296875" y="92.44329833984375" width="29.9228572845459" height="52.218318939208984" />
+        <vector id="4901:7285" name="Vector" x="345.625" y="92.44329833984375" width="29.33613395690918" height="52.218318939208984" />
+        <vector id="4901:7286" name="Vector" x="87" y="22.4912109375" width="48" height="59" />
+        <vector id="4901:7287" name="Vector" x="0" y="32.4912109375" width="48" height="49" />
+        <vector id="4901:7288" name="Vector" x="174" y="32.4912109375" width="48" height="49" />
+      </frame>
+    </frame>
+    <text id="4901:7289" name="Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu. Viac" x="21" y="677" width="361" height="149" />
+    <rounded-rectangle id="4901:7290" name="Rectangle 4" x="0" y="986" width="402" height="550" />
+    <frame id="4901:7291" name="Frame 12" x="20" y="1421" width="412" height="52">
+      <rounded-rectangle id="4901:7292" name="Rectangle 7" x="0" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7293" name="Rectangle 8" x="60" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7294" name="Rectangle 9" x="120" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7295" name="Rectangle 6" x="180" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7296" name="Rectangle 10" x="240" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7297" name="Rectangle 5" x="300" y="0" width="52" height="52" />
+      <rounded-rectangle id="4901:7298" name="Rectangle 11" x="360" y="0" width="52" height="52" />
+    </frame>
+    <frame id="4901:7299" name="Frame 14" x="24" y="1582" width="358" height="252">
+      <text id="4901:7300" name="O PROJEKTE" x="0" y="-3.552713678800501e-14" width="358" height="52" />
+      <text id="4901:7301" name="Projekt ponúkne limitovanú kolekciu 35 ateliérov a 3 bytov s vysokými stropmi, kvalitnými materiálmi a výrazným architektonickým riešením. Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná." x="0" y="84" width="358" height="168" />
+    </frame>
+    <frame id="4901:7302" name="pasy2" x="10" y="1908" width="382" height="474">
+      <vector id="4901:7303" name="Vector" x="10" y="1908" width="41" height="474" />
+      <vector id="4901:7304" name="Vector" x="51" y="1908" width="21" height="474" />
+      <vector id="4901:7305" name="Vector" x="90" y="1908" width="23" height="474" />
+      <vector id="4901:7306" name="Vector" x="130" y="1908" width="23" height="474" />
+      <vector id="4901:7307" name="Vector" x="170" y="1908" width="22" height="474" />
+      <vector id="4901:7308" name="Vector" x="210" y="1908" width="40" height="474" />
+      <vector id="4901:7309" name="Vector" x="250" y="1908" width="23" height="474" />
+      <vector id="4901:7310" name="Vector" x="290" y="1908" width="22" height="474" />
+      <vector id="4901:7311" name="Vector" x="330" y="1908" width="40" height="474" />
+      <vector id="4901:7312" name="Vector" x="370" y="1908" width="22" height="474" />
+      <vector id="4901:7313" name="Vector" x="10" y="2346" width="382" height="22" />
+      <vector id="4901:7314" name="Vector" x="10" y="2253" width="382" height="22" />
+    </frame>
+    <vector id="4901:7315" name="Vector" x="10" y="1933" width="263" height="174" />
+    <text id="4901:7316" name="37 ateliérov a bytov" x="46" y="1944" width="191" height="144" />
+    <rounded-rectangle id="4901:7317" name="cam_03_Upd 1" x="63" y="332" width="349" height="305" />
+    <rounded-rectangle id="4901:7318" name="Rectangle 11" x="0" y="2453" width="402" height="1297" />
+    <rounded-rectangle id="4901:7319" name="2019-10-15_15-35-45_c 2" x="0" y="2531" width="267" height="413" />
+    <rounded-rectangle id="4901:7320" name="2019-10-15_15-35-45_c 3" x="116" y="2815" width="286" height="270" />
+    <text id="4901:7321" name="1905" x="82" y="2502" width="103" height="48" />
+    <text id="4901:7322" name="1922" x="211" y="3053" width="97" height="48" />
+    <frame id="4901:7323" name="Frame 36" x="20" y="3187" width="362" height="444">
+      <text id="4901:7324" name="HISTÓRIA" x="0" y="-2.842170943040401e-14" width="362" height="52" />
+      <text id="4901:7325" name="Projekt nadväzuje na priemyselnú históriu už z roku 1899, kedy bola založená továreň Petra Westena na smaltované nádoby. Pôvodné stavby však boli asanované a časť z nich poškodil požiar. Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss &amp; Freytag. Ich súčasťou bola budova taviarne, mlynu a skladu." x="0" y="84" width="362" height="360" />
+    </frame>
+    <frame id="4901:7326" name="Frame 41" x="20" y="3814" width="362" height="520">
+      <text id="4901:7327" name="unikátne priestory" x="0" y="-2.842170943040401e-14" width="362" height="104" />
+      <text id="4901:7328" name="Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov, ktoré zachovávajú autentický industriálny charakter miesta. Lokalita sa nachádza len kúsok od centra mesta a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne." x="0" y="136" width="362" height="384" />
+    </frame>
+    <rounded-rectangle id="4901:7329" name="Snímka obrazovky 2026-10-12 o 16.43.20 1" x="0" y="4398" width="402" height="603" />
+    <frame id="4901:7330" name="Layer_1" x="302" y="4691" width="52" height="52">
+      <frame id="4901:7331" name="bus-stop 1" x="4.000075340270996" y="4.000162124633789" width="44" height="44" />
+    </frame>
+    <frame id="4901:7363" name="Layer_1" x="201" y="4574" width="52" height="52">
+      <frame id="4901:7364" name="swimming-pool 1" x="4" y="4" width="44" height="44" />
+    </frame>
+    <frame id="4901:7372" name="Layer_1" x="172" y="4805" width="75" height="79" />
+    <frame id="4901:7374" name="Frame 25" x="20" y="4935" width="362" height="400">
+      <text id="4901:7375" name="Pešo. na skok." x="32" y="32" width="299" height="40" />
+      <frame id="4901:7376" name="Frame 26" x="32" y="104" width="298" height="264">
+        <frame id="4901:7377" name="Frame 26" x="0" y="0" width="141" height="90">
+          <text id="4901:7378" name="Vienna Gate (lekáreň, potraviny)" x="0" y="16" width="141" height="30" />
+          <text id="4901:7379" name="4 min." x="0" y="58" width="39" height="15" />
+        </frame>
+        <frame id="4901:7380" name="Frame 25" x="157" y="0" width="141" height="90">
+          <text id="4901:7381" name="Kúpalisko matadorka" x="0" y="16" width="141" height="30" />
+          <text id="4901:7382" name="4 min." x="0" y="58" width="39" height="15" />
+        </frame>
+        <frame id="4901:7383" name="Frame 24" x="0" y="102" width="141" height="75">
+          <text id="4901:7384" name="ŽST Petržalka" x="0" y="16" width="88" height="15" />
+          <text id="4901:7385" name="6 min." x="0" y="43" width="38" height="15" />
+        </frame>
+        <frame id="4901:7386" name="Frame 27" x="157" y="102" width="141" height="75">
+          <text id="4901:7387" name="Väčšie potraviny" x="0" y="16" width="108" height="15" />
+          <text id="4901:7388" name="10 min." x="0" y="43" width="45" height="15" />
+        </frame>
+        <frame id="4901:7389" name="Frame 29" x="0" y="189" width="141" height="75">
+          <text id="4901:7390" name="Sad Janka Kráľa" x="0" y="16" width="104" height="15" />
+          <text id="4901:7391" name="25 min." x="0" y="43" width="46" height="15" />
+        </frame>
+        <frame id="4901:7392" name="Frame 28" x="157" y="189" width="141" height="75">
+          <text id="4901:7393" name="Bratislavský hrad" x="0" y="16" width="112" height="15" />
+          <text id="4901:7394" name="40 min." x="0" y="43" width="48" height="15" />
+        </frame>
+      </frame>
+    </frame>
+    <text id="4901:7395" name="odpovede na vaše otázky" x="20" y="6195" width="362" height="156" />
+    <frame id="4901:7396" name="Frame 35" x="20" y="6403" width="362" height="1529">
+      <frame id="4901:7397" name="Frame 31" x="0" y="0" width="362" height="342">
+        <text id="4901:7398" name="Predaj, registrácia a termíny" x="0" y="0" width="362" height="56" />
+        <frame id="4901:7399" name="Frame 30" x="0" y="80" width="362" height="262">
+          <instance id="4901:7400" name="FAQ" x="0" y="0" width="362" height="82" />
+          <instance id="4901:7401" name="FAQ" x="0" y="90" width="362" height="82" />
+          <instance id="4901:7402" name="FAQ" x="0" y="180" width="362" height="82" />
+        </frame>
+      </frame>
+      <frame id="4901:7403" name="Frame 32" x="0" y="394" width="362" height="583">
+        <text id="4901:7404" name="Ponuka a typológia" x="0" y="0" width="362" height="28" />
+        <frame id="4901:7405" name="Frame 30" x="0" y="52" width="362" height="531">
+          <instance id="4901:7406" name="FAQ" x="0" y="0" width="362" height="105" />
+          <instance id="4901:7407" name="FAQ" x="0" y="113" width="362" height="105" />
+          <instance id="4901:7408" name="FAQ" x="0" y="226" width="362" height="305" />
+        </frame>
+      </frame>
+      <frame id="4901:7409" name="Frame 33" x="0" y="1029" width="362" height="224">
+        <text id="4901:7410" name="Parkovanie a zázemie" x="0" y="0" width="362" height="28" />
+        <frame id="4901:7411" name="Frame 30" x="0" y="52" width="362" height="172">
+          <instance id="4901:7412" name="FAQ" x="0" y="0" width="362" height="82" />
+          <instance id="4901:7413" name="FAQ" x="0" y="90" width="362" height="82" />
+        </frame>
+      </frame>
+      <frame id="4901:7414" name="Frame 34" x="0" y="1305" width="362" height="224">
+        <text id="4901:7415" name="Financovanie" x="0" y="0" width="362" height="28" />
+        <frame id="4901:7416" name="Frame 30" x="0" y="52" width="362" height="172">
+          <instance id="4901:7417" name="FAQ" x="0" y="0" width="362" height="82" />
+          <instance id="4901:7418" name="FAQ" x="0" y="90" width="362" height="82" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4901:7419" name="swipe-left 1" x="189" y="1492" width="24" height="24" />
+    <instance id="4901:7430" name="footer-mobile" x="0" y="7996" width="402" height="1390" />
+    <rounded-rectangle id="4901:7431" name="Snímka obrazovky 2026-10-23 o 14.09.27 1" x="0" y="5415" width="402" height="700" />
+    <instance id="4901:7432" name="Button / Primary" x="20" y="5999" width="362" height="72" />
+    <text id="4901:7433" name="prejdite sa vašim novým bytom" x="20" y="5455" width="362" height="132" />
+    <instance id="4901:7434" name="Button / Primary" x="20" y="862" width="362" height="72" />
+    <instance id="4901:7435" name="Status bar - iPhone" x="0" y="0" width="402" height="62" />
+    <instance id="4901:7436" name="Header" x="0" y="62" width="402" height="60" />
+  </frame>
+  <frame id="4901:7437" name="Menu open" x="38920" y="7204" width="402" height="393">
+    <rounded-rectangle id="4901:7438" name="Rectangle 16" x="0" y="0" width="402" height="393" />
+    <frame id="4901:7439" name="menu" x="20" y="107" width="362" height="142">
+      <text id="4901:7440" name="O projekte" x="109" y="0" width="144" height="26" />
+      <text id="4901:7441" name="lokalita" x="124" y="58" width="114" height="26" />
+      <text id="4901:7442" name="história" x="126.5" y="116" width="109" height="26" />
+    </frame>
+    <frame id="4901:7443" name="top bar" x="10" y="5" width="388" height="50">
+      <instance id="4901:7444" name="LOGO" x="0" y="5.386159896850586" width="131" height="39.22768020629883" />
+      <frame id="4901:7445" name="Frame 60" x="338" y="0" width="50" height="50">
+        <frame id="4901:7446" name="Frame 6" x="50" y="0" width="50" height="50">
+          <instance id="4901:7447" name="x-close" x="13" y="13" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="4901:7448" name="Frame 61" x="20" y="301" width="362" height="72">
+      <frame id="4901:7449" name="button" x="0" y="0" width="103" height="72">
+        <text id="4901:7450" name="SK" x="23" y="27" width="23" height="18" />
+        <instance id="4901:7451" name="chevron-down" x="80" y="24" width="24" height="24" />
+      </frame>
+      <frame id="4901:7452" name="Frame 46" x="115" y="0" width="247" height="72">
+        <text id="4901:7453" name="PONUKA bývania" x="24" y="27" width="153" height="18" />
+        <instance id="4901:7454" name="arrow-right" x="199" y="24" width="24" height="24" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="4901:8570" name="v2" x="21852" y="6151" width="1440" height="856">
+    <frame id="4901:8571" name="Frame 56" x="65" y="93" width="1351" height="646">
+      <frame id="4901:8572" name="Frame 58" x="0" y="0" width="348" height="646">
+        <text id="4901:8573" name="Formulárové polia" x="0" y="0" width="348" height="35" />
+        <frame id="4901:8574" name="Frame 48" x="0" y="67" width="350" height="86">
+          <text id="4901:8575" name="Default" x="0" y="0" width="350" height="18" />
+          <frame id="4901:8576" name="Frame 19" x="0" y="34" width="350" height="52">
+            <text id="4901:8577" name="Telefónne číslo" x="16" y="16" width="126" height="20" />
+          </frame>
+        </frame>
+        <frame id="4901:8578" name="Frame 50" x="0" y="185" width="350" height="86">
+          <text id="4901:8579" name="Hover" x="0" y="0" width="350" height="18" />
+          <frame id="4901:8580" name="Frame 25" x="0" y="34" width="350" height="52">
+            <text id="4901:8581" name="Telefónne číslo" x="16" y="16" width="126" height="20" />
+          </frame>
+        </frame>
+        <frame id="4901:8582" name="Frame 51" x="0" y="303" width="350" height="86">
+          <text id="4901:8583" name="Aktívny stav" x="0" y="0" width="350" height="18" />
+          <frame id="4901:8584" name="Frame 17" x="0" y="34" width="350" height="52">
+            <text id="4901:8585" name="Aktívne píšem" x="16" y="16" width="120" height="20" />
+            <line id="4901:8586" name="Line 2" x="136" y="10" width="0.0000013987664715386927" height="32" />
+          </frame>
+        </frame>
+        <frame id="4901:8587" name="Frame 49" x="0" y="421" width="350" height="86">
+          <text id="4901:8588" name="Vyplnené" x="0" y="0" width="350" height="18" />
+          <frame id="4901:8589" name="Frame 18" x="0" y="34" width="350" height="52">
+            <text id="4901:8590" name="Peter Vzorovič" x="16" y="16" width="122" height="20" />
+          </frame>
+        </frame>
+        <frame id="4901:8591" name="Frame 53" x="0" y="539" width="350" height="107">
+          <text id="4901:8592" name="Zabudnuté" x="0" y="0" width="350" height="18" />
+          <frame id="4901:8593" name="Frame 52" x="0" y="34" width="350" height="73">
+            <frame id="4901:8594" name="Frame 24" x="0" y="0" width="350" height="52">
+              <text id="4901:8595" name="Telefónne číslo" x="16" y="16" width="126" height="20" />
+            </frame>
+            <text id="4901:8596" name="Toto pole je povinné vyplniť" x="0" y="60" width="350" height="13" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4901:8597" name="Frame 57" x="548" y="0" width="440" height="227">
+        <text id="4901:8598" name="Súhlasy" x="0" y="0" width="440" height="35" />
+        <frame id="4901:8599" name="Frame 55" x="0" y="67" width="440" height="64">
+          <text id="4901:8600" name="Default" x="0" y="0" width="440" height="18" />
+          <frame id="4901:8601" name="Frame 22" x="0" y="34" width="440" height="30">
+            <rounded-rectangle id="4901:8602" name="Rectangle 13" x="0" y="0" width="24" height="24" />
+            <text id="4901:8603" name="Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Zieger Mill. Viac informácií" x="40" y="0" width="400" height="30" />
+          </frame>
+        </frame>
+        <frame id="4901:8604" name="Frame 54" x="0" y="163" width="440" height="64">
+          <text id="4901:8605" name="Aktívny stav" x="0" y="0" width="440" height="18" />
+          <frame id="4901:8606" name="Frame 23" x="0" y="34" width="440" height="30">
+            <frame id="4901:8607" name="Frame 47" x="0" y="0" width="24" height="24">
+              <rounded-rectangle id="4901:8608" name="Rectangle 13" x="0" y="0" width="24" height="24" />
+              <instance id="4901:8609" name="check" x="2" y="2" width="20" height="20" />
+            </frame>
+            <text id="4901:8610" name="Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Zieger Mill. Viac informácií" x="40" y="0" width="400" height="30" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="4905:10188" name="Varianty karta" x="21852" y="4198" width="1405" height="1318">
+    <frame id="4905:10189" name="Frame 25" x="60" y="798" width="402" height="455">
+      <frame id="4905:10190" name="Frame 14528" x="24" y="24" width="354" height="147">
+        <frame id="4905:10191" name="Frame 72" x="0" y="0" width="165" height="139">
+          <text id="4905:10192" name="Ateliér 23" x="0" y="0" width="101" height="20" />
+          <frame id="4905:10193" name="Frame 69" x="0" y="32" width="137" height="32">
+            <text id="4905:10194" name="5. podlažie" x="0" y="0" width="83" height="14" />
+            <text id="4905:10195" name="Ateliér s galériou" x="0" y="18" width="137" height="14" />
+          </frame>
+          <text id="4905:10196" name="280 500 €" x="0" y="76" width="98" height="20" />
+          <instance id="4905:10197" name="Status-tabulka" x="0" y="108" width="62" height="31" />
+        </frame>
+        <frame id="4905:10198" name="Frame 73" x="181" y="0" width="173" height="147">
+          <rounded-rectangle id="4905:10199" name="Rectangle 17" x="25" y="14" width="123" height="119" />
+          <instance id="4905:10200" name="Button / Zoom" x="52" y="39" width="70" height="70" />
+        </frame>
+      </frame>
+      <frame id="4905:10201" name="Frame 77" x="24" y="191" width="354" height="80">
+        <frame id="4905:10202" name="Frame 71" x="0" y="0" width="354" height="14">
+          <frame id="4905:10203" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10204" name="Plocha" x="0" y="0" width="173" height="14" />
+            <text id="4905:10205" name="44,2 m2 + 5,6 m2 vonku" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10206" name="Frame 74" x="0" y="22" width="354" height="14">
+          <frame id="4905:10207" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10208" name="Dispozícia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10209" name="3-izbový" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10210" name="Frame 75" x="0" y="44" width="354" height="14">
+          <frame id="4905:10211" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10212" name="Orientácia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10213" name="juhozápad" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10214" name="Frame 76" x="0" y="66" width="354" height="14">
+          <frame id="4905:10215" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10216" name="Exteriér" x="0" y="0" width="173" height="14" />
+            <text id="4905:10217" name="5,6 m²" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10218" name="Frame 79" x="24" y="291" width="354" height="104">
+        <instance id="4905:10219" name="Button / Primary" x="0" y="0" width="354" height="48" />
+        <instance id="4905:10220" name="Button / Primary" x="0" y="56" width="354" height="48" />
+      </frame>
+      <text id="4905:10221" name="Zavrieť" x="173.5" y="415" width="55" height="16" />
+    </frame>
+    <frame id="4905:10222" name="Frame 26" x="502" y="798" width="402" height="455">
+      <frame id="4905:10223" name="Frame 14528" x="24" y="24" width="354" height="147">
+        <frame id="4905:10224" name="Frame 72" x="0" y="0" width="165" height="139">
+          <text id="4905:10225" name="Ateliér 23" x="0" y="0" width="101" height="20" />
+          <frame id="4905:10226" name="Frame 69" x="0" y="32" width="137" height="32">
+            <text id="4905:10227" name="5. podlažie" x="0" y="0" width="83" height="14" />
+            <text id="4905:10228" name="Ateliér s galériou" x="0" y="18" width="137" height="14" />
+          </frame>
+          <text id="4905:10229" name="280 500 €" x="0" y="76" width="98" height="20" />
+          <instance id="4905:10230" name="Status-tabulka" x="0" y="108" width="109" height="31" />
+        </frame>
+        <frame id="4905:10231" name="Frame 73" x="181" y="0" width="173" height="147">
+          <rounded-rectangle id="4905:10232" name="Rectangle 17" x="25" y="14" width="123" height="119" />
+          <instance id="4905:10233" name="Button / Zoom" x="52" y="39" width="70" height="70" />
+        </frame>
+      </frame>
+      <frame id="4905:10234" name="Frame 77" x="24" y="191" width="354" height="80">
+        <frame id="4905:10235" name="Frame 71" x="0" y="0" width="354" height="14">
+          <frame id="4905:10236" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10237" name="Plocha" x="0" y="0" width="173" height="14" />
+            <text id="4905:10238" name="44,2 m2 + 5,6 m2 vonku" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10239" name="Frame 74" x="0" y="22" width="354" height="14">
+          <frame id="4905:10240" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10241" name="Dispozícia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10242" name="3-izbový" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10243" name="Frame 75" x="0" y="44" width="354" height="14">
+          <frame id="4905:10244" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10245" name="Orientácia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10246" name="juhozápad" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10247" name="Frame 76" x="0" y="66" width="354" height="14">
+          <frame id="4905:10248" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10249" name="Exteriér" x="0" y="0" width="173" height="14" />
+            <text id="4905:10250" name="5,6 m²" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10251" name="Frame 79" x="24" y="291" width="354" height="104">
+        <instance id="4905:10252" name="Button / Primary" x="0" y="0" width="354" height="48" />
+        <instance id="4905:10253" name="Button / Primary" x="0" y="56" width="354" height="48" />
+      </frame>
+      <text id="4905:10254" name="Zavrieť" x="173.5" y="415" width="55" height="16" />
+    </frame>
+    <frame id="4905:10255" name="Frame 27" x="944" y="798" width="402" height="331">
+      <frame id="4905:10256" name="Frame 14528" x="24" y="24" width="354" height="147">
+        <frame id="4905:10257" name="Frame 72" x="0" y="0" width="165" height="139">
+          <text id="4905:10258" name="Ateliér 23" x="0" y="0" width="101" height="20" />
+          <frame id="4905:10259" name="Frame 69" x="0" y="32" width="137" height="32">
+            <text id="4905:10260" name="5. podlažie" x="0" y="0" width="83" height="14" />
+            <text id="4905:10261" name="Ateliér s galériou" x="0" y="18" width="137" height="14" />
+          </frame>
+          <text id="4905:10262" name="280 500 €" x="0" y="76" width="98" height="20" />
+          <instance id="4905:10263" name="Status-tabulka" x="0" y="108" width="78" height="31" />
+        </frame>
+        <frame id="4905:10264" name="Frame 73" x="181" y="0" width="173" height="147">
+          <rounded-rectangle id="4905:10265" name="Rectangle 17" x="25" y="14" width="123" height="119" />
+          <instance id="4905:10266" name="Button / Zoom" x="52" y="39" width="70" height="70" />
+        </frame>
+      </frame>
+      <frame id="4905:10267" name="Frame 77" x="24" y="191" width="354" height="80">
+        <frame id="4905:10268" name="Frame 71" x="0" y="0" width="354" height="14">
+          <frame id="4905:10269" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10270" name="Plocha" x="0" y="0" width="173" height="14" />
+            <text id="4905:10271" name="44,2 m2 + 5,6 m2 vonku" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10272" name="Frame 74" x="0" y="22" width="354" height="14">
+          <frame id="4905:10273" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10274" name="Dispozícia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10275" name="3-izbový" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10276" name="Frame 75" x="0" y="44" width="354" height="14">
+          <frame id="4905:10277" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10278" name="Orientácia" x="0" y="0" width="173" height="14" />
+            <text id="4905:10279" name="juhozápad" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10280" name="Frame 76" x="0" y="66" width="354" height="14">
+          <frame id="4905:10281" name="Frame 67" x="0" y="0" width="354" height="14">
+            <text id="4905:10282" name="Exteriér" x="0" y="0" width="173" height="14" />
+            <text id="4905:10283" name="5,6 m²" x="181" y="0" width="173" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10284" name="Frame 79" x="24" y="291" width="354" height="104" hidden="true">
+        <instance id="4905:10285" name="Button / Primary" x="0" y="0" width="354" height="48" />
+        <instance id="4905:10286" name="Button / Primary" x="0" y="56" width="354" height="48" />
+      </frame>
+      <text id="4905:10287" name="Zavrieť" x="173.5" y="291" width="55" height="16" />
+    </frame>
+    <frame id="4905:10288" name="Frame 28" x="60" y="65" width="328" height="659">
+      <instance id="4905:10289" name="Status-tabulka" x="24" y="24" width="62" height="31" />
+      <frame id="4905:10290" name="Frame 73" x="24" y="79" width="280" height="170">
+        <rounded-rectangle id="4905:10291" name="Rectangle 17" x="61" y="8" width="159" height="155" />
+        <instance id="4905:10292" name="Button / Zoom" x="94" y="39" width="92" height="92" />
+      </frame>
+      <frame id="4905:10293" name="Frame 72" x="24" y="273" width="280" height="54">
+        <text id="4905:10294" name="Ateliér 23" x="0" y="0" width="161" height="32" />
+        <frame id="4905:10295" name="Frame 69" x="0" y="40" width="244" height="14">
+          <text id="4905:10296" name="3. podlažie" x="0" y="0" width="83" height="14" />
+          <ellipse id="4905:10297" name="Ellipse 1" x="93" y="5" width="4" height="4" />
+          <text id="4905:10298" name="Ateliér s galériou" x="107" y="0" width="137" height="14" />
+        </frame>
+      </frame>
+      <text id="4905:10299" name="280 500 €" x="24" y="351" width="116" height="24" />
+      <frame id="4905:10300" name="Frame 77" x="24" y="399" width="280" height="80">
+        <frame id="4905:10301" name="Frame 71" x="0" y="0" width="280" height="14">
+          <frame id="4905:10302" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10303" name="Plocha" x="0" y="0" width="86" height="14" />
+            <text id="4905:10304" name="49,8 m² + 5,6 m2 vonku" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10305" name="Frame 74" x="0" y="22" width="280" height="14">
+          <frame id="4905:10306" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10307" name="Dispozícia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10308" name="3-izbový" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10309" name="Frame 75" x="0" y="44" width="280" height="14">
+          <frame id="4905:10310" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10311" name="Orientácia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10312" name="juhozápad" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10313" name="Frame 76" x="0" y="66" width="280" height="14">
+          <frame id="4905:10314" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10315" name="Exteriér" x="0" y="0" width="86" height="14" />
+            <text id="4905:10316" name="5,6 m²" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10317" name="Frame 79" x="24" y="503" width="280" height="132">
+        <instance id="4905:10318" name="Button / Primary" x="0" y="0" width="280" height="62" />
+        <instance id="4905:10319" name="Button / Primary" x="0" y="70" width="280" height="62" />
+      </frame>
+      <frame id="4905:10320" name="Frame 78" x="276" y="0" width="52" height="52">
+        <instance id="4905:10321" name="x-close" x="10" y="10" width="32" height="32" />
+      </frame>
+    </frame>
+    <frame id="4905:10322" name="Frame 29" x="502" y="65" width="328" height="659">
+      <instance id="4905:10323" name="Status-tabulka" x="24" y="24" width="109" height="31" />
+      <frame id="4905:10324" name="Frame 73" x="24" y="79" width="280" height="170">
+        <rounded-rectangle id="4905:10325" name="Rectangle 17" x="61" y="8" width="159" height="155" />
+        <instance id="4905:10326" name="Button / Zoom" x="94" y="39" width="92" height="92" />
+      </frame>
+      <frame id="4905:10327" name="Frame 72" x="24" y="273" width="280" height="54">
+        <text id="4905:10328" name="Ateliér 23" x="0" y="0" width="161" height="32" />
+        <frame id="4905:10329" name="Frame 69" x="0" y="40" width="244" height="14">
+          <text id="4905:10330" name="3. podlažie" x="0" y="0" width="83" height="14" />
+          <ellipse id="4905:10331" name="Ellipse 1" x="93" y="5" width="4" height="4" />
+          <text id="4905:10332" name="Ateliér s galériou" x="107" y="0" width="137" height="14" />
+        </frame>
+      </frame>
+      <text id="4905:10333" name="280 500 €" x="24" y="351" width="116" height="24" />
+      <frame id="4905:10334" name="Frame 77" x="24" y="399" width="280" height="80">
+        <frame id="4905:10335" name="Frame 71" x="0" y="0" width="280" height="14">
+          <frame id="4905:10336" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10337" name="Plocha" x="0" y="0" width="86" height="14" />
+            <text id="4905:10338" name="49,8 m² + 5,6 m2 vonku" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10339" name="Frame 74" x="0" y="22" width="280" height="14">
+          <frame id="4905:10340" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10341" name="Dispozícia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10342" name="3-izbový" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10343" name="Frame 75" x="0" y="44" width="280" height="14">
+          <frame id="4905:10344" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10345" name="Orientácia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10346" name="juhozápad" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10347" name="Frame 76" x="0" y="66" width="280" height="14">
+          <frame id="4905:10348" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10349" name="Exteriér" x="0" y="0" width="86" height="14" />
+            <text id="4905:10350" name="5,6 m²" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10351" name="Frame 79" x="24" y="503" width="280" height="132">
+        <instance id="4905:10352" name="Button / Primary" x="0" y="0" width="280" height="62" />
+        <instance id="4905:10353" name="Button / Primary" x="0" y="70" width="280" height="62" />
+      </frame>
+      <frame id="4905:10354" name="Frame 78" x="276" y="0" width="52" height="52">
+        <instance id="4905:10355" name="x-close" x="10" y="10" width="32" height="32" />
+      </frame>
+    </frame>
+    <frame id="4905:10356" name="Frame 30" x="944" y="65" width="328" height="503">
+      <instance id="4905:10357" name="Status-tabulka" x="24" y="24" width="78" height="31" />
+      <frame id="4905:10358" name="Frame 73" x="24" y="79" width="280" height="170">
+        <rounded-rectangle id="4905:10359" name="Rectangle 17" x="61" y="8" width="159" height="155" />
+        <instance id="4905:10360" name="Button / Zoom" x="94" y="39" width="92" height="92" />
+      </frame>
+      <frame id="4905:10361" name="Frame 72" x="24" y="273" width="280" height="54">
+        <text id="4905:10362" name="Ateliér 23" x="0" y="0" width="161" height="32" />
+        <frame id="4905:10363" name="Frame 69" x="0" y="40" width="244" height="14">
+          <text id="4905:10364" name="3. podlažie" x="0" y="0" width="83" height="14" />
+          <ellipse id="4905:10365" name="Ellipse 1" x="93" y="5" width="4" height="4" />
+          <text id="4905:10366" name="Ateliér s galériou" x="107" y="0" width="137" height="14" />
+        </frame>
+      </frame>
+      <text id="4905:10367" name="280 500 €" x="24" y="351" width="116" height="24" />
+      <frame id="4905:10368" name="Frame 77" x="24" y="399" width="280" height="80">
+        <frame id="4905:10369" name="Frame 71" x="0" y="0" width="280" height="14">
+          <frame id="4905:10370" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10371" name="Plocha" x="0" y="0" width="86" height="14" />
+            <text id="4905:10372" name="49,8 m² + 5,6 m2 vonku" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10373" name="Frame 74" x="0" y="22" width="280" height="14">
+          <frame id="4905:10374" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10375" name="Dispozícia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10376" name="3-izbový" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10377" name="Frame 75" x="0" y="44" width="280" height="14">
+          <frame id="4905:10378" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10379" name="Orientácia" x="0" y="0" width="86" height="14" />
+            <text id="4905:10380" name="juhozápad" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+        <frame id="4905:10381" name="Frame 76" x="0" y="66" width="280" height="14">
+          <frame id="4905:10382" name="Frame 67" x="0" y="0" width="280" height="14">
+            <text id="4905:10383" name="Exteriér" x="0" y="0" width="86" height="14" />
+            <text id="4905:10384" name="5,6 m²" x="94" y="0" width="186" height="14" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="4905:10385" name="Frame 79" x="24" y="503" width="280" height="132" hidden="true">
+        <instance id="4905:10386" name="Button / Primary" x="0" y="0" width="280" height="62" />
+        <instance id="4905:10387" name="Button / Primary" x="0" y="70" width="280" height="62" />
+      </frame>
+      <frame id="4905:10388" name="Frame 78" x="276" y="0" width="52" height="52">
+        <instance id="4905:10389" name="x-close" x="10" y="10" width="32" height="32" />
+      </frame>
+    </frame>
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.

@@ -37,3 +37,16 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Public site map (app/_site/LocationMap.tsx): beige tone over the tiles, the design's square pins. */
+.zm-map .zm-map-tint { position: absolute; inset: 0; background: #d6d9c7; mix-blend-mode: color; pointer-events: none; }
+.zm-map .zm-map-pin { box-sizing: border-box; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+  background: var(--color-zm-neutral); border: 3px solid var(--color-zm-dark); }
+.zm-map .zm-map-pin img { width: 80%; height: 80%; }
+.zm-map .zm-map-project { width: 75px; height: 79px; background: url(/site/map-pin.svg) center / 100% 100% no-repeat; }
+@media (min-width: 1024px) {
+  .zm-map .zm-map-pin { width: 80px; height: 80px; border-width: 4px; }
+  .zm-map .zm-map-pin img { width: 76%; height: 76%; }
+  .zm-map .zm-map-project { width: 117px; height: 123px; }
+}
+html { scroll-behavior: smooth; }

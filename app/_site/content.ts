@@ -1,0 +1,275 @@
+// Texts of the public site (design: Figma "ZIEGERMILL FINAL WEB").
+// SK is the designers' copy. EN and DE are working translations - to be proofread.
+// `**bold**` marks the bold runs of the design; <Rich> renders them.
+
+export type Lang = 'SK' | 'EN' | 'DE';
+export const LANGS: Lang[] = ['SK', 'EN', 'DE'];
+
+type Faq = { q: string; a: string | null };
+type FaqGroup = { title: string; items: Faq[] };
+
+export type Content = {
+  nav: { project: string; location: string; history: string; offer: string; offerShort: string; menu: string; close: string };
+  hero: { lead: string; cta: string; more: string; moreShort: string };
+  gallery: { prev: string; next: string; zoom: string; close: string };
+  about: { title: string; text: string; stat: [string, string, string] };
+  history: { title: string; paragraphs: string[] };
+  spaces: { title: string; paragraphs: string[] };
+  walk: { title: [string, string]; places: { name: string; time: string }[] };
+  model: { title: [string, string]; text: string; cta: string };
+  faq: { title: [string, string]; pending: string; groups: FaqGroup[] };
+  contact: { title: [string, string] };
+  form: {
+    title: [string, string]; text: string; name: string; email: string; phone: string;
+    consent: string; consentLink: string; submit: string; sending: string;
+    okTitle: [string, string]; okText: string; errTitle: [string, string]; errText: string; close: string;
+  };
+  footer: { privacy: string };
+};
+
+const SK: Content = {
+  nav: { project: 'O projekte', location: 'Lokalita', history: 'História', offer: 'Ponuka bývania', offerShort: 'Ponuka', menu: 'Menu', close: 'Zavrieť' },
+  hero: {
+    lead: 'Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu.',
+    cta: 'Ponuka bývania', more: 'Viac o projekte', moreShort: 'Viac',
+  },
+  gallery: { prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', zoom: 'Zväčšiť obrázok', close: 'Zavrieť galériu' },
+  about: {
+    title: 'O projekte',
+    text: 'Projekt ponúkne limitovanú kolekciu **35 ateliérov a** **3 bytov s vysokými stropmi,** kvalitnými materiálmi a výrazným architektonickým riešením. **Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.**',
+    stat: ['37', 'ateliérov', 'a bytov'],
+  },
+  history: {
+    title: 'História',
+    paragraphs: [
+      '**Projekt nadväzuje na priemyselnú históriu už z roku 1899**, kedy bola založená továreň Petra Westena na smaltované nádoby.',
+      'Pôvodné stavby však boli asanované a časť z nich poškodil požiar. **Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger** (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss & Freytag.',
+      'Ich súčasťou bola budova taviarne, mlynu a skladu.',
+    ],
+  },
+  spaces: {
+    title: 'Unikátne priestory',
+    paragraphs: [
+      'Zieger Mill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. **Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov**, ktoré zachovávajú autentický industriálny charakter miesta.',
+      '**Lokalita sa nachádza len kúsok od centra mesta** a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. **V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne.**',
+    ],
+  },
+  walk: {
+    title: ['Pešo.', 'Na skok.'],
+    places: [
+      { name: 'Vienna Gate (lekáreň, potraviny)', time: '4 min.' },
+      { name: 'Kúpalisko Matadorka', time: '4 min.' },
+      { name: 'ŽST Petržalka', time: '6 min.' },
+      { name: 'Väčšie potraviny', time: '10 min.' },
+      { name: 'Sad Janka Kráľa', time: '25 min.' },
+      { name: 'Bratislavský hrad', time: '40 min.' },
+    ],
+  },
+  model: {
+    title: ['Prejdite', 'sa vašim novým bytom'],
+    text: '**Žiadne statické rendery -** prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí.',
+    cta: 'Vstúpte do 3D modelu',
+  },
+  faq: {
+    title: ['Odpovede', 'na vaše otázky'],
+    pending: 'Odpoveď pripravujeme.',
+    groups: [
+      { title: 'Predaj, registrácia a termíny', items: [
+        { q: 'Kedy sa spustí oficiálny predpredaj?', a: null },
+        { q: 'Dá sa zapísať na prednostný waiting list už teraz?', a: null },
+        { q: 'Kedy je plánovaná kolaudácia a odovzdávanie priestorov?', a: null },
+      ] },
+      { title: 'Ponuka a typológia', items: [
+        { q: 'Aké typy bytov / priestorov budú v ponuke (od koľko po koľko izieb)?', a: null },
+        { q: 'Budú v projekte aj komerčné priestory na prenájom/predaj (retail, gastro, služby)?', a: null },
+        { q: 'V akom stave sa budú jednotky odovzdávať (holobyt vs. dokončený štandard)?', a: 'Jednotky sa budú štandardne odovzdávať v stave **dokončený štandard**. Presná technická špecifikácia materiálov a vybavenia bude predstavená spolu **so spustením oficiálneho predaja**. Súčasťou projektu bude aj **možnosť individuálnych klientskych zmien.**' },
+      ] },
+      { title: 'Parkovanie a zázemie', items: [
+        { q: 'Ako bude riešené parkovanie pre rezidentov a návštevníkov?', a: null },
+        { q: 'Bude k dispozícii príprava na nabíjacie stanice pre EV?', a: null },
+      ] },
+      { title: 'Financovanie', items: [
+        { q: 'Aká záloha sa platí pri podpise zmluvy?', a: null },
+        { q: 'Bude mať projekt zmluvnú hypotekárnu banku?', a: null },
+      ] },
+    ],
+  },
+  contact: { title: ['Máte záujem', 'o priamy predaj?'] },
+  form: {
+    title: ['Buďte pri tom', 'ako prví'],
+    text: 'Zanechajte nám svoj kontakt a o všetkých novinkách z projektu aj samotnej stavby sa dozviete medzi prvými.',
+    name: 'Meno a priezvisko', email: 'E-mail', phone: 'Telefónne číslo',
+    consent: 'Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Zieger Mill.',
+    consentLink: 'Viac informácií', submit: 'Odoslať záujem', sending: 'Odosielam…',
+    okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
+    errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
+  },
+  footer: { privacy: 'Ochrana osobných údajov' },
+};
+
+const EN: Content = {
+  nav: { project: 'The project', location: 'Location', history: 'History', offer: 'Homes on offer', offerShort: 'Offer', menu: 'Menu', close: 'Close' },
+  hero: {
+    lead: 'Loft apartments and studios in the former mill and smelter in the new centre of Petržalka. Heinrich Zieger’s iconic early-20th-century architecture comes alive in a modern spirit.',
+    cta: 'Homes on offer', more: 'More about the project', moreShort: 'More',
+  },
+  gallery: { prev: 'Previous image', next: 'Next image', zoom: 'Enlarge image', close: 'Close gallery' },
+  about: {
+    title: 'The project',
+    text: 'The project offers a limited collection of **35 studios and** **3 apartments with high ceilings,** quality materials and a distinctive architectural design. **Exposed reinforced concrete, generous ceiling heights and huge ribbon windows.**',
+    stat: ['37', 'studios and', 'apartments'],
+  },
+  history: {
+    title: 'History',
+    paragraphs: [
+      '**The project builds on an industrial history going back to 1899**, when Peter Westen’s enamelware factory was founded.',
+      'The original buildings were later cleared and some of them were damaged by fire. **The new buildings of the first decade of the 20th century were designed by the German architect Heinrich Zieger** (1873 – 1943) and built together with the company Wayss & Freytag.',
+      'They included the smelter, the mill and the warehouse.',
+    ],
+  },
+  spaces: {
+    title: 'Unique spaces',
+    paragraphs: [
+      'Zieger Mill is being created in the historic building of the former mill and smelter in the Matador industrial area in Petržalka. **Heinrich Zieger’s original architecture is complemented by a sensitive rooftop and side extension with loft apartments and studios**, which keep the authentic industrial character of the place.',
+      '**The location is just a short way from the city centre** and is being gradually revitalised, with strong potential for the future. **A railway station with a direct connection to Vienna is nearby.**',
+    ],
+  },
+  walk: {
+    title: ['On foot.', 'Close by.'],
+    places: [
+      { name: 'Vienna Gate (pharmacy, groceries)', time: '4 min.' },
+      { name: 'Matadorka swimming pool', time: '4 min.' },
+      { name: 'Petržalka railway station', time: '6 min.' },
+      { name: 'Larger supermarket', time: '10 min.' },
+      { name: 'Sad Janka Kráľa park', time: '25 min.' },
+      { name: 'Bratislava Castle', time: '40 min.' },
+    ],
+  },
+  model: {
+    title: ['Walk', 'through your new home'],
+    text: '**No static renders -** walk through the apartments and corridors of the building in a fully interactive 3D environment.',
+    cta: 'Enter the 3D model',
+  },
+  faq: {
+    title: ['Answers', 'to your questions'],
+    pending: 'We are preparing the answer.',
+    groups: [
+      { title: 'Sales, registration and dates', items: [
+        { q: 'When will the official pre-sale start?', a: null },
+        { q: 'Can I join the priority waiting list now?', a: null },
+        { q: 'When are final approval and handover planned?', a: null },
+      ] },
+      { title: 'Offer and typology', items: [
+        { q: 'What types of apartments / spaces will be offered (from how many to how many rooms)?', a: null },
+        { q: 'Will there be commercial spaces for rent or sale (retail, gastro, services)?', a: null },
+        { q: 'In what condition will the units be handed over (shell vs. finished standard)?', a: 'Units will be handed over in **finished standard** as a rule. The exact technical specification of materials and fittings will be presented **when official sales start**. The project will also offer **individual client changes.**' },
+      ] },
+      { title: 'Parking and facilities', items: [
+        { q: 'How will parking for residents and visitors be handled?', a: null },
+        { q: 'Will there be preparation for EV charging stations?', a: null },
+      ] },
+      { title: 'Financing', items: [
+        { q: 'What deposit is paid when signing the contract?', a: null },
+        { q: 'Will the project have a partner mortgage bank?', a: null },
+      ] },
+    ],
+  },
+  contact: { title: ['Interested', 'in buying directly?'] },
+  form: {
+    title: ['Be the first', 'to know'],
+    text: 'Leave us your contact details and you will be among the first to hear all the news about the project and the construction.',
+    name: 'Full name', email: 'E-mail', phone: 'Phone number',
+    consent: 'I agree to the processing of my personal data for the purpose of being contacted about the Zieger Mill project.',
+    consentLink: 'More information', submit: 'Send my interest', sending: 'Sending…',
+    okTitle: ['Thank you', 'for your interest'], okText: 'We have received your details. **Our sales team will contact you soon.**',
+    errTitle: ['Something', 'went wrong'], errText: 'Please try filling in the form again.', close: 'Close',
+  },
+  footer: { privacy: 'Privacy policy' },
+};
+
+const DE: Content = {
+  nav: { project: 'Das Projekt', location: 'Lage', history: 'Geschichte', offer: 'Wohnangebot', offerShort: 'Angebot', menu: 'Menü', close: 'Schließen' },
+  hero: {
+    lead: 'Loftwohnungen und Ateliers im Gebäude der ehemaligen Mühle und Schmelzerei im neuen Zentrum von Petržalka. Die ikonische Architektur Heinrich Ziegers vom Anfang des 20. Jahrhunderts lebt in modernem Geist wieder auf.',
+    cta: 'Wohnangebot', more: 'Mehr zum Projekt', moreShort: 'Mehr',
+  },
+  gallery: { prev: 'Vorheriges Bild', next: 'Nächstes Bild', zoom: 'Bild vergrößern', close: 'Galerie schließen' },
+  about: {
+    title: 'Das Projekt',
+    text: 'Das Projekt bietet eine limitierte Kollektion von **35 Ateliers und** **3 Wohnungen mit hohen Decken,** hochwertigen Materialien und markanter Architektur. **Sichtbeton, überdurchschnittliche Raumhöhen und riesige Fensterbänder.**',
+    stat: ['37', 'Ateliers und', 'Wohnungen'],
+  },
+  history: {
+    title: 'Geschichte',
+    paragraphs: [
+      '**Das Projekt knüpft an eine Industriegeschichte an, die bis 1899 zurückreicht**, als Peter Westens Emailgeschirrfabrik gegründet wurde.',
+      'Die ursprünglichen Bauten wurden jedoch abgetragen, ein Teil davon wurde durch einen Brand beschädigt. **Die neuen Gebäude des ersten Jahrzehnts des 20. Jahrhunderts entwarf der deutsche Architekt Heinrich Zieger** (1873 – 1943) und errichtete sie gemeinsam mit der Firma Wayss & Freytag.',
+      'Dazu gehörten die Schmelzerei, die Mühle und das Lager.',
+    ],
+  },
+  spaces: {
+    title: 'Einzigartige Räume',
+    paragraphs: [
+      'Zieger Mill entsteht im historischen Gebäude der ehemaligen Mühle und Schmelzerei im Industrieareal Matador in Petržalka. **Die ursprüngliche Architektur Heinrich Ziegers wird durch eine behutsame Aufstockung und einen Anbau mit Loftwohnungen und Ateliers ergänzt**, die den authentischen Industriecharakter des Ortes bewahren.',
+      '**Die Lage ist nur einen Katzensprung vom Stadtzentrum entfernt** und wird schrittweise revitalisiert, mit großem Potenzial für die Zukunft. **In der Nähe liegt ein Bahnhof mit direkter Verbindung nach Wien.**',
+    ],
+  },
+  walk: {
+    title: ['Zu Fuß.', 'Ganz nah.'],
+    places: [
+      { name: 'Vienna Gate (Apotheke, Lebensmittel)', time: '4 Min.' },
+      { name: 'Freibad Matadorka', time: '4 Min.' },
+      { name: 'Bahnhof Petržalka', time: '6 Min.' },
+      { name: 'Größerer Supermarkt', time: '10 Min.' },
+      { name: 'Park Sad Janka Kráľa', time: '25 Min.' },
+      { name: 'Burg Bratislava', time: '40 Min.' },
+    ],
+  },
+  model: {
+    title: ['Gehen Sie', 'durch Ihr neues Zuhause'],
+    text: '**Keine statischen Renderings -** gehen Sie durch die Wohnungen und Gänge des Gebäudes in einer vollständig interaktiven 3D-Umgebung.',
+    cta: 'Zum 3D-Modell',
+  },
+  faq: {
+    title: ['Antworten', 'auf Ihre Fragen'],
+    pending: 'Die Antwort wird vorbereitet.',
+    groups: [
+      { title: 'Verkauf, Registrierung und Termine', items: [
+        { q: 'Wann startet der offizielle Vorverkauf?', a: null },
+        { q: 'Kann man sich schon jetzt auf die Vorzugs-Warteliste setzen lassen?', a: null },
+        { q: 'Wann sind Kollaudierung und Übergabe der Räume geplant?', a: null },
+      ] },
+      { title: 'Angebot und Typologie', items: [
+        { q: 'Welche Wohnungs- / Raumtypen werden angeboten (von wie vielen bis wie viele Zimmer)?', a: null },
+        { q: 'Gibt es im Projekt auch Gewerbeflächen zur Miete oder zum Kauf (Handel, Gastronomie, Dienstleistungen)?', a: null },
+        { q: 'In welchem Zustand werden die Einheiten übergeben (Rohbau vs. fertiger Standard)?', a: 'Die Einheiten werden standardmäßig im **fertigen Standard** übergeben. Die genaue technische Spezifikation der Materialien und der Ausstattung wird **mit dem Start des offiziellen Verkaufs** vorgestellt. Teil des Projekts ist auch die **Möglichkeit individueller Kundenänderungen.**' },
+      ] },
+      { title: 'Parken und Infrastruktur', items: [
+        { q: 'Wie wird das Parken für Bewohner und Besucher gelöst?', a: null },
+        { q: 'Wird es eine Vorbereitung für E-Ladestationen geben?', a: null },
+      ] },
+      { title: 'Finanzierung', items: [
+        { q: 'Welche Anzahlung ist bei Vertragsunterzeichnung fällig?', a: null },
+        { q: 'Wird das Projekt eine Partnerbank für Hypotheken haben?', a: null },
+      ] },
+    ],
+  },
+  contact: { title: ['Interesse', 'am Direktkauf?'] },
+  form: {
+    title: ['Seien Sie', 'als Erste dabei'],
+    text: 'Hinterlassen Sie uns Ihren Kontakt und Sie erfahren alle Neuigkeiten zum Projekt und zum Bau als Erste.',
+    name: 'Vor- und Nachname', email: 'E-Mail', phone: 'Telefonnummer',
+    consent: 'Ich stimme der Verarbeitung meiner personenbezogenen Daten zum Zweck der Kontaktaufnahme zum Projekt Zieger Mill zu.',
+    consentLink: 'Mehr Informationen', submit: 'Interesse senden', sending: 'Wird gesendet…',
+    okTitle: ['Vielen Dank', 'für Ihr Interesse'], okText: 'Wir haben Ihren Kontakt erhalten. **Unser Verkaufsteam meldet sich bald bei Ihnen.**',
+    errTitle: ['Etwas ist', 'schiefgelaufen'], errText: 'Bitte füllen Sie das Formular erneut aus.', close: 'Schließen',
+  },
+  footer: { privacy: 'Datenschutz' },
+};
+
+export const content: Record<Lang, Content> = { SK, EN, DE };
+
+// Contact for direct sale. Placeholder values from the design - replace with the real agent before going live.
+export const directSale = { name: 'Peter Vzorovič', phone: '+421 910 221 112', email: 'vzorovic@ziegermill.sk', placeholder: true };
+
+export const company = { name: 'Zieger Mill s. r. o.', address: 'Zochova 760/16 811 03 Bratislava', copyright: '©2026 Zieger Mill' };
