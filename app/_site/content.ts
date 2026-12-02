@@ -23,6 +23,7 @@ export type Content = {
     title: [string, string]; text: string; name: string; email: string; phone: string;
     consent: string; consentLink: string; submit: string; sending: string;
     okTitle: [string, string]; okText: string; errTitle: [string, string]; errText: string; close: string;
+    required: string; emailInvalid: string; // the fields' "Zabudnuté" state
     unitTitle: string; unitText: string; floorIn: Record<number, string>; // the unit detail's form: {unit}, {floor}
   };
   offer: {
@@ -118,6 +119,7 @@ const SK: Content = {
     consentLink: 'Viac informácií', submit: 'Odoslať záujem', sending: 'Odosielam…',
     okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
     errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
+    required: 'Toto pole je povinné vyplniť', emailInvalid: 'Zadajte platnú e-mailovú adresu',
     unitTitle: 'Máte záujem o {unit} na {floor} podlaží?', unitText: 'Zanechajte nám kontakt a my si s vami radi dohodneme stretnutie, kde sa dozviete všetko potrebné.',
     floorIn: { 1: 'prvom', 2: 'druhom', 3: 'treťom', 4: 'štvrtom', 5: 'piatom', 6: 'šiestom' },
   },
@@ -216,6 +218,7 @@ const EN: Content = {
     consentLink: 'More information', submit: 'Send my interest', sending: 'Sending…',
     okTitle: ['Thank you', 'for your interest'], okText: 'We have received your details. **Our sales team will contact you soon.**',
     errTitle: ['Something', 'went wrong'], errText: 'Please try filling in the form again.', close: 'Close',
+    required: 'This field is required', emailInvalid: 'Enter a valid e-mail address',
     unitTitle: 'Interested in {unit} on the {floor} floor?', unitText: 'Leave us your contact and we will gladly arrange a meeting where you will learn everything you need.',
     floorIn: { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth' },
   },
@@ -314,6 +317,7 @@ const DE: Content = {
     consentLink: 'Mehr Informationen', submit: 'Interesse senden', sending: 'Wird gesendet…',
     okTitle: ['Vielen Dank', 'für Ihr Interesse'], okText: 'Wir haben Ihren Kontakt erhalten. **Unser Verkaufsteam meldet sich bald bei Ihnen.**',
     errTitle: ['Etwas ist', 'schiefgelaufen'], errText: 'Bitte füllen Sie das Formular erneut aus.', close: 'Schließen',
+    required: 'Dieses Feld ist ein Pflichtfeld', emailInvalid: 'Geben Sie eine gültige E-Mail-Adresse ein',
     unitTitle: 'Interesse an {unit} im {floor} Geschoss?', unitText: 'Hinterlassen Sie uns Ihren Kontakt und wir vereinbaren gern ein Treffen, bei dem Sie alles Nötige erfahren.',
     floorIn: { 1: 'ersten', 2: 'zweiten', 3: 'dritten', 4: 'vierten', 5: 'fünften', 6: 'sechsten' },
   },

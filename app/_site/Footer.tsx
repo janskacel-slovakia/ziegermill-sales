@@ -45,8 +45,14 @@ function Overlay({ kind, onClose }: { kind: 'success' | 'error'; onClose: () => 
   );
 }
 
+// Figma "v2" (form fields): default, hover (white), active (white, brown text), filled (black text) and
+// "Zabudnuté" (3 px red frame with the reason under the field).
 const field =
-  'w-full bg-white/20 px-3 py-4 text-[14px] font-medium leading-[1.1] text-black caret-zm-dark outline-none transition-colors placeholder:text-zm-dark/60 focus:bg-white lg:p-4 lg:text-[18px]';
+  'w-full bg-white/20 px-3 py-4 text-[14px] font-medium leading-[1.1] text-black caret-zm-dark transition-colors placeholder:text-zm-dark/60 hover:bg-white focus:bg-white focus:text-zm-dark lg:p-4 lg:text-[18px]';
+const wrong = 'outline-3 outline-zm-red';
+const reason = 'mt-2 text-[12px] font-bold leading-[1.1] text-zm-red';
+
+type FieldName = 'name' | 'email' | 'consent';
 
 function LeadForm() {
   const { t } = useLang();
@@ -57,15 +63,29 @@ function LeadForm() {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState(''); // hidden from people; bots fill it
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [checked, setChecked] = useState<FieldName[]>([]); // fields the visitor has left, or all after a send attempt
 
-  const reset = () => { setName(''); setEmail(''); setPhone(''); setConsent(false); };
+  const reset = () => { setName(''); setEmail(''); setPhone(''); setConsent(false); setChecked([]); };
 
-  const submit = async (e: React.FormEvent) => {
+  const problems: Record<FieldName, string | null> = {
+    name: name.trim() ? null : t.form.required,
+    email: !email.trim() ? t.form.required : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? null : t.form.emailInvalid,
+    consent: consent ? null : t.form.required,
+  };
+  const shown = (f: FieldName) => (checked.includes(f) ? problems[f] : null);
+  const left = (f: FieldName) => () => setChecked((c) => (c.includes(f) ? c : [...c, f]));
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (honeypot) { setStatus('success'); reset(); return; }
-    if (!consent) return;
+    const first = (['name', 'email', 'consent'] as FieldName[]).find((f) => problems[f]);
+    if (first) {
+      setChecked(['name', 'email', 'consent']);
+      e.currentTarget.querySelector<HTMLElement>(`#${CSS.escape(`${uid}-${first}`)}`)?.focus();
+      return;
+    }
     setStatus('loading');
-    const { error } = await supabase.from('leads').insert([{ name, email, phone }]);
+    const { error } = await supabase.from('leads').insert([{ name: name.trim(), email: email.trim(), phone: phone.trim() }]);
     if (error) { console.error(error); setStatus('error'); return; }
     setStatus('success');
     reset();
@@ -73,29 +93,45 @@ function LeadForm() {
 
   return (
     <>
-      <form onSubmit={submit} className="flex w-full flex-col gap-6 lg:gap-8">
+      <form onSubmit={submit} noValidate className="flex w-full flex-col gap-6 lg:gap-8">
         <div className="absolute -left-[9999px]" aria-hidden="true">
           <label htmlFor={`${uid}-website`}>Website</label>
           <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
         </div>
         <div className="flex flex-col gap-3 lg:gap-4">
-          <label className="sr-only" htmlFor={`${uid}-name`}>{t.form.name}</label>
-          <input id={`${uid}-name`} type="text" required autoComplete="name" placeholder={t.form.name} value={name} onChange={(e) => setName(e.target.value)} className={field} />
-          <label className="sr-only" htmlFor={`${uid}-email`}>{t.form.email}</label>
-          <input id={`${uid}-email`} type="email" required autoComplete="email" placeholder={t.form.email} value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
-          <label className="sr-only" htmlFor={`${uid}-phone`}>{t.form.phone}</label>
-          <input id={`${uid}-phone`} type="tel" autoComplete="tel" placeholder={t.form.phone} value={phone} onChange={(e) => setPhone(e.target.value)} className={field} />
+          <div>
+            <label className="sr-only" htmlFor={`${uid}-name`}>{t.form.name}</label>
+            <input id={`${uid}-name`} type="text" aria-required="true" aria-invalid={!!shown('name')} aria-describedby={shown('name') ? `${uid}-name-why` : undefined}
+              autoComplete="name" placeholder={t.form.name} value={name} onChange={(e) => setName(e.target.value)} onBlur={left('name')}
+              className={`${field} ${shown('name') ? wrong : 'outline-none'}`} />
+            {shown('name') && <p id={`${uid}-name-why`} className={reason}>{shown('name')}</p>}
+          </div>
+          <div>
+            <label className="sr-only" htmlFor={`${uid}-email`}>{t.form.email}</label>
+            <input id={`${uid}-email`} type="email" aria-required="true" aria-invalid={!!shown('email')} aria-describedby={shown('email') ? `${uid}-email-why` : undefined}
+              autoComplete="email" placeholder={t.form.email} value={email} onChange={(e) => setEmail(e.target.value)} onBlur={left('email')}
+              className={`${field} ${shown('email') ? wrong : 'outline-none'}`} />
+            {shown('email') && <p id={`${uid}-email-why`} className={reason}>{shown('email')}</p>}
+          </div>
+          <div>
+            <label className="sr-only" htmlFor={`${uid}-phone`}>{t.form.phone}</label>
+            <input id={`${uid}-phone`} type="tel" autoComplete="tel" placeholder={t.form.phone} value={phone} onChange={(e) => setPhone(e.target.value)} className={`${field} outline-none`} />
+          </div>
         </div>
-        <div className="flex items-start gap-3 lg:gap-4">
-          <span className="relative size-6 shrink-0">
-            <input id={`${uid}-consent`} type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)}
-              className="peer absolute inset-0 size-6 cursor-pointer appearance-none bg-white checked:bg-zm-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-zm-dark" />
-            <img src="/site/check.svg" alt="" width={24} height={24} className="pointer-events-none absolute inset-0 hidden size-6 peer-checked:block" />
-          </span>
-          <label htmlFor={`${uid}-consent`} className="cursor-pointer text-[14px] font-medium leading-[1.2] text-zm-dark lg:leading-[1.1]">
-            {t.form.consent}{' '}
-            <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">{t.form.consentLink}</a>
-          </label>
+        <div>
+          <div className="flex items-start gap-3 lg:gap-4">
+            <span className="relative size-6 shrink-0">
+              <input id={`${uid}-consent`} type="checkbox" aria-required="true" aria-invalid={!!shown('consent')} aria-describedby={shown('consent') ? `${uid}-consent-why` : undefined}
+                checked={consent} onChange={(e) => { setConsent(e.target.checked); left('consent')(); }}
+                className={`peer absolute inset-0 size-6 cursor-pointer appearance-none bg-white checked:bg-zm-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-zm-dark ${shown('consent') ? wrong : ''}`} />
+              <img src="/site/check.svg" alt="" width={24} height={24} className="pointer-events-none absolute inset-0 hidden size-6 peer-checked:block" />
+            </span>
+            <label htmlFor={`${uid}-consent`} className="cursor-pointer text-[14px] font-medium leading-[1.2] text-zm-dark lg:leading-[1.1]">
+              {t.form.consent}{' '}
+              <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">{t.form.consentLink}</a>
+            </label>
+          </div>
+          {shown('consent') && <p id={`${uid}-consent-why`} className={reason}>{shown('consent')}</p>}
         </div>
         <PrimaryButton type="submit" disabled={status === 'loading'} className="w-full px-[18px] py-5 lg:w-[300px] lg:p-6">
           {status === 'loading' ? t.form.sending : t.form.submit}

@@ -217,14 +217,14 @@ export default function OfferTable() {
               [o.cols.area, area(u.interior_area, lang)], [o.cols.exterior, area(u.exterior_area, lang)],
             ];
             return (
-              <li key={u.id} className="bg-white px-4 pb-[17px] pt-4">
-                <div className="flex min-h-8 items-center justify-between gap-3">
+              <li key={u.id} className="bg-white p-4">
+                <div className="flex min-h-[33px] items-center justify-between gap-3">
                   <h2 className="text-[18px] font-bold leading-[1.1] text-black">{name}</h2>
                   <span className={`border-2 ${badgeBox} ${badge[u.status] ?? badge.sold}`}>{o.status[u.status] ?? u.status}</span>
                 </div>
-                <dl className="mt-4 grid grid-cols-3 gap-x-2 gap-y-3">
+                <dl className="mt-4 grid grid-cols-3 gap-3">
                   {facts.map(([k, v]) => (
-                    <div key={k} className="flex flex-col gap-[6px]">
+                    <div key={k} className="flex flex-col gap-[7px]">
                       <dt className="text-[12px] leading-[1.1] text-black/70">{k}</dt>
                       <dd className="text-[14px] leading-[1.2] text-black">{v}</dd>
                     </div>
@@ -233,7 +233,7 @@ export default function OfferTable() {
                 {sold ? (
                   SHOW_SOLD_PRICE && <p className="mt-4 text-[16px] font-bold leading-[1.25] text-black">{soldPrice(u)}</p>
                 ) : (
-                  <div className="mt-[18px] flex items-center justify-between gap-3">
+                  <div className="mt-4 flex items-center justify-between gap-3">
                     <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
                     <div className="flex gap-2">
                       <a href={unit3dUrl(u.id)} aria-label={`${o.open3d}: ${name}`} className={btn3d}>3D</a>

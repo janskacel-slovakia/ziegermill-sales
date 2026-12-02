@@ -77,7 +77,7 @@ export default function UnitPage() {
           <div className="mx-auto max-w-[1440px] px-5 pt-8 lg:px-6 lg:pt-[52px]">
             <div className="flex items-center gap-5 lg:items-start lg:gap-8">
               <a href={OFFER_URL} aria-label={o.back} className="flex size-[52px] shrink-0 items-center justify-center gap-[10px] bg-white text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-neutral lg:mt-2 lg:w-auto lg:pl-[14px] lg:pr-5">
-                <img src="/site/arrow-left.svg" alt="" width={24} height={24} className="size-6" />
+                <img src="/site/arrow-left.svg" alt="" width={17} height={17} className="m-[3.5px] size-[17px]" />
                 <span className="hidden whitespace-nowrap lg:inline">{o.back}</span>
               </a>
               <h1 className="text-[40px] font-bold leading-none tracking-[-1.2px] lg:text-[72px] lg:tracking-[-2.16px]">{name}</h1>
@@ -93,11 +93,11 @@ export default function UnitPage() {
                     <div className="flex gap-2 lg:gap-3">
                       {unit.floor_plan_pdf_url && (
                         <a href={unit.floor_plan_pdf_url} target="_blank" rel="noopener noreferrer" aria-label={o.download} title={o.download} className={iconButton}>
-                          <img src="/site/download.svg" alt="" width={24} height={24} className="size-6" />
+                          <img src="/site/download.svg" alt="" width={20} height={19} className="h-[19px] w-5" />
                         </a>
                       )}
                       <button type="button" onClick={share} aria-label={o.share} title={o.share} className={iconButton}>
-                        <img src="/site/send.svg" alt="" width={24} height={24} className="size-6" />
+                        <img src="/site/send.svg" alt="" width={22} height={22} className="size-[22px]" />
                       </button>
                     </div>
                   </div>

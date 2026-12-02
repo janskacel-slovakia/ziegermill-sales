@@ -21,6 +21,7 @@
   --color-zm-neutral: #d6d9c7;
   --color-zm-green: #34873b;   /* price list: a free unit */
   --color-zm-amber: #a76100;   /* price list: a reserved unit */
+  --color-zm-red: #a81818;     /* forms: a field left empty or filled wrong */
   --color-zm-ink: #231f20;     /* the logo's black: body text */
   --color-zm-muted: #6b5e55;   /* secondary text, still readable */
   --color-zm-paper: #f4f5ef;   /* page background, neutral lightened */

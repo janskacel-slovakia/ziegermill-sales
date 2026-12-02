@@ -35,7 +35,11 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
       (working translations). The large numerals are PP Frama in the design; Google Sans here (PP Frama is paid).
     - The design's success overlay promises a confirmation e-mail; none is sent yet, so the overlay thanks instead.
     - "Ponuka bývania" goes to `/cennik`, "Vstúpte do 3D modelu" to the 3D selector (`NEXT_PUBLIC_SELECTOR_URL`).
-    - Not redesigned yet: the frames "ponuka byvania - 3D / 3D po kliku / 3D walking", "Varianty karta" =
+    - The lead form (`Footer.tsx`) has the designers' field states (frame "v2", 2 Dec): hover and active white, the left-out
+      state with a 3 px red frame (`zm-red`) and "Toto pole je povinné vyplniť" under the field. The form checks itself
+      (name, e-mail, consent; the browser's own bubbles are off). Not in the design: the wrong-e-mail text and the same red
+      state on the consent box.
+    - Left for the selector / engine sessions: the frames "ponuka byvania - 3D / 3D po kliku / 3D walking", "Varianty karta" =
       the selector's flat-card states, "v2" = the form inputs' states, and their mobile frames.
     - 2 Dec: Figma's free-plan read limit was reached, so Jano exported every screen of "DEV obrazovky" as a 1:1 PNG:
       `design/figma/export/` (18 pictures). Screens are measured on these (sharp from node_modules reads pixels); the
@@ -62,15 +66,13 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
     that unit, the card reads "Alebo nás kontaktujte priamo").
     - Stand-ins to replace: the floor plan (no unit has `floor_plan_pdf_url` or a plan picture - the panel says
       "Pôdorys pripravujeme", the download button shows only with a PDF); the technical standard document (`STANDARD_URL`
-      in the page, the button is switched off); the render (`STANDARD_IMAGE`); the icons `public/site/arrow-left.svg`,
-      `download.svg`, `send.svg` (drawn here, not the designers' - ask for their SVG export).
+      in the page, the button is switched off); the render (`STANDARD_IMAGE`); the render (see above). The icons `arrow-left.svg`, `download.svg`, `send.svg` in `public/site/` are the designers' since 2 Dec (`design/figma/icons`).
     - "Prejsť sa bytom" shows only for a unit with `walkthrough_url` (3 on 2 Dec: A25, A32, B01) and opens it on 3d.ziegermill.sk.
       A sold unit has no price and no "Mám záujem".
     - `/api/units` also returns `walkthrough_url` and `floor_plan_pdf_url`.
     - Leads (Jano, 2 Dec): no unit column in `leads` for now - Michal Tichý will use Raynet for leads; his API access is
       requested, the form's hand-over to Raynet comes once it arrives. Prices are with VAT ("Cena s DPH" is right).
-    - `design/figma/components/`: the designers' Components page exported as PNG + SVG (2 Dec). It has no arrow-left,
-      download or share icon - those three in `public/site/` are still stand-ins.
+    - `design/figma/components/`: the designers' Components page exported as PNG + SVG (2 Dec).
     - The mobile cards were built from the 1:1 screenshot: Figma's free-plan read limit was reached on 2 Dec before the card
       could be read (4901:7102 free, 4901:7105 sold). Read them when the limit resets and compare.
     - The old picture floor picker (`public/selector.png`, `/floor-*.png`, framer-motion) is no longer used by this page.

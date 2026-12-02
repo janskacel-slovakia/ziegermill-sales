@@ -16,3 +16,7 @@ Frame y includes the 62 px phone status bar.
     Sold: the price struck through and grey, no buttons.
 - 15 cards, then 32 under them "Načítať ďalších 22": brown 64 high, px 18, Bold 18 tracking -0.36, `arrow-down.svg` at the right.
 - 92 px from the button to the footer's bar motif.
+
+Checked on 2 Dec against the exported component (design/figma/components/BUNKA BYTU - Mobile.svg): card 362 x 227, padding 16;
+head row 33; 16 under it the facts (cells 102 x 37, 12 apart both ways); 16 under them the bottom row (44). Badge border 2 px;
+reserved fill is #FAA52E at 20 %.
