@@ -107,8 +107,7 @@ function LeadForm() {
 }
 
 // Figma "máte záujem o priamy predaj?" card.
-function DirectSale({ className = '' }: { className?: string }) {
-  const { t } = useLang();
+function DirectSale({ className = '', title }: { className?: string; title: [string, string] }) {
   const rows = [
     { icon: '/site/user-01.svg', text: directSale.name },
     { icon: '/site/phone-call-01.svg', text: directSale.phone },
@@ -117,7 +116,7 @@ function DirectSale({ className = '' }: { className?: string }) {
   return (
     <div className={`flex flex-col gap-6 bg-zm-dark p-5 text-zm-neutral lg:gap-[104px] lg:p-8 ${className}`}>
       <h2 className="text-[18px] font-bold uppercase leading-none tracking-[-0.54px] lg:text-[32px] lg:tracking-[-0.96px]">
-        {t.contact.title[0]}<br />{t.contact.title[1]}
+        {title[0]}<br />{title[1]}
       </h2>
       <ul>
         {rows.map((r) => (
@@ -131,20 +130,28 @@ function DirectSale({ className = '' }: { className?: string }) {
   );
 }
 
-// Figma "FOOTER" (desktop) and "footer-mobile".
-export default function Footer() {
+// Figma "FOOTER" (desktop) and "footer-mobile". On a unit's page (`unit`) the form asks about that unit and the
+// contact card reads "Alebo nás kontaktujte priamo". `pad`: the space above the bar motif where a page's design differs.
+export default function Footer({ unit, pad }: { unit?: { name: string; floor: number }; pad?: string }) {
   const { t } = useLang();
+  const sale = unit ? t.contact.unitTitle : t.contact.title;
   const formHead = (
     <div className="flex flex-col gap-6 text-zm-dark">
-      <h2 className="text-[40px] font-bold uppercase leading-none tracking-[-1.2px] lg:text-[52px] lg:tracking-[-1.56px]">
-        {t.form.title[0]}<br />{t.form.title[1]}
-      </h2>
-      <p className="text-[16px] leading-[1.2] lg:text-[20px]">{t.form.text}</p>
+      {unit ? (
+        <h2 className="text-[40px] font-bold leading-[1.1] tracking-[-1.2px] lg:text-[52px] lg:leading-none lg:tracking-[-1.56px]">
+          {t.form.unitTitle.replace('{unit}', unit.name).replace('{floor}', t.form.floorIn[unit.floor] ?? `${unit.floor}.`)}
+        </h2>
+      ) : (
+        <h2 className="text-[40px] font-bold uppercase leading-none tracking-[-1.2px] lg:text-[52px] lg:tracking-[-1.56px]">
+          {t.form.title[0]}<br />{t.form.title[1]}
+        </h2>
+      )}
+      <p className="text-[16px] leading-[1.2] lg:text-[20px]">{unit ? t.form.unitText : t.form.text}</p>
     </div>
   );
 
   return (
-    <footer id="kontakt" className="scroll-mt-[70px] pt-16 lg:pt-[72px]">
+    <footer id="kontakt" className={`scroll-mt-[70px] ${pad ?? (unit ? 'pt-[72px] lg:pt-[49px]' : 'pt-16 lg:pt-[72px]')}`}>
       <div className="mx-auto max-w-[1440px] px-[10px] lg:px-6">
         {/* Desktop: the bar motif 1392 x 1343 with both cards and the large logo */}
         <div className="relative hidden h-[1343px] lg:block">
@@ -152,7 +159,7 @@ export default function Footer() {
           <img src="/site/footer-vector.svg" alt="" className="absolute bottom-[620px] left-[3px] right-0 h-9 w-[calc(100%-3px)]" />
           <img src="/site/footer-vector.svg" alt="" className="absolute bottom-[509px] left-[3px] right-0 h-9 w-[calc(100%-3px)]" />
           <img src="/site/footer-logo.svg" alt="Ziegermill" className="absolute inset-x-0 bottom-[57px] h-[351px] w-full" />
-          <DirectSale className="absolute left-[2.87%] top-[76px] w-[32.9%]" />
+          <DirectSale title={sale} className="absolute left-[2.87%] top-[76px] w-[32.9%]" />
           <div className="absolute left-[48.49%] top-[76px] flex h-[740px] w-[43.89%] flex-col items-start justify-between bg-zm-neutral px-[37px] py-[52px]">
             {formHead}
             <LeadForm />
@@ -165,7 +172,7 @@ export default function Footer() {
           <div className="relative flex flex-col gap-8 bg-zm-neutral px-8 py-[52px]">
             {formHead}
             <LeadForm />
-            <DirectSale />
+            <DirectSale title={sale} />
           </div>
           <img src="/site/footer-logo-m.svg" alt="Ziegermill" className="relative mt-[60px] block w-full" />
         </div>

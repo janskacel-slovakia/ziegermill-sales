@@ -9,9 +9,8 @@ import Footer from './_site/Footer';
 import Faq from './_site/Faq';
 import Gallery from './_site/Gallery';
 import LocationMap from './_site/LocationMap';
+import { selectorUrl } from './_site/offer';
 
-// the 3D selector and walkthroughs live on Cloudflare R2 (flats/r2publish.py), not in this deployment
-const SELECTOR_URL = process.env.NEXT_PUBLIC_SELECTOR_URL || 'https://3d.ziegermill.sk/walk/selector/index.html';
 
 // Renders already on the site; the designers' own pictures replace them later.
 const HERO_IMAGE = '/gallery-2.jpg';
@@ -34,7 +33,7 @@ const year = 'font-bold leading-[1.1] text-white text-[44px] lg:text-[72px]';
 // Figma "v3" (desktop 1440) and "HP Mobile - 402w".
 export default function Home() {
   const { lang, t } = useLang();
-  const selector = `${SELECTOR_URL}?lang=${lang.toLowerCase()}`;
+  const selector = selectorUrl(lang);
 
   return (
     <div id="top" className={`${googleSans.className} bg-zm-orange text-black antialiased`}>

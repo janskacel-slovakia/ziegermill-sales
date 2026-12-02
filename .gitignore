@@ -53,3 +53,6 @@ pass.txt
 .open-next
 .wrangler
 .dev.vars
+
+# Figma exports arrive as a zip; the unpacked pictures are in design/figma/export
+design/figma/*.zip

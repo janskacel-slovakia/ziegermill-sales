@@ -21,7 +21,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from('units')
-    .select('id, name, unit_type, floor_number, rooms, interior_area, exterior_area, exterior_type, orientation, price, price_per_m2, status')
+    .select('id, name, unit_type, floor_number, rooms, interior_area, exterior_area, exterior_type, orientation, price, price_per_m2, status, walkthrough_url, floor_plan_pdf_url')
     .in('status', ['available', 'reserved', 'sold'])
     .order('floor_number', { ascending: false })
     .order('id');

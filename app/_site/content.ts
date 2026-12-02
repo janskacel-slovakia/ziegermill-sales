@@ -18,11 +18,26 @@ export type Content = {
   walk: { title: [string, string]; places: { name: string; time: string }[] };
   model: { title: [string, string]; text: string; cta: string };
   faq: { title: [string, string]; pending: string; groups: FaqGroup[] };
-  contact: { title: [string, string] };
+  contact: { title: [string, string]; unitTitle: [string, string] };
   form: {
     title: [string, string]; text: string; name: string; email: string; phone: string;
     consent: string; consentLink: string; submit: string; sending: string;
     okTitle: [string, string]; okText: string; errTitle: [string, string]; errText: string; close: string;
+    unitTitle: string; unitText: string; floorIn: Record<number, string>; // the unit detail's form: {unit}, {floor}
+  };
+  offer: {
+    title: string; view3d: string; viewTable: string; filterFloor: string; filterRooms: string; filterStatus: string; all: string;
+    cols: { name: string; floor: string; area: string; exterior: string; rooms: string; orientation: string; price: string };
+    status: { available: string; reserved: string; sold: string };
+    kind: { atelier: string; flat: string };
+    compass: { S: string; J: string; V: string; Z: string }; // the price list's Slovak points of the compass
+    sortBy: string; detailShort: string; more: [string, string, string]; // {n}: one, 2-4, 5 and more
+    open3d: string; detail: string; loading: string; error: string; empty: string; reset: string; soon: string; back: string;
+    // unit detail
+    priceVat: string; facts: { floor: string; area: string; layout: string; orientation: string; exterior: string };
+    outside: string; roomsLong: string; compassFull: Record<string, string>;
+    interested: string; walk: string; download: string; share: string; copied: string; notFound: string;
+    standardTitle: string; standardText: string; standardCta: string;
   };
   footer: { privacy: string };
 };
@@ -94,7 +109,7 @@ const SK: Content = {
       ] },
     ],
   },
-  contact: { title: ['Máte záujem', 'o priamy predaj?'] },
+  contact: { title: ['Máte záujem', 'o priamy predaj?'], unitTitle: ['Alebo nás', 'kontaktujte priamo'] },
   form: {
     title: ['Buďte pri tom', 'ako prví'],
     text: 'Zanechajte nám svoj kontakt a o všetkých novinkách z projektu aj samotnej stavby sa dozviete medzi prvými.',
@@ -103,6 +118,24 @@ const SK: Content = {
     consentLink: 'Viac informácií', submit: 'Odoslať záujem', sending: 'Odosielam…',
     okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
     errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
+    unitTitle: 'Máte záujem o {unit} na {floor} podlaží?', unitText: 'Zanechajte nám kontakt a my si s vami radi dohodneme stretnutie, kde sa dozviete všetko potrebné.',
+    floorIn: { 1: 'prvom', 2: 'druhom', 3: 'treťom', 4: 'štvrtom', 5: 'piatom', 6: 'šiestom' },
+  },
+  offer: {
+    title: 'Ponuka bývania', view3d: '3D zobrazenie', viewTable: 'Tabuľka', filterFloor: 'Podlažie', filterRooms: 'Počet izieb', filterStatus: 'Stav', all: 'Všetky',
+    cols: { name: 'Názov jednotky', floor: 'Podlažie', area: 'Celková plocha', exterior: 'Exteriér', rooms: 'Počet izieb', orientation: 'Orientácia', price: 'Cena' },
+    status: { available: 'Voľný', reserved: 'Rezervovaný', sold: 'Predaný' },
+    kind: { atelier: 'Ateliér', flat: 'Byt' },
+    compass: { S: 'S', J: 'J', V: 'V', Z: 'Z' },
+    sortBy: 'Zoradiť podľa', detailShort: 'Detail', more: ['Načítať ďalšiu {n}', 'Načítať ďalšie {n}', 'Načítať ďalších {n}'],
+    open3d: 'Zobraziť v 3D', detail: 'Detail jednotky', loading: 'Načítavam ponuku…', error: 'Ponuku sa nepodarilo načítať. Skúste to, prosím, znova.',
+    empty: 'Výberu nezodpovedá žiadna jednotka.', reset: 'Zrušiť filtre', soon: 'Pôdorys pripravujeme.', back: 'Späť na ponuku',
+    priceVat: 'Cena s DPH', facts: { floor: 'Podlažie', area: 'Plocha', layout: 'Dispozícia', orientation: 'Orientácia', exterior: 'Exteriér' },
+    outside: 'vonku', roomsLong: '{n}-izbový',
+    compassFull: { S: 'sever', J: 'juh', V: 'východ', Z: 'západ', SV: 'severovýchod', SZ: 'severozápad', JV: 'juhovýchod', JZ: 'juhozápad' },
+    interested: 'Mám záujem', walk: 'Prejsť sa bytom', download: 'Stiahnuť pôdorys', share: 'Zdieľať', copied: 'Odkaz je skopírovaný', notFound: 'Túto jednotku sme v ponuke nenašli.',
+    standardTitle: 'Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.',
+    standardText: 'Stiahnite si dokument s technickým štandardom.', standardCta: 'Stiahnuť technický štandard',
   },
   footer: { privacy: 'Ochrana osobných údajov' },
 };
@@ -174,7 +207,7 @@ const EN: Content = {
       ] },
     ],
   },
-  contact: { title: ['Interested', 'in buying directly?'] },
+  contact: { title: ['Interested', 'in buying directly?'], unitTitle: ['Or contact', 'us directly'] },
   form: {
     title: ['Be the first', 'to know'],
     text: 'Leave us your contact details and you will be among the first to hear all the news about the project and the construction.',
@@ -183,6 +216,24 @@ const EN: Content = {
     consentLink: 'More information', submit: 'Send my interest', sending: 'Sending…',
     okTitle: ['Thank you', 'for your interest'], okText: 'We have received your details. **Our sales team will contact you soon.**',
     errTitle: ['Something', 'went wrong'], errText: 'Please try filling in the form again.', close: 'Close',
+    unitTitle: 'Interested in {unit} on the {floor} floor?', unitText: 'Leave us your contact and we will gladly arrange a meeting where you will learn everything you need.',
+    floorIn: { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth' },
+  },
+  offer: {
+    title: 'Homes on offer', view3d: '3D view', viewTable: 'Table', filterFloor: 'Floor', filterRooms: 'Rooms', filterStatus: 'Status', all: 'All',
+    cols: { name: 'Unit', floor: 'Floor', area: 'Total area', exterior: 'Outdoor', rooms: 'Rooms', orientation: 'Orientation', price: 'Price' },
+    status: { available: 'Available', reserved: 'Reserved', sold: 'Sold' },
+    kind: { atelier: 'Studio', flat: 'Apartment' },
+    compass: { S: 'N', J: 'S', V: 'E', Z: 'W' },
+    sortBy: 'Sort by', detailShort: 'Detail', more: ['Load {n} more', 'Load {n} more', 'Load {n} more'],
+    open3d: 'Show in 3D', detail: 'Unit detail', loading: 'Loading the offer…', error: 'The offer could not be loaded. Please try again.',
+    empty: 'No unit matches the selection.', reset: 'Clear filters', soon: 'The floor plan is being prepared.', back: 'Back to the offer',
+    priceVat: 'Price incl. VAT', facts: { floor: 'Floor', area: 'Area', layout: 'Layout', orientation: 'Orientation', exterior: 'Outdoor space' },
+    outside: 'outdoors', roomsLong: '{n}-room',
+    compassFull: { S: 'north', J: 'south', V: 'east', Z: 'west', SV: 'north-east', SZ: 'north-west', JV: 'south-east', JZ: 'south-west' },
+    interested: 'I am interested', walk: 'Walk through the unit', download: 'Download the floor plan', share: 'Share', copied: 'Link copied', notFound: 'We could not find this unit in the offer.',
+    standardTitle: 'Exposed reinforced concrete, generous ceiling heights and huge ribbon windows.',
+    standardText: 'Download the technical standard document.', standardCta: 'Download the technical standard',
   },
   footer: { privacy: 'Privacy policy' },
 };
@@ -254,7 +305,7 @@ const DE: Content = {
       ] },
     ],
   },
-  contact: { title: ['Interesse', 'am Direktkauf?'] },
+  contact: { title: ['Interesse', 'am Direktkauf?'], unitTitle: ['Oder kontaktieren', 'Sie uns direkt'] },
   form: {
     title: ['Seien Sie', 'als Erste dabei'],
     text: 'Hinterlassen Sie uns Ihren Kontakt und Sie erfahren alle Neuigkeiten zum Projekt und zum Bau als Erste.',
@@ -263,6 +314,24 @@ const DE: Content = {
     consentLink: 'Mehr Informationen', submit: 'Interesse senden', sending: 'Wird gesendet…',
     okTitle: ['Vielen Dank', 'für Ihr Interesse'], okText: 'Wir haben Ihren Kontakt erhalten. **Unser Verkaufsteam meldet sich bald bei Ihnen.**',
     errTitle: ['Etwas ist', 'schiefgelaufen'], errText: 'Bitte füllen Sie das Formular erneut aus.', close: 'Schließen',
+    unitTitle: 'Interesse an {unit} im {floor} Geschoss?', unitText: 'Hinterlassen Sie uns Ihren Kontakt und wir vereinbaren gern ein Treffen, bei dem Sie alles Nötige erfahren.',
+    floorIn: { 1: 'ersten', 2: 'zweiten', 3: 'dritten', 4: 'vierten', 5: 'fünften', 6: 'sechsten' },
+  },
+  offer: {
+    title: 'Wohnangebot', view3d: '3D-Ansicht', viewTable: 'Tabelle', filterFloor: 'Geschoss', filterRooms: 'Zimmer', filterStatus: 'Status', all: 'Alle',
+    cols: { name: 'Einheit', floor: 'Geschoss', area: 'Gesamtfläche', exterior: 'Außenfläche', rooms: 'Zimmer', orientation: 'Ausrichtung', price: 'Preis' },
+    status: { available: 'Frei', reserved: 'Reserviert', sold: 'Verkauft' },
+    kind: { atelier: 'Atelier', flat: 'Wohnung' },
+    compass: { S: 'N', J: 'S', V: 'O', Z: 'W' },
+    sortBy: 'Sortieren nach', detailShort: 'Detail', more: ['{n} weitere laden', '{n} weitere laden', '{n} weitere laden'],
+    open3d: 'In 3D anzeigen', detail: 'Detail der Einheit', loading: 'Angebot wird geladen…', error: 'Das Angebot konnte nicht geladen werden. Bitte versuchen Sie es erneut.',
+    empty: 'Keine Einheit entspricht der Auswahl.', reset: 'Filter zurücksetzen', soon: 'Der Grundriss wird vorbereitet.', back: 'Zurück zum Angebot',
+    priceVat: 'Preis inkl. MwSt.', facts: { floor: 'Geschoss', area: 'Fläche', layout: 'Aufteilung', orientation: 'Ausrichtung', exterior: 'Außenfläche' },
+    outside: 'außen', roomsLong: '{n}-Zimmer',
+    compassFull: { S: 'Norden', J: 'Süden', V: 'Osten', Z: 'Westen', SV: 'Nordosten', SZ: 'Nordwesten', JV: 'Südosten', JZ: 'Südwesten' },
+    interested: 'Ich bin interessiert', walk: 'Durch die Einheit gehen', download: 'Grundriss herunterladen', share: 'Teilen', copied: 'Link kopiert', notFound: 'Diese Einheit haben wir im Angebot nicht gefunden.',
+    standardTitle: 'Sichtbeton, großzügige Raumhöhen und riesige Fensterbänder.',
+    standardText: 'Laden Sie das Dokument zum technischen Standard herunter.', standardCta: 'Technischen Standard herunterladen',
   },
   footer: { privacy: 'Datenschutz' },
 };
