@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import HomePage from './_site/HomePage';
-import { company } from './_site/content';
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL, jsonLd, pageMeta } from './lib/site';
 
 export const metadata: Metadata = pageMeta({ path: '/' });
@@ -16,7 +15,7 @@ export default function Page() {
         image: `${SITE_URL}/og.jpg`,
         address: { '@type': 'PostalAddress', addressLocality: 'Bratislava-Petržalka', addressCountry: 'SK' },
         geo: { '@type': 'GeoCoordinates', latitude: 48.1201, longitude: 17.0935 },
-        brand: { '@type': 'Organization', name: company.name },
+        brand: { '@type': 'Brand', name: SITE_NAME },
       },
     ],
   };

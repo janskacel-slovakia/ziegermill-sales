@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Unit } from '../_site/offer-format';
+import { SHOW_SOLD_PRICE, type Unit } from '../_site/offer-format';
 
 // The public price list read on the server (the pages are built with it, so search engines see the units).
 // Same columns and rows as /api/units.
@@ -13,7 +13,8 @@ export async function getPublicUnits(): Promise<Unit[] | undefined> {
       .order('floor_number', { ascending: false })
       .order('id');
     if (error) throw error;
-    return data as Unit[];
+    // A sold unit's price is not shown (Jano, 2 Dec), so it does not leave the server with the page either.
+    return (data as Unit[]).map((u) => (u.status === 'sold' && !SHOW_SOLD_PRICE ? { ...u, price: null, price_per_m2: null } : u)) as Unit[];
   } catch (e) {
     console.error('units', e);
     return undefined; // the browser then reads /api/units itself

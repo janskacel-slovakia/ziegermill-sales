@@ -191,7 +191,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                   <div role="cell" className="flex justify-end gap-2">
                     {!sold && (
                       <>
-                        {walk && <a href={walk} aria-label={`${o.walk}: ${name}`} className={btn3d}>3D</a>}
+                        {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
                         <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`} className="flex size-[44px] items-center justify-center bg-zm-dark transition-colors hover:bg-black">
                           <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
                         </a>
@@ -237,7 +237,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
                     <div className="flex gap-2">
-                      {walk && <a href={walk} aria-label={`${o.walk}: ${name}`} className={btn3d}>3D</a>}
+                      {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
                       <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`}
                         className="flex h-[44px] items-center gap-[13px] bg-zm-dark px-[17px] text-[16px] font-bold uppercase leading-none text-white">
                         {o.detailShort}

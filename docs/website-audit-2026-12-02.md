@@ -1,6 +1,6 @@
 # Ziegermill website: what is still missing (audit, 2 Dec 2026)
 
-Checked: the code on branch `atelier-walkthrough` (commit `be0aff8`) and the live addresses `test.ziegermill.sk`,
+First run checked: the code on branch `atelier-walkthrough` (commit `be0aff8`) and the live addresses `test.ziegermill.sk`,
 `ziegermill.vercel.app` and `ziegermill.sk`. Not checked: speed measured in a real browser (Lighthouse), real phones,
 a screen reader, the admin CRM.
 
@@ -8,6 +8,78 @@ Where things stand: `ziegermill.sk` shows an "Už čoskoro" page. The new site (
 privacy page) is on the two test addresses.
 
 Update, 2 Dec afternoon: the search basics were built the same day; finished lines are struck through below.
+
+## Still missing or incomplete (Jano's list, 2 Dec, with the audit's own points)
+
+Content and material:
+
+| # | What | State today | Who |
+|---|---|---|---|
+| M1 | Technical standard document | does not exist; its button on the unit page is switched off | Jano |
+| M2 | FAQ answers | 1 of 10 written; the rest say "Odpoveď pripravujeme." | Jano |
+| M3 | 3D walks of the flats | 3 of 37 published (Ateliér 25, Ateliér 32, Byt 01); the other rows have no "3D" button | Studio |
+| M4 | 3D selector | not finished; inside the site it still shows its own logo and "Späť na web", and does not open at a chosen unit (3.7) | Studio |
+| M5 | Floor plans | no unit has one; the unit page says "Pôdorys pripravujeme" | architect / Jano |
+| M6 | Texts of every section | the designers' proposal; each needs reassessing and fine-tuning (hero, about, location, history, gallery, model, offer, form, thank-you) | Jano |
+| M7 | Direct-sale contact | a made-up person, phone and e-mail | Jano |
+| M8 | Privacy text | the designers' sample; company details are in, the contact e-mail and website address are still gaps; wording to be written by a lawyer | lawyer |
+| M9 | Pictures | older renders as stand-ins; final ones not supplied; the share picture is a stand-in too | Jano |
+| M10 | English and German | working translations, not proofread; they follow the Slovak texts, so after M6 | translator |
+| M11 | Price notes | "prices with VAT", "informative, not a binding offer", date of the list are not on the price table | Jano |
+| M12 | Parking and storage | not offered on the public site | Jano to decide |
+| M13 | Paid font PP Frama | large numerals use Google Sans instead | Jano (licence) |
+
+Functions and technique:
+
+| # | What | State today |
+|---|---|---|
+| M14 | Leads to Raynet, with the unit named | waits for the Raynet access; leads stay in the website's own list |
+| M15 | E-mails (confirmation to the visitor, alert to sales) | none sent |
+| M16 | Visitor statistics and the cookie notice that goes with them | none |
+| M17 | Homepage picture weight | 7.8 MB, slow on phones (R1) |
+| M18 | Sold units' prices in the public data feed and database | to close before the first sale (R3) |
+| M19 | Own addresses for English and German | one address serves all three languages (2.8) |
+| M20 | Next.js security update | waits for Jano's word (4.2) |
+| M21 | Move to Cloudflare only, real domain switched from "Už čoskoro" | Vercel set-up and spare domains still there (5.7) |
+| M22 | Search Console, Bing, Google Business Profile | not set up (2.13) |
+| M23 | Homepage button "Vstúpte do 3D modelu" | still leaves the site instead of opening `/cennik/3d` (3.8) |
+
+## Re-run, 2 Dec evening (commit `f779ba8` on `test.ziegermill.sk` and `ziegermill.vercel.app`)
+
+Measured with Lighthouse (Google's page test) on the Cloudflare test address, six runs. Scores out of 100.
+
+| Page | Speed | Accessibility | Good practice | Main picture or text visible after | Page weight |
+|---|---|---|---|---|---|
+| Homepage, phone | **77** | 96 | 100 | **6.2 s** | 7.8 MB |
+| Homepage, desktop | 96 | 96 | 100 | 1.4 s | 7.8 MB |
+| Price table, phone | 99 | 97 | 100 | 1.1 s | 0.4 MB |
+| Price table, desktop | 100 | 97 | 100 | 0.3 s | 0.4 MB |
+| Unit page, phone | 99 | 97 | 100 | 0.9 s | 1.2 MB |
+| Privacy page, phone | 100 | 96 | 100 | 1.0 s | 0.4 MB |
+
+The test's search score is 58-69 only because the test address is closed to search engines on purpose.
+
+Confirmed working on both test addresses: own titles and descriptions, canonical address, "noindex", robots file, sitemap
+(41 addresses), share picture, icon, "page not found" page, the price table and unit pages arriving with their data,
+company details on the privacy page, the four internal pages closed to search engines. Leads cannot be read by the public
+(the database allows only adding); only public units can be read.
+
+New or sharper findings:
+
+| # | Finding | Priority |
+|---|---|---|
+| R1 | Homepage on a phone is slow: the first picture shows after 6.2 s and the page weighs 7.8 MB, of which about 5.7 MB is avoidable picture weight. This is 5.1, now measured; it is the one thing holding the speed score down. | A |
+| R2 | Pictures are sent with "do not keep" (`max-age=0`) on Cloudflare, so a returning visitor's browser asks for each picture again. Needs a caching rule for pictures and icons. | B |
+| R3 | A sold unit's price is hidden on the pages, and since this re-run it no longer travels with the page data. It is still given out by `/api/units` (which the 3D selector reads) and by the database itself to anyone who asks. No unit is sold today (36 free, 1 reserved). To close: the selector's session confirms it does not need the figure, then the interface and the database stop giving it. | A before the first sale |
+| R4 | Contrast, measured: white text on the blue buttons is 3.6 : 1, the grey second line in the table and the green "Voľný" badge are 3.96 : 1; the recommended minimum is 4.5 : 1. It is the designers' palette (6.1). | B |
+| R5 | The lead form writes from the browser straight into the database: no check on the server, no limit on how many can be sent (3.5). Goes away when leads move to a server step for Raynet (3.1). | A with 3.1 |
+| R6 | The database's own check lists 5 functions with a loose setting ("search path"), among them the admin login ones. Low risk, a short technical fix. | B |
+| R7 | On a unit page the description reaches ordinary browsers a moment late (inside the page, not its head). Search engines get it in the head; no action unless a sharing tool shows it missing. | C |
+
+Fixed during the re-run (not yet pushed): the structured data named the company as the brand, now "Ziegermill"; the "3D"
+button's spoken label now starts with "3D"; sold prices are stripped from the page data (R3, first half).
+
+Still not checked: real phones, a screen reader, the admin CRM, the real domain `ziegermill.sk` (it still shows "Už čoskoro").
 
 Priority: **A** = needed before the site goes public, **B** = soon after, **C** = nice to have.
 
@@ -75,7 +147,7 @@ Priority: **A** = needed before the site goes public, **B** = soon after, **C** 
 
 | # | Finding | Priority |
 |---|---|---|
-| 5.1 | Pictures are plain JPGs of 0.5-0.9 MB each, served at one size to phones and desktops (about 8 MB for the gallery). Modern formats and sizes per screen would cut this by two thirds or more. | A |
+| 5.1 | **Measured 2 Dec, see R1.** Pictures are plain JPGs of 0.5-0.9 MB each, served at one size to phones and desktops (about 8 MB for the gallery). Modern formats and sizes per screen would cut this by two thirds or more. | A |
 | 5.2 | The layout still loads two fonts the new design does not use (Lato, Playfair Display). | B |
 | 5.3 | Unused leftovers in the project: `framer-motion`, old pictures (`selector.png`, `hero.jpg`, `feature-*.jpg`, `icon-*.png`, `map.jpg`), the framework's sample icons. | C |
 | 5.4 | Whole pages are browser-rendered components. Fine for the look, but it is the cause of 2.7 and makes first load heavier than needed. | with 2.7 |
@@ -87,7 +159,7 @@ Priority: **A** = needed before the site goes public, **B** = soon after, **C** 
 
 | # | Finding | Priority |
 |---|---|---|
-| 6.1 | White text on the orange and on the blue buttons, and the grey placeholder text in the form, are likely below the recommended contrast. To be measured; it is the designers' palette. | B |
+| 6.1 | **Measured 2 Dec, see R4.** White text on the orange and on the blue buttons, and the grey placeholder text in the form, are likely below the recommended contrast. To be measured; it is the designers' palette. | B |
 | 6.2 | The pop-up dialogs (thank-you, menu, gallery) do not keep keyboard focus inside while open. | B |
 | 6.3 | The page's language tag stays "sk" until the browser switches it; fine for Slovak, wrong for a first paint in EN / DE (goes away with 2.8). | C |
 | 6.4 | Not tested with a screen reader or keyboard only from start to end. | B |
