@@ -4,6 +4,7 @@ import { googleSans } from '../_site/font';
 import Header from '../_site/Header';
 import Footer from '../_site/Footer';
 import { pageMeta } from '../lib/site';
+import { company } from '../_site/content';
 
 export const metadata: Metadata = pageMeta({
   title: 'Ochrana osobných údajov',
@@ -18,7 +19,7 @@ const sections: { title: string; blocks: Block[] }[] = [
   {
     title: '1. Kto spracúva Vaše osobné údaje?',
     blocks: [
-      { p: <>Prevádzkovateľom je [názov spoločnosti], so sídlom [adresa sídla], IČO [IČO] (ďalej „my“ alebo „prevádzkovateľ“).</> },
+      { p: <>Prevádzkovateľom je {company.name}, so sídlom {company.address}, IČO {company.ico}, zapísaná v registri: {company.register} (ďalej „my“ alebo „prevádzkovateľ“).</> },
       { p: <>Vo veciach ochrany osobných údajov nás môžete kontaktovať na [kontaktný e-mail] alebo písomne na adrese nášho sídla. Do predmetu e-mailu môžete uviesť „Ochrana osobných údajov“.</> },
     ],
   },

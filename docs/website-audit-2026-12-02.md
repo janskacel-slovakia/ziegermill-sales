@@ -67,7 +67,7 @@ Priority: **A** = needed before the site goes public, **B** = soon after, **C** 
 | 4.1 | On first visit the site sends the visitor's address to `ipapi.co` to guess the language, and loads the map from Mapbox. Neither is named in the privacy text, and `ipapi.co`'s free plan has a daily limit. The browser's own language setting does the same job without an outside call. | A |
 | 4.2 | Next.js 16.4.3 reports a known security vulnerability on every build and recommends upgrading. You asked not to upgrade without your word; it should be done before going public. | A |
 | 4.3 | No security headers set by the site (no content-security policy, no frame rule) - checked on the test address. | B |
-| 4.4 | Footer company: **name set to Mlyn Matadorka s. r. o. (Jano, 2 Dec)**; address "Zochova 760/16" still to confirm. Add IČO and the commercial-register line that Slovak law expects on a company site. | A |
+| 4.4 | ~~Footer company name and address.~~ **Done 2 Dec: Mlyn Matadorka s. r. o., seat, IČO and register entry (from orsr.sk) are on the privacy page; the footer keeps only the copyright line (Jano).** | A |
 | 4.5 | Prices: add the usual notes (prices with VAT, the list is informative, not a binding offer; date of the list). | A |
 | 4.6 | Consent wording covers "contacting about the project". If leads go to Raynet and newsletters follow, the wording and the privacy text must say so. | A |
 

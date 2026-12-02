@@ -216,7 +216,6 @@ export default function Footer({ unit, pad }: { unit?: { name: string; floor: nu
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 pb-[52px] pt-8 text-[16px] leading-[1.2] text-black lg:flex-row lg:items-start lg:gap-0 lg:px-[26px] lg:pb-[61px]">
         <p className="order-2 lg:order-1 lg:w-[235px]">{company.copyright}</p>
-        <p className="order-1 lg:order-2">{company.name}<br />{company.address}</p>
         <a href={PRIVACY_URL} className="order-3 text-[14px] font-bold uppercase leading-[1.1] tracking-[-0.28px] underline lg:ml-auto">{t.footer.privacy}</a>
       </div>
     </footer>

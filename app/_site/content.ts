@@ -348,4 +348,4 @@ export const content: Record<Lang, Content> = { SK, EN, DE };
 // Contact for direct sale. Placeholder values from the design - replace with the real agent before going live.
 export const directSale = { name: 'Peter Vzorovič', phone: '+421 910 221 112', email: 'vzorovic@ziegermill.sk', placeholder: true };
 
-export const company = { name: 'Mlyn Matadorka s. r. o.', address: 'Zochova 760/16 811 03 Bratislava', copyright: '©2026 Ziegermill' };
+export const company = { name: 'Mlyn Matadorka s. r. o.', address: 'Bajkalská 9, 831 04 Bratislava - mestská časť Nové Mesto', ico: '57 512 213', register: 'Obchodný register Mestského súdu Bratislava III, oddiel Sro, vložka č. 197719/B', copyright: '©2026 Ziegermill' };
