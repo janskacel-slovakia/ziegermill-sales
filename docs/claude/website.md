@@ -241,3 +241,9 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   Clear the flag or delete the cache file.
 - Viewed through the Linux file bridge, git shows every file as a mode change (644 -> 755). That is noise from the
   bridge, not a real change. On Windows `git status` is clean.
+
+## Texts review (2 Dec 2026)
+
+- Review of all public texts with proposals: `docs/website-texts-review-2026-12-02.md` (nothing applied until Jano approves per section).
+- Jano, 2 Dec: the original building is **demolished and rebuilt** in its shape, not kept. Public texts must not say the
+  project is "in the historic building" or that the original architecture is "complemented"; say built after / in the shape of.
