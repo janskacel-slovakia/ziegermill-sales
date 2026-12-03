@@ -1,11 +1,11 @@
 import React from 'react';
 
-// "**bold**" runs of the design's copy.
+// "**bold**" runs of the design's copy. A line break typed in the text is kept (3 Dec, for steps in an answer).
 export function Rich({ text }: { text: string }) {
   return (
-    <>
+    <span className="whitespace-pre-line">
       {text.split('**').map((part, i) => (i % 2 ? <strong key={i} className="font-bold">{part}</strong> : <React.Fragment key={i}>{part}</React.Fragment>))}
-    </>
+    </span>
   );
 }
 

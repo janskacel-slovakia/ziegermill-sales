@@ -251,7 +251,7 @@ export default function Compare() {
               {canBold(open.key) && <button type="button" onClick={bold} title="Označte slová a stlačte" className="px-3 py-2 text-[14px] font-bold hover:bg-black">B tučné</button>}
               {open.key in edits && <button type="button" onClick={() => save(open.key, null)} className="px-3 py-2 text-[14px] font-bold uppercase hover:bg-black">Vrátiť pôvodný návrh</button>}
               {now[open.key] !== base[open.key] && edits[open.key] !== now[open.key] && <button type="button" disabled={saving === 'busy'} onClick={() => save(open.key, now[open.key])} title="Použije text, ktorý je na stránke teraz" className="px-3 py-2 text-[14px] font-bold uppercase hover:bg-black">Ponechať text z dizajnu</button>}
-              <span className="ml-auto text-[13px] opacity-80">{saving === 'error' ? 'Uloženie zlyhalo. Ste prihlásený?' : saving === 'busy' ? 'Ukladám…' : canBold(open.key) ? 'Tučné slová sú medzi **hviezdičkami**. Ctrl + Enter uloží.' : 'Ctrl + Enter uloží.'}</span>
+              <span className="ml-auto text-[13px] opacity-80">{saving === 'error' ? 'Uloženie zlyhalo. Ste prihlásený?' : saving === 'busy' ? 'Ukladám…' : canBold(open.key) ? 'Tučné slová sú medzi **hviezdičkami**. Enter = nový riadok, Ctrl + Enter uloží.' : 'Ctrl + Enter uloží.'}</span>
             </div>
           </div>
         </form>
