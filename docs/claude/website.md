@@ -296,3 +296,7 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   Tested 3 Dec with stand-in pages (a local server and a temporary `.env.development.local`, both removed): open, back button, Back, Forward,
   direct address, EN. The selector / walker side is the "3D selector and Exterior" session's (walker: Common Studio); until it is on R2 the
   frame behaves as before (walk opens in the frame, address stays).
+  3 Dec, later: tested together with the selector session's local copies (`public\walk\selector`, `a01`, `a25`, patched by `update_3d.py`; the site
+  pointed at `http://localhost:3000/walk/selector/index.html` for the test only): walk opened from the selector's card button -> `/cennik/A01/3d` and
+  its title, one history step; the walk's back button -> `/cennik/3d`; Back / Forward reload the frame with the right page; `/en/cennik/A25/3d`
+  direct, English back label. Not yet on R2 (Jano's yes to Master), so test.ziegermill.sk still shows the old behaviour.
