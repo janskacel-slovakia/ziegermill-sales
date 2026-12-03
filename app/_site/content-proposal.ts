@@ -50,6 +50,42 @@ export const proposalSK: Content = {
     title: ['Prejdite', 'sa domom skôr, než vyrastie'],
     text: '**Vyberte si jednotku v 3D modeli** a pozrite sa, aký z nej bude výhľad. Do prvých ateliérov a bytu môžete vojsť už dnes, ďalšie pribúdajú.',
   },
+  // FAQ (3 Dec, Jano): the pre-sale questions are out, sales start with the launch. Answers come from the contract drafts of
+  // 16 Nov 2026 (reservation, future purchase, purchase) and Jano's word; a null answer waits for the lawyer or for him.
+  // Sums and dates in the answers are the drafts' bracketed values - check them against the signed versions before going live.
+  faq: {
+    ...SK.faq,
+    groups: [
+      { title: 'Ateliér alebo byt', items: [
+        { q: 'Aký je rozdiel medzi ateliérom a bytom?', a: null },
+        { q: 'Môžem v ateliéri bývať a mať tam trvalý pobyt?', a: null },
+        { q: 'Dá sa na ateliér vziať hypotéka?', a: null },
+        { q: 'Môžem ateliér prenajímať alebo v ňom podnikať?', a: null },
+      ] },
+      { title: 'Kúpa a platby', items: [
+        { q: 'Ako prebieha kúpa krok za krokom?', a: 'V troch krokoch. **Rezervácia:** podpíšete rezervačnú zmluvu a zaplatíte rezervačný poplatok. **Zmluva o budúcej kúpnej zmluve:** nasleduje do 30 dní, najskôr však po začatí výstavby, a s ňou prvá časť ceny. **Kúpna zmluva:** po kolaudácii doplatíte zvyšok, podpíšeme kúpnu zmluvu a jednotku vám odovzdáme.' },
+        { q: 'Koľko sa platí pri rezervácii a pri podpise zmluvy?', a: 'Rezervačný poplatok je **5 000 €** a celý sa započíta do kúpnej ceny. Pri zmluve o budúcej kúpnej zmluve sa platí **20 % z ceny**, zvyšok až po kolaudácii.' },
+        { q: 'Sú ceny v cenníku s DPH?', a: 'Áno, ceny sú **vrátane DPH** a zahŕňajú aj štandard vybavenia. Parkovacie miesto sa kupuje samostatne.' },
+        { q: 'Môžem kúpu financovať hypotékou?', a: 'Áno. Úver si môžete vybaviť v banke podľa vlastného výberu a my k tomu poskytneme potrebnú súčinnosť vrátane zriadenia záložného práva v prospech vašej banky.' },
+      ] },
+      { title: 'Stavba a štandard', items: [
+        { q: 'Kedy sa začne stavať a kedy sa bude odovzdávať?', a: 'O kolaudáciu plánujeme požiadať **do polovice roka 2029**. Jednotky odovzdávame po kolaudácii a podpise kúpnej zmluvy. Začiatok výstavby oznámime.' },
+        { q: 'V akom stave jednotku dostanem?', a: 'V **dokončenom štandarde**, takže sa nemusíte púšťať do stavebných úprav. Presný popis materiálov a vybavenia je prílohou zmluvy. Pri ateliéroch s galériou je galéria v cene.' },
+        { q: 'Môžem si upraviť dispozíciu alebo materiály?', a: 'Áno, o **klientske zmeny** môžete požiadať v termínoch, ktoré vám oznámime. Meniť sa nedajú nosné konštrukcie, fasáda, okná a hlavné rozvody. Zmeny sa oceňujú samostatne.' },
+        { q: 'Ako sa bude kúriť a chladiť?', a: 'Teplo dodáva **tepelné čerpadlo** a do miestností ide podlahovým vykurovaním. V lete tá istá podlaha chladí.' },
+        { q: 'Aké budú mesačné náklady?', a: null },
+      ] },
+      { title: 'Parkovanie a dom', items: [
+        { q: 'Ako je riešené parkovanie?', a: 'Parkovacie miesta sú v **podzemnej garáži** a pri dome. Kupujú sa samostatne k jednotke; voľné miesta a ceny vám pošleme na požiadanie.' },
+        { q: 'Dá sa v garáži nabíjať elektromobil?', a: 'Áno, s nabíjaním elektromobilov sa v podzemnej garáži počíta. Podrobnosti upresníme.' },
+        { q: 'Budú v dome pivnice a miesto pre bicykle?', a: 'Pivnice v dome nebudú. Kde budú stáť bicykle, ešte upresníme.' },
+        { q: 'Čo bude na prízemí?', a: 'Priestory pre obchody a služby, aby dom žil aj pre okolie. Konkrétne prevádzky predstavíme postupne.' },
+      ] },
+      { title: 'Obhliadka', items: [
+        { q: 'Môžem si jednotku pozrieť vopred?', a: 'Áno. Do prvých ateliérov a bytu môžete vojsť už dnes v **3D prechádzke** priamo na tejto stránke. Radi vám projekt predstavíme aj osobne – nechajte nám kontakt a ozveme sa.' },
+      ] },
+    ],
+  },
   contact: { ...SK.contact, title: ['Chcete si dohodnúť', 'stretnutie?'] },
   form: {
     ...SK.form,
