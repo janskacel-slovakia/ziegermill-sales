@@ -16,7 +16,7 @@ export default function NotFound() {
         <h1 className="text-[40px] font-bold uppercase leading-none tracking-[-1.2px] lg:text-[72px] lg:tracking-[-2.16px]">Stránka sa nenašla</h1>
         <p className="mt-6 text-[20px] leading-[1.2] lg:text-[24px]">Adresa, ktorú hľadáte, na našom webe nie je. Skúste ponuku bývania alebo úvodnú stránku.</p>
         <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[20px] font-bold leading-none lg:text-[24px]">
-          <a href={OFFER_URL} className="underline">Ponuka bývania</a>
+          <a href={OFFER_URL} className="underline">Ponuka</a>
           <a href={HOME} className="underline">Úvodná stránka</a>
         </p>
       </main>

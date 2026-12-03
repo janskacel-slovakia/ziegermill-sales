@@ -6,7 +6,7 @@ import { pageMeta } from '../lib/site';
 export const dynamic = 'force-dynamic'; // the price list is read from the database for every visit
 
 export const metadata: Metadata = pageMeta({
-  title: 'Ponuka bývania – cenník ateliérov a bytov',
+  title: 'Ponuka – cenník ateliérov a bytov',
   description: 'Aktuálny cenník Ziegermill: ateliéry a byty v Petržalke s plochou, podlažím, orientáciou, cenou s DPH a stavom. Filtrovanie podľa podlažia a počtu izieb.',
   path: '/cennik',
 });

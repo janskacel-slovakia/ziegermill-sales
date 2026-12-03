@@ -255,3 +255,6 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   the proposal and never reach `content.ts` by themselves: a section goes live only when Jano says it is final, then its
   text is moved into `content.ts` and its rows deleted. Read his edits with `select * from text_proposals`.
   Not editable there: FAQ answers that are still empty, texts with placeholders, page titles and descriptions.
+- 3 Dec 2026: the texts proposal (with Jano's 28 edits from `/porovnanie`) went live in `app/_site/content.ts` (Slovak only; EN / DE still
+  translate the old texts, audit M28). `content-proposal.ts` is empty again (`proposalSK = { ...content.SK }`); search titles and descriptions
+  updated in `app/lib/site.ts` and the `/cennik` pages. "Ponuka" replaces "Ponuka bývania" everywhere.

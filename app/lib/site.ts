@@ -4,9 +4,9 @@ import { headers } from 'next/headers';
 // The public site's name, address and default texts for search engines and link previews.
 export const SITE_NAME = 'Ziegermill';
 export const SITE_URL = 'https://ziegermill.sk';
-export const DEFAULT_TITLE = 'Ziegermill – loftové byty a ateliéry v Petržalke';
+export const DEFAULT_TITLE = 'Ziegermill – ateliéry a loftové byty v Petržalke';
 export const DEFAULT_DESCRIPTION =
-  'Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Vysoké stropy, priznaný železobetón, pásové okná – cenník, pôdorysy a 3D prehliadky.';
+  'Ateliéry a loftové byty v novej štvrti Petržalky, pár minút od stanice s priamym vlakom do Viedne. Vysoké stropy, priznaný betón, veľké okná – cenník, pôdorysy a 3D prehliadky.';
 
 // Only the real domain may be indexed. Every other address the site answers on (test.ziegermill.sk, *.vercel.app,
 // *.workers.dev, localhost) tells search engines to stay out.

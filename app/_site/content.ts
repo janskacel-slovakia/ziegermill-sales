@@ -1,5 +1,6 @@
 // Texts of the public site (design: Figma "ZIEGERMILL FINAL WEB").
-// SK is the designers' copy. EN and DE are working translations - to be proofread.
+// SK: approved by Jano on 3 Dec 2026 (the designers' copy, reviewed). EN and DE still translate the OLD Slovak texts -
+// to be redone from the new ones (audit M28).
 // `**bold**` marks the bold runs of the design; <Rich> renders them.
 
 export type Lang = 'SK' | 'EN' | 'DE';
@@ -45,108 +46,219 @@ export type Content = {
   footer: { privacy: string };
 };
 
+// Slovak: the texts Jano approved on 3 Dec 2026 (the review's proposal with his own edits from /porovnanie).
+// FAQ sums and dates come from the contract drafts of 16 Nov 2026 - compare with the signed versions before the launch.
 const SK: Content = {
-  nav: { project: 'O projekte', location: 'Lokalita', history: 'História', offer: 'Ponuka bývania', offerShort: 'Ponuka', menu: 'Menu', close: 'Zavrieť' },
+  nav: { project: 'O projekte', location: 'Lokalita', history: 'História', offer: 'Ponuka', offerShort: 'Ponuka', menu: 'Menu', close: 'Zavrieť' },
   hero: {
-    lead: 'Loftové byty a ateliéry v budove bývalého mlyna a taviarne v novom centre Petržalky. Ikonická architektúra Heinricha Ziegera zo začiatku 20. storočia ožíva v modernom duchu.',
-    cta: 'Ponuka bývania', more: 'Viac o projekte', moreShort: 'Viac',
-    h1: 'Ziegermill – loftové byty a ateliéry v Petržalke, Bratislava', imageAlt: 'Vizualizácia projektu Ziegermill v Petržalke',
+    lead: 'Loftové ateliéry a byty v novej štvrti Petržalky. Industriálna architektúra Heinricha Ziegera zo začiatku 20. storočia sa vracia v novej podobe.',
+    cta: 'Pozrieť ponuku',
+    more: 'Viac o projekte',
+    moreShort: 'Viac',
+    h1: 'Ziegermill – ateliéry a loftové byty v Petržalke, Bratislava',
+    imageAlt: 'Vizualizácia projektu Ziegermill v Petržalke',
   },
   gallery: { prev: 'Predchádzajúci obrázok', next: 'Ďalší obrázok', zoom: 'Zväčšiť obrázok', close: 'Zavrieť galériu', imageAlt: 'Ziegermill – vizualizácia' },
   about: {
     title: 'O projekte',
-    text: 'Projekt ponúkne limitovanú kolekciu **34 ateliérov a** **3 bytov s vysokými stropmi,** kvalitnými materiálmi a výrazným architektonickým riešením. **Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.**',
+    text: 'Ziegermill prináša 34 ateliérov a 3 byty, od kompaktných jednoizbových až po veľkorysé lofty s galériou. **Priznaný betón, obrovské okná, vysoké stropy a presvetlené izby.**',
     stat: ['37', 'ateliérov', 'a bytov'],
+    text2: '**Priestory si prispôsobíte na bývanie, na prácu alebo na oboje pod jednou strechou.** Odovzdávame ich v hotovom štandarde, takže sa nemusíte púšťať do stavebných úprav: stačí si doniesť nábytok a vlastný vkus.',
   },
   history: {
     title: 'História',
     paragraphs: [
-      '**Projekt nadväzuje na priemyselnú históriu už z roku 1899**, kedy bola založená továreň Petra Westena na smaltované nádoby.',
-      'Pôvodné stavby však boli asanované a časť z nich poškodil požiar. **Nové budovy v prvom desaťročí 20. storočia navrhol nemecký architekt Heinrich Zieger** (1873 – 1943) a zrealizoval ich v spolupráci s firmou Wayss & Freytag.',
-      'Ich súčasťou bola budova taviarne, mlynu a skladu.',
+      '**Príbeh miesta sa začal v roku 1899**, keď tu Peter Westen založil továreň na smaltovaný riad.',
+      'Po požiari pôvodných hál navrhol nové budovy nemecký architekt **Heinrich Zieger** (1873 – 1943). Železobetónovú kostru postavila firma Wayss & Freytag, fasády boli z okrových tehál z neďalekej Durvayovej tehelne. Areál patril k najväčším železobetónovým stavbám Rakúsko-Uhorska.',
+      '**Sklad, mlyn a taviareň smaltu dali projektu jeho meno aj tvár.**',
     ],
   },
   spaces: {
-    title: 'Unikátne priestory',
+    title: 'Nová štvrť Petržalky',
     paragraphs: [
-      'Ziegermill vzniká v historickom objekte bývalého mlyna a taviarne v industriálnom areáli Matador v Petržalke. **Pôvodnú architektúru Heinricha Ziegera dopĺňa citlivá nadstavba a prístavba loftových bytov a ateliérov**, ktoré zachovávajú autentický industriálny charakter miesta.',
-      '**Lokalita sa nachádza len kúsok od centra mesta** a prechádza postupnou revitalizáciou s výrazným potenciálom do budúcnosti. **V blízkosti sa nachádza železničná stanica s priamym spojením do Viedne.**',
+      'Do centra mesta je to na skok autom aj MHD. **Na stanicu je to pár minút pešo a priamy vlak vás do Viedne odvezie za hodinu.**',
+      'Bývalý industriálny areál Matadorka prechádza postupnou revitalizáciou a mení sa na novú mestskú štvrť. **Ziegermill v nej zachováva industriálny charakter a tehlovú tvár pôvodnej stavby.**',
     ],
   },
   walk: {
     title: ['Pešo.', 'Na skok.'],
     places: [
-      { name: 'Vienna Gate (lekáreň, potraviny)', time: '4 min.' },
-      { name: 'Kúpalisko Matadorka', time: '4 min.' },
-      { name: 'ŽST Petržalka', time: '6 min.' },
-      { name: 'Väčšie potraviny', time: '10 min.' },
-      { name: 'Sad Janka Kráľa', time: '25 min.' },
-      { name: 'Bratislavský hrad', time: '40 min.' },
+      { name: 'Vienna Gate (obchody, lekáreň)', time: '5 min.' },
+      { name: 'Kúpalisko Matadorka', time: '5 min.' },
+      { name: 'Stanica Petržalka', time: '7 min.' },
+      { name: 'Supermarket', time: '17 min.' },
+      { name: 'Sad Janka Kráľa', time: '30 min.' },
+      { name: 'Bratislavský hrad', time: '50 min.' },
     ],
   },
   model: {
-    title: ['Prejdite', 'sa vašim novým bytom'],
-    text: '**Žiadne statické rendery -** prejdite sa bytmi a chodbami budovy v plne interaktívnom 3D prostredí.',
-    cta: 'Vstúpte do 3D modelu', imageAlt: 'Interiér ateliéru v Ziegermill – vizualizácia',
+    title: ['Prejdite', 'sa bytmi skôr, ako budova vyrastie'],
+    text: '**Vyberte si jednotku v plne interaktívnom 3D modeli** a pozrite sa, ako bude vyzerať zariadená a aký z nej bude výhľad.',
+    cta: 'Vstúpte do 3D modelu',
+    imageAlt: 'Interiér ateliéru v Ziegermill – vizualizácia',
   },
   faq: {
     title: ['Odpovede', 'na vaše otázky'],
     pending: 'Odpoveď pripravujeme.',
     groups: [
-      { title: 'Predaj, registrácia a termíny', items: [
-        { q: 'Kedy sa spustí oficiálny predpredaj?', a: null },
-        { q: 'Dá sa zapísať na prednostný waiting list už teraz?', a: null },
-        { q: 'Kedy je plánovaná kolaudácia a odovzdávanie priestorov?', a: null },
-      ] },
-      { title: 'Ponuka a typológia', items: [
-        { q: 'Aké typy bytov / priestorov budú v ponuke (od koľko po koľko izieb)?', a: null },
-        { q: 'Budú v projekte aj komerčné priestory na prenájom/predaj (retail, gastro, služby)?', a: null },
-        { q: 'V akom stave sa budú jednotky odovzdávať (holobyt vs. dokončený štandard)?', a: 'Jednotky sa budú štandardne odovzdávať v stave **dokončený štandard**. Presná technická špecifikácia materiálov a vybavenia bude predstavená spolu **so spustením oficiálneho predaja**. Súčasťou projektu bude aj **možnosť individuálnych klientskych zmien.**' },
-      ] },
-      { title: 'Parkovanie a zázemie', items: [
-        { q: 'Ako bude riešené parkovanie pre rezidentov a návštevníkov?', a: null },
-        { q: 'Bude k dispozícii príprava na nabíjacie stanice pre EV?', a: null },
-      ] },
-      { title: 'Financovanie', items: [
-        { q: 'Aká záloha sa platí pri podpise zmluvy?', a: null },
-        { q: 'Bude mať projekt zmluvnú hypotekárnu banku?', a: null },
-      ] },
+      {
+        title: 'Ateliér alebo byt',
+        items: [
+          {
+            q: 'Aký je rozdiel medzi ateliérom a bytom?',
+            a: 'Na pohľad ani na život v nich rozdiel nenájdete – rovnaký štandard, rovnaké materiály, ten istý dom. **Líšia sa len zápisom v katastri:** byt je zapísaný ako byt, ateliér ako nebytový priestor s označením ateliér. Územný plán v tejto lokalite dovoľuje len niekoľko bytov, preto je väčšina jednotiek ateliérmi. Prihlásenie na trvalý pobyt v ateliéri závisí od mestskej časti.',
+          },
+          { q: 'Môžem ateliér prenajímať alebo v ňom podnikať?', a: 'Áno, oboje. Ateliér môžete užívať sami, prenajímať, aj v ňom podnikať.' },
+        ],
+      },
+      {
+        title: 'Kúpa a financovanie',
+        items: [
+          {
+            q: 'Ako prebieha kúpa krok za krokom?',
+            a: 'V troch krokoch:\n**1. Rezervácia:** podpíšete rezervačnú zmluvu a zaplatíte rezervačný poplatok.\n**2. Zmluva o budúcej kúpnej zmluve:** nasleduje do 30 dní, najskôr však po začatí výstavby, a s ňou prvá časť ceny.\n**3. Kúpna zmluva:** po kolaudácii doplatíte zvyšok, podpíšeme kúpnu zmluvu a jednotku vám odovzdáme.',
+          },
+          {
+            q: 'Koľko sa platí pri rezervácii a pri podpise zmluvy?',
+            a: 'Rezervačný poplatok je **5 000 €** a celý sa započíta do kúpnej ceny. Pri zmluve o budúcej kúpnej zmluve sa platí **20 % z ceny**, zvyšok až po kolaudácii.',
+          },
+          {
+            q: 'Sú ceny v cenníku s DPH?',
+            a: 'Áno, ceny sú **vrátane DPH** a zahŕňajú aj štandard vybavenia. Parkovacie miesto sa kupuje samostatne.',
+          },
+          {
+            q: 'Môžem kúpu financovať hypotékou?',
+            a: 'Áno. **Banky bežne financujú byty aj ateliéry.** Úver si môžete vybaviť v banke podľa vlastného výberu a my k tomu poskytneme potrebnú súčinnosť vrátane zriadenia záložného práva v prospech vašej banky.',
+          },
+        ],
+      },
+      {
+        title: 'Stavba a štandard',
+        items: [
+          {
+            q: 'Kedy sa začne stavať a kedy sa bude odovzdávať?',
+            a: 'O kolaudáciu plánujeme požiadať **do polovice roka 2029**. Jednotky odovzdávame po kolaudácii a podpise kúpnej zmluvy. Začiatok výstavby oznámime.',
+          },
+          {
+            q: 'V akom stave jednotku dostanem?',
+            a: 'V **dokončenom štandarde**, takže sa nemusíte púšťať do stavebných úprav. Presný popis materiálov a vybavenia nájdete na stránke konkrétneho priestoru. Pri ateliéroch s galériou je galéria v cene.',
+          },
+          {
+            q: 'Môžem si upraviť dispozíciu alebo materiály?',
+            a: 'Áno, o **klientske zmeny** môžete požiadať v termínoch určených v zmluve. Meniť sa nedajú nosné konštrukcie, fasáda, okná a hlavné rozvody. Zmeny sa oceňujú samostatne, pokiaľ nie sú súčasťou bezplatnej zmeny v rámci ponúkaného štandardu.',
+          },
+          {
+            q: 'Ako sa bude kúriť a chladiť?',
+            a: 'Teplo dodáva **tepelné čerpadlo** a do miestností ide podlahovým vykurovaním. V lete tá istá podlaha chladí. Loftové ateliéry a byty s vysokými stropmi a galériou rátajú aj s prídavnou klimatizáciou.',
+          },
+        ],
+      },
+      {
+        title: 'Parkovanie a dom',
+        items: [
+          {
+            q: 'Ako je riešené parkovanie?',
+            a: 'Parkovacie miesta sú v **podzemnej garáži** aj vonku pri dome. Kupujú sa samostatne k jednotke; voľné miesta a ceny vám pošleme na požiadanie.',
+          },
+          { q: 'Dá sa v garáži nabíjať elektromobil?', a: 'Áno, s nabíjaním elektromobilov sa v podzemnej garáži počíta. Podrobnosti upresníme.' },
+          { q: 'Čo bude na prízemí?', a: 'Priestor pre služby. Konkrétnu prevádzku predstavíme včas.' },
+        ],
+      },
+      {
+        title: 'Obhliadka',
+        items: [
+          {
+            q: 'Môžem si jednotku pozrieť vopred?',
+            a: 'Áno. Do ateliérov a bytov môžete vojsť už dnes v **3D prechádzke** priamo na tejto stránke. Radi vám projekt predstavíme aj osobne – nechajte nám kontakt a ozveme sa.',
+          },
+        ],
+      },
     ],
   },
-  contact: { title: ['Máte záujem', 'o priamy predaj?'], unitTitle: ['Alebo nás', 'kontaktujte priamo'] },
+  contact: { title: ['Chcete vedieť viac?', 'Ozvite sa nám.'], unitTitle: ['Alebo nás', 'kontaktujte priamo'] },
   form: {
-    title: ['Buďte pri tom', 'ako prví'],
-    text: 'Zanechajte nám svoj kontakt a o všetkých novinkách z projektu aj samotnej stavby sa dozviete medzi prvými.',
-    name: 'Meno a priezvisko', email: 'E-mail', phone: 'Telefónne číslo',
+    title: ['Alebo nám', 'nechajte kontakt'],
+    text: 'Nechajte nám kontakt a ozveme sa vám s aktuálnou ponukou a odpoveďami na vaše otázky. Ak chcete, budeme vám posielať aj novinky.',
+    name: 'Meno a priezvisko',
+    email: 'E-mail',
+    phone: 'Telefónne číslo',
     consent: 'Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Ziegermill.',
-    consentLink: 'Viac informácií', newsletter: 'Chcem e-mailom dostávať aj novinky zo stavby a zmeny v ponuke.', submit: 'Odoslať záujem', sending: 'Odosielam…',
-    okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
-    errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
-    required: 'Toto pole je povinné vyplniť', emailInvalid: 'Zadajte platnú e-mailovú adresu',
-    unitTitle: 'Máte záujem o {unit} na {floor} podlaží?', unitText: 'Zanechajte nám kontakt a my si s vami radi dohodneme stretnutie, kde sa dozviete všetko potrebné.',
+    consentLink: 'Viac informácií',
+    newsletter: 'Chcem e-mailom dostávať novinky.',
+    submit: 'Odoslať záujem',
+    sending: 'Odosielam…',
+    okTitle: ['Ďakujeme', 'za váš záujem'],
+    okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
+    errTitle: ['Niečo sa', 'pokazilo'],
+    errText: 'Skúste znovu vyplniť formulár.',
+    close: 'Zavrieť',
+    required: 'Toto pole je povinné vyplniť',
+    emailInvalid: 'Zadajte platnú e-mailovú adresu',
+    unitTitle: 'Máte záujem o {unit} na {floor} podlaží?',
+    unitText: 'Nechajte nám kontakt a ozveme sa vám.',
     floorIn: { 1: 'prvom', 2: 'druhom', 3: 'treťom', 4: 'štvrtom', 5: 'piatom', 6: 'šiestom' },
   },
   offer: {
-    title: 'Ponuka bývania', view3d: '3D zobrazenie', viewTable: 'Tabuľka', filterFloor: 'Podlažie', filterRooms: 'Počet izieb', filterStatus: 'Stav', all: 'Všetky',
-    cols: { name: 'Názov jednotky', floor: 'Podlažie', area: 'Celková plocha', exterior: 'Exteriér', rooms: 'Počet izieb', orientation: 'Orientácia', price: 'Cena' },
+    title: 'Ponuka',
+    view3d: '3D zobrazenie',
+    viewTable: 'Tabuľka',
+    filterFloor: 'Podlažie',
+    filterRooms: 'Počet izieb',
+    filterStatus: 'Stav',
+    all: 'Všetky',
+    cols: {
+      name: 'Názov jednotky',
+      floor: 'Podlažie',
+      area: 'Interiér',
+      exterior: 'Balkón',
+      rooms: 'Počet izieb',
+      orientation: 'Orientácia',
+      price: 'Cena',
+    },
     status: { available: 'Voľný', reserved: 'Rezervovaný', sold: 'Predaný' },
     kind: { atelier: 'Ateliér', flat: 'Byt' },
     compass: { S: 'S', J: 'J', V: 'V', Z: 'Z' },
-    sortBy: 'Zoradiť podľa', detailShort: 'Detail', more: ['Načítať ďalšiu {n}', 'Načítať ďalšie {n}', 'Načítať ďalších {n}'],
-    open3d: 'Zobraziť v 3D', detail: 'Detail jednotky', loading: 'Načítavam ponuku…', error: 'Ponuku sa nepodarilo načítať. Skúste to, prosím, znova.',
-    empty: 'Výberu nezodpovedá žiadna jednotka.', reset: 'Zrušiť filtre', soon: 'Pôdorys pripravujeme.', back: 'Späť na ponuku',
-    priceVat: 'Cena s DPH', facts: { floor: 'Podlažie', area: 'Plocha', layout: 'Dispozícia', orientation: 'Orientácia', exterior: 'Exteriér' },
-    outside: 'vonku', roomsLong: '{n}-izbový',
+    sortBy: 'Zoradiť podľa',
+    detailShort: 'Detail',
+    more: ['Načítať ďalšiu {n}', 'Načítať ďalšie {n}', 'Načítať ďalších {n}'],
+    open3d: 'Zobraziť v 3D',
+    detail: 'Detail jednotky',
+    loading: 'Načítavam ponuku…',
+    error: 'Ponuku sa nepodarilo načítať. Skúste to, prosím, znova.',
+    empty: 'Výberu nezodpovedá žiadna jednotka.',
+    reset: 'Zrušiť filtre',
+    soon: 'Pôdorys pripravujeme.',
+    back: 'Späť na ponuku',
+    priceVat: 'Cena s DPH',
+    facts: { floor: 'Podlažie', area: 'Interiér', layout: 'Dispozícia', orientation: 'Orientácia', exterior: 'Balkón' },
+    outside: 'balkón',
+    roomsLong: '{n}-izbový',
     compassFull: { S: 'sever', J: 'juh', V: 'východ', Z: 'západ', SV: 'severovýchod', SZ: 'severozápad', JV: 'juhovýchod', JZ: 'juhozápad' },
-    interested: 'Mám záujem', walk: 'Prejsť sa bytom', download: 'Stiahnuť pôdorys', share: 'Zdieľať', copied: 'Odkaz je skopírovaný', notFound: 'Túto jednotku sme v ponuke nenašli.',
-    standardTitle: 'Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.',
-    standardText: 'Stiahnite si dokument s technickým štandardom.', standardCta: 'Stiahnuť technický štandard',
+    interested: 'Mám záujem',
+    walk: 'Prejsť sa v 3D',
+    download: 'Stiahnuť pôdorys',
+    share: 'Zdieľať',
+    copied: 'Odkaz je skopírovaný',
+    notFound: 'Túto jednotku sme v ponuke nenašli.',
+    standardTitle: 'Priznaný betón, veľké okná a lofty s vysokými stropmi.',
+    standardText: 'Stiahnite si dokument s technickým štandardom.',
+    standardCta: 'Stiahnuť technický štandard',
     intro: {
-      standard: { title: 'Priznaný betón, veľké okná a priestor, ktorý si zariadite po svojom.', text: '{layout} {kind} na {floor}. podlaží. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
-      loft: { title: 'Loft s galériou a stropom vysokým vyše päť metrov.', text: '{layout} {kind} na {floor}. podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
-      top: { title: 'Najvyššie podlažie, galéria a strop vysoký päť a pol metra.', text: '{layout} {kind} na najvyššom podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
+      standard: {
+        title: 'Priznaný betón, veľké okná a priestor, ktorý si zariadite po svojom.',
+        text: '{layout} {kind} na {floor}. podlaží. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.',
+      },
+      loft: {
+        title: 'Loft s galériou a stropom vysokým vyše päť metrov.',
+        text: '{layout} {kind} na {floor}. podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.',
+      },
+      top: {
+        title: 'Najvyššie podlažie, galéria a strop vysoký päť a pol metra.',
+        text: '{layout} {kind} na najvyššom podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.',
+      },
     },
-    introBalcony: ', balkón {area}', illustrative: 'Ilustračná vizualizácia.',
+    introBalcony: ', balkón {area}',
+    illustrative: 'Ilustračná vizualizácia.',
   },
   footer: { privacy: 'Ochrana osobných údajov' },
 };
