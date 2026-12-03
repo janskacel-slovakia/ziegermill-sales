@@ -89,6 +89,7 @@ export const proposalSK: Content = {
     ...SK.form,
     title: ['Ozveme', 'sa vám'],
     text: 'Nechajte nám kontakt a ozveme sa vám s ponukou, ktorá vás zaujíma.',
+    unitText: 'Nechajte nám kontakt a ozveme sa vám.',
   },
   offer: {
     ...SK.offer,
