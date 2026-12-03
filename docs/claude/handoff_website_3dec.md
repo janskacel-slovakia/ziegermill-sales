@@ -5,7 +5,7 @@ built are in `docs/claude/website.md`; the open list is in `docs/website-audit-2
 
 ## Where things stand
 
-- Branch `atelier-walkthrough`, everything pushed (last commit: this hand-over). Test site: `https://test.ziegermill.sk` (Cloudflare,
+- Branch `atelier-walkthrough`, everything pushed (see the last section for the state at the latest clear). Test site: `https://test.ziegermill.sk` (Cloudflare,
   deploys itself 2-4 minutes after a push; `ziegermill.vercel.app` too). The real domain `ziegermill.sk` still shows "Už čoskoro";
   `main` is untouched.
 - Working rule from Jano (3 Dec): a website change he asked for is committed and pushed at once, no "push?" question. Only my own
@@ -70,9 +70,40 @@ built are in `docs/claude/website.md`; the open list is in `docs/website-audit-2
 - After a push: poll `https://test.ziegermill.sk` for a string of the change (a background loop), then look at the page.
 - Whole-site check: crawl of all pages in three languages, links and pictures (123 pages, 146 links, 40 files on 3 Dec, all OK).
 
-## Jano's decisions, 3 Dec evening
+## 3 Dec afternoon / evening session (state at the clear)
 
-- Fonts: Google Sans only (the designers' word); PP Frama is off the list. No parking and no storage on the public site.
-- Mail: Resend, sender `info@ziegermill.sk`. He creates the account and sets `RESEND_API_KEY` on the Worker himself (never ask for the key in chat).
-- Search Console / Bing: at the production launch, not before.
-- Small print: `offer.priceNote` and `offer.visualNote` (content.ts); homepage 3D button goes to `/cennik/3d`; privacy page has "Návštevnosť webu".
+Everything is pushed to `atelier-walkthrough` (last code commit `5619e0a`, then this hand-over) and live on test.ziegermill.sk. No job, preview
+server or temporary file is left running (`.env.development.local` was used for tests and removed). Details of each point: the last entries of
+`docs/claude/website.md`; open list: `docs/website-audit-2026-12-02.md`.
+
+Done:
+- All 37 units have `walkthrough_url`; analytics token set (counts once on `main`); Next 16.4.6 + packages (`pnpm audit --prod` clean).
+- Mail is live: Resend, domain verified, Worker secret `RESEND_API_KEY` set by Jano, sender `info@ziegermill.sk`. Form confirmation + alert
+  (`app/lib/lead-mail.ts`); the alert reached his Gmail. Resend "receiving" stays off.
+- Admin tab "Novinky": text and "Dizajn (HTML)" newsletters, picture upload (public bucket `newsletter`), server preview, unsubscribe page
+  `/odhlasenie`. **Not yet seen signed in by anyone** - Jano will test later ("I don't want to test it now").
+- Small print (`offer.priceNote`, `offer.visualNote`), homepage 3D button -> `/cennik/3d`, privacy paragraph "Návštevnosť webu",
+  `/cennik/3d` scrolls to the 3D box.
+- 3D inside the site: every unit's walk has its own page `/cennik/<id>/3d` (title "Ateliér 01 – 3D prehliadka", canonical = the unit's page);
+  the table's "3D" and the unit page's button lead there. The page follows its frame (`Frame` in `app/_site/Offer3dPage.tsx`, contract in its
+  comment): `view` messages change the address and title, `back` message = a real Back (table -> table, selector -> selector, direct landing ->
+  selector). The walk's button is made by `scripts/update_3d.py` (`button(..., framed=...)`, Master gave me that file for this).
+
+Waiting on others:
+- The selector page (location.replace + announce, the selector session's) and the walks' new back button reach visitors only with an R2 publish:
+  Jano's yes to Master. Until then test.ziegermill.sk shows the old behaviour in the frame. Local copies with the patches: `public\walk\selector`,
+  `a01`, `a25` (gitignored). To test locally: `.env.development.local` with `NEXT_PUBLIC_SELECTOR_URL=http://localhost:3000/walk/selector/index.html`,
+  preview "web-next", then delete the file. The selector's own click was flaky in the dev run (its files failed to load from the dev server);
+  loading the walk with `iframe.contentWindow.location.replace(...)` tests the same path.
+- Reported to Master: frame contract (both sides tested together) and the real-Back button (tested; the selector session's `embedtest.mjs`
+  back cases need updating, told them).
+
+Jano's decisions today:
+- Fonts: Google Sans only; PP Frama is off the list. No parking and no storage on the public site. The lawyer's check is dropped - never list it.
+- Walks open embedded in the site's 3D page (not full window). Search Console / Bing: at the production launch.
+- Privacy page's contact e-mail / web address (`info@ziegermill.sk`, `ziegermill.sk`?): he keeps it as an open audit question (M24) - don't fill in.
+- Never ask for the Resend key in chat; he sets secrets on the Worker himself.
+
+Open questions for Jano (ask only when relevant): none new. He owes: a look at the "Novinky" tab; the yes for the R2 publish (to Master).
+
+Test data left in the database: leads `test-claude@example.com` (unsubscribed in a test) and `delivered@resend.dev` (Resend's test inbox).
