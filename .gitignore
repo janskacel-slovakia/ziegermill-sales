@@ -56,3 +56,6 @@ pass.txt
 
 # Figma exports arrive as a zip; the unpacked pictures are in design/figma/export
 design/figma/*.zip
+
+# 3D walks and the selector live on Cloudflare R2 (3d.ziegermill.sk) since 13 Oct; never deploy them to Vercel (Jano, 3 Dec 2026)
+/public/walk/
