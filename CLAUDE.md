@@ -38,7 +38,9 @@ The website lives in this repo. The Blender pipeline and the Studio data live in
 - Branding (`LOGO\ZIEGERMILL_IDENTITA_V3.pdf`): name "Ziegermill", never "Mlyn Matadorka" (only the SPV's name; place
   names like "Kúpalisko Matadorka" stay). Colours Orange `#ffa62b`, Dark `#544740`, Neutral `#d6d9c7`, Blue `#3091b2`,
   Accent Blue `#04318c`. Fonts PP Frama or Google Sans (`LOGO\Google_Sans`). Public pages are in Slovak.
-- Commit or push only when Jano asks. Branch `atelier-walkthrough`; `main` is production.
+- Website changes Jano asked for are committed and pushed to `atelier-walkthrough` right away, without asking (Jano, 3 Dec 2026:
+  "don't ask me to push, always automatically push after requested change"). Anything else: commit or push only when he asks.
+  `main` is production.
 - Against repeat bugs (22 Nov): nothing is done until checked in the real walk or selector at Jano's spot, with a still
   (zoomed in where the fault was); find the cause before stating it, label a guess; one session does a job start to finish;
   test new features in the real Studio.
