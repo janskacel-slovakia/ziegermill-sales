@@ -78,7 +78,10 @@ export default function HomePage() {
         <section id="projekt" className="mx-auto mt-[46px] max-w-[1440px] scroll-mt-[70px] lg:mt-[72px] lg:flex lg:justify-between lg:px-6">
           <div className="flex flex-col gap-8 px-5 lg:w-[449px] lg:shrink-0 lg:gap-[104px] lg:px-0">
             <h2 className={h2}>{t.about.title}</h2>
-            <p className={lead}><Rich text={t.about.text} /></p>
+            <div className="flex flex-col gap-5">
+              <p className={lead}><Rich text={t.about.text} /></p>
+              {t.about.text2 && <p className={lead}><Rich text={t.about.text2} /></p>}
+            </div>
           </div>
           <div className="relative mx-[10px] mt-[74px] h-[474px] lg:mx-0 lg:mt-0 lg:h-[845px] lg:w-[48.92%]">
             <img src="/site/about-pattern.svg" alt="" className="absolute inset-0 hidden size-full lg:block" />

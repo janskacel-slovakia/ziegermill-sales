@@ -12,7 +12,7 @@ export type Content = {
   nav: { project: string; location: string; history: string; offer: string; offerShort: string; menu: string; close: string };
   hero: { lead: string; cta: string; more: string; moreShort: string; h1: string; imageAlt: string };
   gallery: { prev: string; next: string; zoom: string; close: string; imageAlt: string };
-  about: { title: string; text: string; stat: [string, string, string] };
+  about: { title: string; text: string; text2?: string; stat: [string, string, string] }; // text2: a second paragraph (so far only in the proposal)
   history: { title: string; paragraphs: string[] };
   spaces: { title: string; paragraphs: string[] };
   walk: { title: [string, string]; places: { name: string; time: string }[] };

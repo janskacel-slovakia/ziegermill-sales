@@ -17,6 +17,7 @@ export const proposalSK: Content = {
   about: {
     ...SK.about,
     text: 'Ziegermill prináša 34 ateliérov a 3 byty – od kompaktných jednoizbových až po veľkorysé lofty s galériou. **Priznaný betón, veľké okná a na horných podlažiach stropy vysoké vyše päť metrov.** Väčšina má balkón, k domu patrí podzemná garáž a živé prízemie s obchodmi a službami.',
+    text2: '**Ateliér v Ziegermille si prispôsobíte sebe – na bývanie, na prácu alebo na oboje pod jednou strechou.** Odovzdávame ho v hotovom štandarde, takže sa nemusíte púšťať do stavebných úprav: stačí si doniesť nábytok a vlastný vkus.',
   },
   history: {
     ...SK.history,
