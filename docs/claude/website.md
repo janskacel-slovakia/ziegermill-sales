@@ -300,3 +300,12 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   pointed at `http://localhost:3000/walk/selector/index.html` for the test only): walk opened from the selector's card button -> `/cennik/A01/3d` and
   its title, one history step; the walk's back button -> `/cennik/3d`; Back / Forward reload the frame with the right page; `/en/cennik/A25/3d`
   direct, English back label. Not yet on R2 (Jano's yes to Master), so test.ziegermill.sk still shows the old behaviour.
+- 3 Dec 2026, the walk's back button is a real Back (Jano via Master: opened from the price table it returns to the table, opened from the
+  selector to the selector). In the site's frame the walk's button (made by `scripts/update_3d.py` `button(..., framed=...)`) reads "Späť" /
+  "Back" / "Zurück" and only posts `{ source: 'zm-3d', type: 'back' }`; `Frame.goBack` in `Offer3dPage.tsx` then does `history.back()` when
+  this tab has an earlier page of the site (Navigation API `currentEntry.index > 0`; else referrer / own pushes), otherwise - the walk's address
+  opened directly - it shows the selector and adds `/cennik/3d` to the history. Not framed, the button still links to the selector.
+  Tested locally (site + `public\walk` copies of a01, a25 re-patched with `--patch-only`): table -> walk -> button = table; selector -> walk ->
+  button = selector (the walk loaded with the selector's `location.replace`, done by script); direct `/en/cennik/A25/3d` in a new tab -> button =
+  selector at `/en/cennik/3d`, browser Back = the walk again. The walks on R2 get the new button on their next `r2publish` (Jano's yes to Master);
+  until then the published walks' button still goes to the selector.

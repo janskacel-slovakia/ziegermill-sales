@@ -23,17 +23,24 @@ DEST = os.path.join(ROOT, "public", "walk")
 
 BACK_SVG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>')
-def button(href, labels, announce=""):
+def button(href, labels, announce="", framed=None):
     """The back button. It keeps the page's ?lang= (the website passes the visitor's language down: home page ->
     selector -> walkthrough, Jano 10 Oct 2026) and shows its label in that language (sk default, en, de).
     3 Dec 2026 (Jano: the walk opens in the website's frame and the address follows it; the website session's contract,
-    app/_site/Offer3dPage.tsx Frame): embedded (?embed=1 in a frame) it moves with location.replace - the site owns the history.
+    app/_site/Offer3dPage.tsx Frame): in the website's frame (?embed=1 in a frame) the button is a real Back (Jano, 3 Dec:
+    opened from the price table it returns to the table, opened from the selector to the selector). The page can't know
+    where the visitor came from, the site can: the button only posts {source:'zm-3d', type:'back'} to the site, which goes
+    back in its own history. Its label there is `framed` ("Späť"), since the target is not always the selector.
+    Not framed (3d.ziegermill.sk opened directly) it goes to `href` as before.
     No '<' or '>' inside the onclick or the script (OLD_BUTTON finds both by them)."""
+    embed = "/[?&]embed=1(&|$)/.test(location.search)&&window.parent!==window"
     pick = ("<script>(function(){var t=" + json.dumps({k: v for k, v in labels.items() if k != "sk"}, ensure_ascii=False)
-            + "[(new URLSearchParams(location.search).get('lang')||'').toLowerCase()];"
-            "if(t)document.getElementById('backLabel').textContent=t;" + announce + "})()</script>")
-    go = (f"var u='{href}'+location.search;"
-          "if(/[?&]embed=1(&|$)/.test(location.search)&&window.parent!==window)location.replace(u);else location.href=u")
+            + ",l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(),b=document.getElementById('backLabel');"
+            "if(t[l])b.textContent=t[l];"
+            + (f"if({embed}){{var f=" + json.dumps(framed, ensure_ascii=False) + ";b.textContent=f[l]||f.sk}" if framed else "")
+            + announce + "})()</script>")
+    away = f"location.href='{href}'+location.search"
+    go = (f"if({embed}){{try{{window.parent.postMessage({{source:'zm-3d',type:'back'}},'*')}}catch(e){{{away}}}}}else {away}" if framed else away)
     return (f'<button id="back" class="chip" type="button" onclick="{go}">' + BACK_SVG
             + f'<span id="backLabel">{labels["sk"]}</span></button>' + pick + '\n')
 
@@ -45,7 +52,7 @@ WALK_ANNOUNCE = (r"if(/[?&]embed=1(&|$)/.test(location.search)&&window.parent!==
 
 # Walkthroughs go back to the building selector ("Ponuka priestorov", Jano 9 Oct 2026); the selector to the website.
 BUTTON_WALK = button('/walk/selector/index.html', {"sk": "Späť na výber priestorov", "en": "Back to all units", "de": "Zurück zur Auswahl"},
-                     WALK_ANNOUNCE)
+                     WALK_ANNOUNCE, framed={"sk": "Späť", "en": "Back", "de": "Zurück"})
 BUTTON_SELECTOR = button('/', {"sk": "Späť na web", "en": "Back to website", "de": "Zurück zur Website"})
 OLD_BUTTON = re.compile(r'<button id="back"[^>]*>.*?</button>(<script>\(function\(\)\{var t=[^<]*</script>)?', re.S)
 
