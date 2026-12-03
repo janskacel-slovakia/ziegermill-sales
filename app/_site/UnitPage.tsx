@@ -24,7 +24,7 @@ const action = 'flex h-12 items-center justify-center text-[16px] font-bold uppe
 
 // Figma "ponuka byvania - detail jednotky" (desktop 1440) and "Mobile - ponuka byvania - detail jednotky" (402).
 export default function UnitPage({ id, initial }: { id: string; initial?: Unit[] }) {
-  const { lang, t } = useLang();
+  const { lang, t, href } = useLang();
   const { units, state } = useUnits(initial);
   const [copied, setCopied] = useState(false);
   const o = t.offer;
@@ -90,7 +90,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
         <div className="bg-[linear-gradient(to_bottom,transparent_calc(100%-96px),var(--color-zm-dark)_calc(100%-96px))] lg:bg-[linear-gradient(to_bottom,transparent_calc(100%-175px),var(--color-zm-dark)_calc(100%-175px))]">
           <div className="mx-auto max-w-[1440px] px-5 pt-8 lg:px-6 lg:pt-[52px]">
             <div className="flex items-center gap-5 lg:items-start lg:gap-8">
-              <a href={OFFER_URL} aria-label={o.back} className="flex size-[52px] shrink-0 items-center justify-center gap-[10px] bg-white text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-neutral lg:mt-2 lg:w-auto lg:pl-[14px] lg:pr-5">
+              <a href={href(OFFER_URL)} aria-label={o.back} className="flex size-[52px] shrink-0 items-center justify-center gap-[10px] bg-white text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-neutral lg:mt-2 lg:w-auto lg:pl-[14px] lg:pr-5">
                 <img src="/site/arrow-left.svg" alt="" width={17} height={17} className="m-[3.5px] size-[17px]" />
                 <span className="hidden whitespace-nowrap lg:inline">{o.back}</span>
               </a>

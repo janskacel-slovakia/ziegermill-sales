@@ -258,3 +258,7 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - 3 Dec 2026: the texts proposal (with Jano's 28 edits from `/porovnanie`) went live in `app/_site/content.ts` (Slovak only; EN / DE still
   translate the old texts, audit M28). `content-proposal.ts` is empty again (`proposalSK = { ...content.SK }`); search titles and descriptions
   updated in `app/lib/site.ts` and the `/cennik` pages. "Ponuka" replaces "Ponuka bývania" everywhere.
+- 3 Dec 2026, language addresses: Slovak at the root, English `/en/...`, German `/de/...` (`app/_site/paths.ts`). The language is read from the
+  address (`useLang` in `app/_site/lang.ts`, no more localStorage / country guess); `?lang=xx` (the 3D pages' way back) is moved to that address
+  by `useLangSync` in the header. The pages' code is once in `app/lib/public-pages.tsx`; `app/page.tsx`, `app/cennik/...` and `app/[lang]/...`
+  are thin files. Titles and descriptions per language: `META` in `app/lib/site.ts`. Links inside the site go through `href()` from `useLang`.

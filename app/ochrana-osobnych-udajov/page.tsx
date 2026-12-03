@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMeta({
   title: 'Ochrana osobných údajov',
   description: 'Ako Ziegermill spracúva osobné údaje návštevníkov webu a záujemcov o bývanie.',
   path: '/ochrana-osobnych-udajov',
+  languages: false, // Slovak only
 });
 
 // Figma "TEXT stránka". The wording is the designers' placeholder (bracketed gaps, and their section 3 was

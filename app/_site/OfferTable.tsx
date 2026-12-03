@@ -52,7 +52,7 @@ function Chevron() {
 
 // Figma "ponuka byvania - tabulka" (a table in one white card) and "Mobile - ponuka byvania - tabulka" (one card per unit).
 export default function OfferTable({ initial }: { initial?: Unit[] }) {
-  const { lang, t } = useLang();
+  const { lang, t, href } = useLang();
   const { units, state } = useUnits(initial);
   const o = t.offer;
 
@@ -192,7 +192,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                     {!sold && (
                       <>
                         {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
-                        <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`} className="flex size-[44px] items-center justify-center bg-zm-dark transition-colors hover:bg-black">
+                        <a href={href(detailUrl(u.id))} aria-label={`${o.detail}: ${name}`} className="flex size-[44px] items-center justify-center bg-zm-dark transition-colors hover:bg-black">
                           <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
                         </a>
                       </>
@@ -238,7 +238,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                     <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
                     <div className="flex gap-2">
                       {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
-                      <a href={detailUrl(u.id)} aria-label={`${o.detail}: ${name}`}
+                      <a href={href(detailUrl(u.id))} aria-label={`${o.detail}: ${name}`}
                         className="flex h-[44px] items-center gap-[13px] bg-zm-dark px-[17px] text-[16px] font-bold uppercase leading-none text-white">
                         {o.detailShort}
                         <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />

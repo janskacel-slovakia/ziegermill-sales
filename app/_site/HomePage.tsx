@@ -33,7 +33,7 @@ const year = 'font-bold leading-[1.1] text-white text-[44px] lg:text-[72px]';
 
 // Figma "v3" (desktop 1440) and "HP Mobile - 402w".
 export default function HomePage() {
-  const { lang, t } = useLang();
+  const { lang, t, href } = useLang();
   const selector = selectorUrl(lang);
 
   return (
@@ -50,7 +50,7 @@ export default function HomePage() {
             <div className="absolute left-[2.87%] top-[354px] min-h-[275px] w-[43.1%] bg-zm-orange px-[31px] pb-[33px] pt-[26px]">
               <p className="text-[24px] font-bold leading-none">{t.hero.lead}</p>
               <div className="mt-6 flex items-center justify-between gap-6">
-                <PrimaryLink href={OFFER_URL}>{t.hero.cta}</PrimaryLink>
+                <PrimaryLink href={href(OFFER_URL)}>{t.hero.cta}</PrimaryLink>
                 <a href="#projekt" className="text-[24px] font-bold leading-none underline">{t.hero.more}</a>
               </div>
             </div>
@@ -65,7 +65,7 @@ export default function HomePage() {
             <div className="px-[10px]">
               <p className="mt-10 text-[20px] font-bold leading-none">{t.hero.lead}</p>
               <a href="#projekt" className="mt-[9px] inline-block text-[20px] font-bold leading-none underline">{t.hero.moreShort}</a>
-              <PrimaryLink href={OFFER_URL} className="mt-4 w-full">{t.hero.cta}</PrimaryLink>
+              <PrimaryLink href={href(OFFER_URL)} className="mt-4 w-full">{t.hero.cta}</PrimaryLink>
             </div>
           </div>
         </section>

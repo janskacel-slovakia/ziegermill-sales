@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LANGS } from './content';
-import { useLang } from './lang';
+import { useLang, useLangSync } from './lang';
 import { Arrow } from './ui';
 
 export const OFFER_URL = '/cennik';
@@ -61,9 +61,10 @@ function LanguageButton({ large = false, up = false }: { large?: boolean; up?: b
 
 // Figma "Header": Desktop 70 px, Mobile 60 px with the menu sheet ("Menu open").
 export default function Header({ home = false }: { home?: boolean }) {
-  const { t } = useLang();
+  const { t, href } = useLang();
+  useLangSync();
   const [menu, setMenu] = useState(false);
-  const base = home ? '' : '/';
+  const base = home ? '' : href('/');
   const links = [
     // the page's own order (Ivan Vajda, 2 Dec 2026: "O projekte, História, Lokalita")
     { href: `${base}#projekt`, label: t.nav.project },
@@ -79,7 +80,7 @@ export default function Header({ home = false }: { home?: boolean }) {
   }, [menu]);
 
   const logo = (cls: string) => (
-    <a href={home ? '#top' : '/'} aria-label="Ziegermill" className={`block shrink-0 ${cls}`}>
+    <a href={home ? '#top' : href('/')} aria-label="Ziegermill" className={`block shrink-0 ${cls}`}>
       <img src="/site/logo.svg" alt="Ziegermill" width={173} height={52} className="size-full" />
     </a>
   );
@@ -98,14 +99,14 @@ export default function Header({ home = false }: { home?: boolean }) {
               </li>
             ))}
           </ul>
-          <a href={OFFER_URL} className="bg-zm-blue px-4 py-[10px] text-[16px] font-bold uppercase leading-[1.1] tracking-[-0.32px] text-white transition-colors hover:bg-[#28809f]">{t.nav.offer}</a>
+          <a href={href(OFFER_URL)} className="bg-zm-blue px-4 py-[10px] text-[16px] font-bold uppercase leading-[1.1] tracking-[-0.32px] text-white transition-colors hover:bg-[#28809f]">{t.nav.offer}</a>
         </nav>
       </div>
 
       {/* Mobile */}
       <div className="flex h-[60px] items-center pl-[10px] pr-1 lg:hidden">
         {logo('h-[39px] w-[131px]')}
-        <a href={OFFER_URL} className="ml-auto flex h-[50px] items-center justify-center bg-zm-blue px-4 text-[16px] font-bold uppercase leading-[1.1] tracking-[-0.32px] text-white">{t.nav.offerShort}</a>
+        <a href={href(OFFER_URL)} className="ml-auto flex h-[50px] items-center justify-center bg-zm-blue px-4 text-[16px] font-bold uppercase leading-[1.1] tracking-[-0.32px] text-white">{t.nav.offerShort}</a>
         <button type="button" onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-expanded={menu} className="ml-[5px] flex size-[50px] items-center justify-center bg-white">
           <img src="/site/menu.svg" alt="" width={24} height={24} className="size-6 -scale-x-100" />
         </button>
@@ -130,7 +131,7 @@ export default function Header({ home = false }: { home?: boolean }) {
             </ul>
             <div className="mt-[52px] flex items-center gap-3">
               <LanguageButton large up />
-              <a href={OFFER_URL} className="flex h-[72px] min-w-0 flex-1 items-center justify-between bg-zm-blue px-6 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-white">
+              <a href={href(OFFER_URL)} className="flex h-[72px] min-w-0 flex-1 items-center justify-between bg-zm-blue px-6 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-white">
                 <span className="whitespace-nowrap">{t.nav.offer}</span>
                 <Arrow />
               </a>
