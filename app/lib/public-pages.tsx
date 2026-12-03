@@ -5,7 +5,7 @@ import OfferPage from '../_site/OfferPage';
 import Offer3dPage from '../_site/Offer3dPage';
 import UnitPage from '../_site/UnitPage';
 import { content, type Lang } from '../_site/content';
-import { area, layoutOf, orientationLong, price, unitName } from '../_site/offer-format';
+import { area, layoutOf, orientationLong, price, unitName, walkName } from '../_site/offer-format';
 import { pathFor, toLang } from '../_site/paths';
 import { getPublicUnits } from './units';
 import { META, SITE_NAME, SITE_URL, jsonLd, pageMeta } from './site';
@@ -116,4 +116,29 @@ export async function UnitView({ lang, rawId }: { lang: Lang; rawId: string }) {
       <UnitPage id={id} initial={units} />
     </>
   );
+}
+
+// --- one unit's 3D walkthrough, framed in the 3D page ("/cennik/A25/3d", Jano 3 Dec 2026) ---
+// Its own title and description, so a shared link or a browser tab names the unit; the canonical address is the unit's
+// page, which is the one meant to be found in search (the walkthrough itself is another site's content in a frame).
+const WALK: Record<Lang, { title: string; description: string }> = {
+  SK: { title: '{name} – 3D prehliadka', description: 'Prejdite sa v 3D: {name} v Ziegermill, Petržalka – {layout}, {area}, {floor}. Vizualizácia je ilustračná.' },
+  EN: { title: '{name} – 3D walkthrough', description: 'Walk through in 3D: {name} at Ziegermill, Petržalka – {layout}, {area}, {floor}. The visualisation is illustrative.' },
+  DE: { title: '{name} – 3D-Rundgang', description: '3D-Rundgang: {name} im Ziegermill, Petržalka – {layout}, {area}, {floor}. Die Visualisierung dient der Veranschaulichung.' },
+};
+
+export async function unitWalkMeta(lang: Lang, rawId: string): Promise<Metadata> {
+  const { unit } = await loadUnit(rawId);
+  if (!unit || !walkName(unit)) return { title: META[lang].notFound, robots: { index: false, follow: false } };
+  const t = content[lang];
+  const fill = (s: string) => s.replace('{name}', unitName(unit, lang, t)).replace('{layout}', layoutOf(unit, t))
+    .replace('{area}', area(unit.interior_area, lang)).replace('{floor}', FLOOR[lang](unit.floor_number));
+  return pageMeta({ title: fill(WALK[lang].title), description: fill(WALK[lang].description), path: `/cennik/${unit.id}`, lang });
+}
+
+export async function UnitWalkView({ rawId }: { rawId: string }) {
+  const { units, unit } = await loadUnit(rawId);
+  const name = unit && walkName(unit);
+  if (units && !name) notFound(); // no such unit, or it has no walkthrough
+  return <Offer3dPage walk={name || undefined} />;
 }

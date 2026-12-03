@@ -285,4 +285,5 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   starter. `{{unsubscribe}}` in the design becomes the recipient's link, else the small print is added before `</body>` (`designedHtml`).
   Migration `20261203210000_newsletter_html.sql`. Not yet seen signed in.
 - `/cennik/3d` scrolls its 3D box under the header on arrival (Jano, 3 Dec). Unit walks open inside the same page's frame (Jano, 3 Dec evening, after seeing the selector's walk there): `walkUrl` gives
-  `/cennik/3d?walk=<name>` (name from `walkthrough_url`), `walkFrameUrl` the frame's address on 3d.ziegermill.sk; the walk's own back button leads to the selector in the frame.
+  the unit's own address `/cennik/<id>/3d` (pages `app/cennik/[id]/3d`, `app/[lang]/cennik/[id]/3d`; title "Ateliér 01 – 3D prehliadka", canonical =
+  the unit's page so search ranks that one; not in the sitemap; `?walk=<name>` on `/cennik/3d` still works; name from `walkthrough_url`), `walkFrameUrl` the frame's address on 3d.ziegermill.sk; the walk's own back button leads to the selector in the frame.

@@ -49,13 +49,13 @@ export function selectorUrl(lang: Lang, unitId?: string) {
   return `${SELECTOR_URL}?lang=${lang.toLowerCase()}${unitId ? `&unit=${encodeURIComponent(unitId)}` : ''}`;
 }
 
-// A unit's walkthrough ("/walk/a25/index.html", beside the selector on 3d.ziegermill.sk) opens inside the site's 3D page,
-// in the same frame as the selector (Jano, 3 Dec 2026: "this doesn't look bad at all ... we can do this frame"):
-// walkUrl = the page's address "/cennik/3d?walk=a25", walkFrameUrl = what that page puts into its frame.
-const walkName = (u: Unit) => /^\/walk\/([a-z0-9_-]+)\/index\.html$/i.exec(u.walkthrough_url || '')?.[1] ?? null;
+// A unit's walkthrough ("/walk/a25/index.html", beside the selector on 3d.ziegermill.sk) opens inside the site, in the
+// same frame as the selector (Jano, 3 Dec 2026: "this doesn't look bad at all ... we can do this frame"), on the unit's
+// own address "/cennik/A25/3d" with its own title: walkUrl = that address, walkName = the walk's folder ("a25"),
+// walkFrameUrl = what the page puts into its frame.
+export const walkName = (u: Unit) => /^\/walk\/([a-z0-9_-]+)\/index\.html$/i.exec(u.walkthrough_url || '')?.[1] ?? null;
 export function walkUrl(u: Unit, lang: Lang) {
-  const name = walkName(u);
-  return name ? pathFor(lang, `/cennik/3d?walk=${name}`) : null;
+  return walkName(u) ? pathFor(lang, `${detailUrl(u.id)}/3d`) : null;
 }
 export function walkFrameUrl(name: string, lang: Lang) {
   return /^[a-z0-9_-]+$/i.test(name) ? new URL(`/walk/${name}/index.html?lang=${lang.toLowerCase()}&embed=1`, SELECTOR_URL).toString() : null;

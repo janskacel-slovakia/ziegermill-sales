@@ -43,7 +43,7 @@ Functions and technique:
 | M21 | Move to Cloudflare only, real domain switched from "Už čoskoro" | Vercel set-up and spare domains still there (5.7) |
 | M22 | Search Console, Bing, Google Business Profile | not set up (2.13) |
 | M23 | Homepage button "Vstúpte do 3D modelu" | done 3 Dec: opens `/cennik/3d` (the 3D inside the site) |
-| M24 | Contact e-mail on the privacy page | none yet (Jano, 3 Dec); the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
+| M24 | Contact e-mail on the privacy page | open question kept by Jano (3 Dec evening): whether to name `info@ziegermill.sk` and `ziegermill.sk`; the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
 | M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | built 3 Dec: admin tab "Novinky" (administrator only; test copy to oneself, sending by language, history), every e-mail with its recipient's unsubscribe link (`/odhlasenie`, also `/en`, `/de`). Mail service is live (M15). Also a "Dizajn (HTML)" mode for designed e-mails with pictures and a preview. The tab itself not yet seen signed in |
 | M27 | Sales contact on the pages | for later (Jano, 3 Dec); the pages still show the placeholder "vzorovic@ziegermill.sk" |
 | M28 | English and German texts | translated on 3 Dec from the approved Slovak; still to be proofread by a native speaker |

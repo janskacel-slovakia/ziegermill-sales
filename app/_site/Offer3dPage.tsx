@@ -13,12 +13,14 @@ const noop = () => () => {};
 // Figma "ponuka byvania - 3D" (desktop 1440) and "Mobile - ponuka byvania - 3D" (402): the page around the 3D view.
 // The view itself is the 3D selector from 3d.ziegermill.sk (published by the Studio), shown here in a frame;
 // what is inside it (unit card, compass, walkthrough) is the selector's own.
-export default function Offer3dPage() {
+export default function Offer3dPage({ walk: unitWalk }: { walk?: string }) {
   const { lang, t } = useLang();
   // ?unit=A04 from the table's "3D" buttons; null on the server and until the page is in the browser
   const unit = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('unit'), () => null);
-  // ?walk=a25 from a unit's "3D" / "Prejsť sa v 3D": the frame opens that unit's walkthrough instead of the selector
-  const walk = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('walk'), () => null);
+  // a unit's own 3D page ("/cennik/A25/3d") passes its walkthrough's name: the frame opens it instead of the selector
+  // (?walk=a25 was that page's first address, kept working)
+  const asked = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('walk'), () => null);
+  const walk = unitWalk ?? asked;
   const ready = useSyncExternalStore(noop, () => true, () => false);
   // Arriving here ("3D zobrazenie", the homepage's button) scrolls the 3D box right under the header, so the whole view
   // is on screen without the visitor scrolling (Jano, 3 Dec 2026).
