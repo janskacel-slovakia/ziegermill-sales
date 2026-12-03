@@ -61,11 +61,12 @@ function LeadForm() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
+  const [newsletter, setNewsletter] = useState(false); // optional: news from the construction and changes in the offer
   const [honeypot, setHoneypot] = useState(''); // hidden from people; bots fill it
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [checked, setChecked] = useState<FieldName[]>([]); // fields the visitor has left, or all after a send attempt
 
-  const reset = () => { setName(''); setEmail(''); setPhone(''); setConsent(false); setChecked([]); };
+  const reset = () => { setName(''); setEmail(''); setPhone(''); setConsent(false); setNewsletter(false); setChecked([]); };
 
   const problems: Record<FieldName, string | null> = {
     name: name.trim() ? null : t.form.required,
@@ -85,7 +86,7 @@ function LeadForm() {
       return;
     }
     setStatus('loading');
-    const { error } = await supabase.from('leads').insert([{ name: name.trim(), email: email.trim(), phone: phone.trim() }]);
+    const { error } = await supabase.from('leads').insert([{ name: name.trim(), email: email.trim(), phone: phone.trim(), newsletter }]);
     if (error) { console.error(error); setStatus('error'); return; }
     setStatus('success');
     reset();
@@ -132,6 +133,14 @@ function LeadForm() {
             </label>
           </div>
           {shown('consent') && <p id={`${uid}-consent-why`} className={reason}>{shown('consent')}</p>}
+          <div className="mt-3 flex items-start gap-3 lg:gap-4">
+            <span className="relative size-6 shrink-0">
+              <input id={`${uid}-newsletter`} type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)}
+                className="peer absolute inset-0 size-6 cursor-pointer appearance-none bg-white checked:bg-zm-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-zm-dark" />
+              <img src="/site/check.svg" alt="" width={24} height={24} className="pointer-events-none absolute inset-0 hidden size-6 peer-checked:block" />
+            </span>
+            <label htmlFor={`${uid}-newsletter`} className="cursor-pointer text-[14px] font-medium leading-[1.2] text-zm-dark lg:leading-[1.1]">{t.form.newsletter}</label>
+          </div>
         </div>
         <PrimaryButton type="submit" disabled={status === 'loading'} className="w-full px-[18px] py-5 lg:w-[300px] lg:p-6">
           {status === 'loading' ? t.form.sending : t.form.submit}

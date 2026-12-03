@@ -21,7 +21,7 @@ export type Content = {
   contact: { title: [string, string]; unitTitle: [string, string] };
   form: {
     title: [string, string]; text: string; name: string; email: string; phone: string;
-    consent: string; consentLink: string; submit: string; sending: string;
+    consent: string; consentLink: string; newsletter: string; submit: string; sending: string; // newsletter: the second, optional consent
     okTitle: [string, string]; okText: string; errTitle: [string, string]; errText: string; close: string;
     required: string; emailInvalid: string; // the fields' "Zabudnuté" state
     unitTitle: string; unitText: string; floorIn: Record<number, string>; // the unit detail's form: {unit}, {floor}
@@ -117,7 +117,7 @@ const SK: Content = {
     text: 'Zanechajte nám svoj kontakt a o všetkých novinkách z projektu aj samotnej stavby sa dozviete medzi prvými.',
     name: 'Meno a priezvisko', email: 'E-mail', phone: 'Telefónne číslo',
     consent: 'Súhlasím so spracovaním osobných údajov za účelom kontaktovania ohľadom projektu Ziegermill.',
-    consentLink: 'Viac informácií', submit: 'Odoslať záujem', sending: 'Odosielam…',
+    consentLink: 'Viac informácií', newsletter: 'Chcem e-mailom dostávať aj novinky zo stavby a zmeny v ponuke.', submit: 'Odoslať záujem', sending: 'Odosielam…',
     okTitle: ['Ďakujeme', 'za váš záujem'], okText: 'Váš kontakt sme prijali. **Naše obchodné oddelenie sa vám čoskoro ozve.**',
     errTitle: ['Niečo sa', 'pokazilo'], errText: 'Skúste znovu vyplniť formulár.', close: 'Zavrieť',
     required: 'Toto pole je povinné vyplniť', emailInvalid: 'Zadajte platnú e-mailovú adresu',
@@ -217,7 +217,7 @@ const EN: Content = {
     text: 'Leave us your contact details and you will be among the first to hear all the news about the project and the construction.',
     name: 'Full name', email: 'E-mail', phone: 'Phone number',
     consent: 'I agree to the processing of my personal data for the purpose of being contacted about the Ziegermill project.',
-    consentLink: 'More information', submit: 'Send my interest', sending: 'Sending…',
+    consentLink: 'More information', newsletter: 'I would also like to receive news from the construction and changes in the offer by e-mail.', submit: 'Send my interest', sending: 'Sending…',
     okTitle: ['Thank you', 'for your interest'], okText: 'We have received your details. **Our sales team will contact you soon.**',
     errTitle: ['Something', 'went wrong'], errText: 'Please try filling in the form again.', close: 'Close',
     required: 'This field is required', emailInvalid: 'Enter a valid e-mail address',
@@ -317,7 +317,7 @@ const DE: Content = {
     text: 'Hinterlassen Sie uns Ihren Kontakt und Sie erfahren alle Neuigkeiten zum Projekt und zum Bau als Erste.',
     name: 'Vor- und Nachname', email: 'E-Mail', phone: 'Telefonnummer',
     consent: 'Ich stimme der Verarbeitung meiner personenbezogenen Daten zum Zweck der Kontaktaufnahme zum Projekt Ziegermill zu.',
-    consentLink: 'Mehr Informationen', submit: 'Interesse senden', sending: 'Wird gesendet…',
+    consentLink: 'Mehr Informationen', newsletter: 'Ich möchte auch Neuigkeiten vom Bau und Änderungen im Angebot per E-Mail erhalten.', submit: 'Interesse senden', sending: 'Wird gesendet…',
     okTitle: ['Vielen Dank', 'für Ihr Interesse'], okText: 'Wir haben Ihren Kontakt erhalten. **Unser Verkaufsteam meldet sich bald bei Ihnen.**',
     errTitle: ['Etwas ist', 'schiefgelaufen'], errText: 'Bitte füllen Sie das Formular erneut aus.', close: 'Schließen',
     required: 'Dieses Feld ist ein Pflichtfeld', emailInvalid: 'Geben Sie eine gültige E-Mail-Adresse ein',

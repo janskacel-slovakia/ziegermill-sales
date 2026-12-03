@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Customer, Activity, Spinner, api, customerName, date, dateTime, StageBadge, Card, Th, Drawer, Field, inputCls, btnPrimary, btnSoft, btnGrey, btnDanger, ErrorLine, ActivityList } from './shared';
 
-type Lead = { id: number; name: string; email: string; phone: string; created_at: string; customer_id: string | null };
+type Lead = { id: number; name: string; email: string; phone: string; created_at: string; customer_id: string | null; newsletter?: boolean };
 
 export default function Customers({ openDeal, canDelete }: { openDeal: (id: string) => void; canDelete?: boolean }) {
   const [list, setList] = useState<Customer[]>([]);
@@ -61,7 +61,7 @@ export default function Customers({ openDeal, canDelete }: { openDeal: (id: stri
                   <tr key={l.id} className="border-b border-zm-line">
                     <td className="py-2 px-3 text-xs text-zm-muted whitespace-nowrap">{dateTime(l.created_at)}</td>
                     <td className="py-2 px-3">{l.name}</td>
-                    <td className="py-2 px-3">{l.email}</td>
+                    <td className="py-2 px-3">{l.email}{l.newsletter && <span className="ml-2 text-[10px] font-bold uppercase bg-zm-orange/30 text-zm-dark rounded px-1" title="Súhlasil s posielaním noviniek">novinky</span>}</td>
                     <td className="py-2 px-3 whitespace-nowrap">{l.phone}</td>
                     <td className="py-2 px-3 text-right">{l.customer_id ? <span className="text-xs text-green-700">✓ klient</span> : <button onClick={() => fromLead(l)} className={btnSoft}>Vytvoriť klienta</button>}</td>
                   </tr>
