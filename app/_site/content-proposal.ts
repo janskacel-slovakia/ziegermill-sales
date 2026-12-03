@@ -59,7 +59,7 @@ export const proposalSK: Content = {
     ...SK.faq,
     groups: [
       { title: 'Ateliér alebo byt', items: [
-        { q: 'Aký je rozdiel medzi ateliérom a bytom?', a: 'Na pohľad ani na život v nich rozdiel nenájdete – rovnaký štandard, rovnaké materiály, ten istý dom. **Líšia sa len zápisom v katastri:** byt je zapísaný ako byt, ateliér ako nebytový priestor. Územný plán v tejto lokalite dovoľuje len niekoľko bytov, preto je väčšina jednotiek ateliérmi. Prihlásenie na trvalý pobyt v ateliéri závisí od mestskej časti.' },
+        { q: 'Aký je rozdiel medzi ateliérom a bytom?', a: 'Na pohľad ani na život v nich rozdiel nenájdete – rovnaký štandard, rovnaké materiály, ten istý dom. **Líšia sa len zápisom v katastri:** byt je zapísaný ako byt, ateliér ako nebytový priestor s označením ateliér. Územný plán v tejto lokalite dovoľuje len niekoľko bytov, preto je väčšina jednotiek ateliérmi. Prihlásenie na trvalý pobyt v ateliéri závisí od mestskej časti.' },
         { q: 'Môžem ateliér prenajímať alebo v ňom podnikať?', a: 'Áno, oboje. Ateliér môžete užívať sami, prenajímať, aj v ňom podnikať.' },
       ] },
       { title: 'Kúpa a platby', items: [
