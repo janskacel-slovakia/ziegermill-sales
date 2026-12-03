@@ -12,8 +12,9 @@ import LocationMap from './LocationMap';
 import { selectorUrl } from './offer';
 
 
-// Renders already on the site; the designers' own pictures replace them later.
-const HERO_IMAGE = '/gallery-2.jpg';
+// The hero shows the design's own picture (Jano, 3 Dec 2026): the building behind the brick halls. Other renders are
+// those already on the site.
+const HERO_IMAGE = '/hero.jpg';
 const MODEL_IMAGE = '/gallery-4.jpg';
 const GALLERY = ['/gallery-8.jpg', '/gallery-9.jpg', '/gallery-10.jpg', '/gallery-1.jpg', '/gallery-3.jpg', '/gallery-7.jpg', '/gallery-4.jpg', '/gallery-5.jpg', '/gallery-6.jpg', '/gallery-2.jpg'];
 
@@ -45,7 +46,7 @@ export default function HomePage() {
           <div className="relative hidden h-[974px] lg:block">
             <img src="/site/hero-pattern.svg" alt="" className="absolute inset-0 size-full" />
             <img src="/site/hero-logo.svg" alt="" className="absolute left-0 top-[43px] w-[46.77%]" />
-            <img src={HERO_IMAGE} alt={t.hero.imageAlt} className="absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover" />
+            <img src={HERO_IMAGE} alt={t.hero.imageAlt} className="absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover object-[78%_50%]" />
             <div className="absolute left-[2.87%] top-[354px] min-h-[275px] w-[43.1%] bg-zm-orange px-[31px] pb-[33px] pt-[26px]">
               <p className="text-[24px] font-bold leading-none">{t.hero.lead}</p>
               <div className="mt-6 flex items-center justify-between gap-6">
@@ -59,7 +60,7 @@ export default function HomePage() {
             <div className="relative h-[507px]">
               <img src="/site/hero-pattern-m.svg" alt="" className="absolute inset-x-0 top-0 h-[441px] w-full" />
               <img src="/site/hero-logo.svg" alt="" className="absolute left-0 top-[22px] w-full" />
-              <img src={HERO_IMAGE} alt="" className="absolute -right-[10px] left-[53px] top-[202px] h-[305px] w-[calc(100%-43px)] object-cover object-[50%_60%]" />
+              <img src={HERO_IMAGE} alt="" className="absolute -right-[10px] left-[53px] top-[202px] h-[305px] w-[calc(100%-43px)] object-cover object-[70%_45%]" />
             </div>
             <div className="px-[10px]">
               <p className="mt-10 text-[20px] font-bold leading-none">{t.hero.lead}</p>
