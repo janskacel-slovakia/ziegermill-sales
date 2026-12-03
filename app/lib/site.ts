@@ -13,7 +13,7 @@ export const DEFAULT_DESCRIPTION =
 // Cloudflare Web Analytics (Jano, 3 Dec 2026): free, no cookies, so no consent banner. Counted on the real domain only -
 // never on the test addresses. The token is the site's public one from the Cloudflare dashboard (Analytics & Logs ->
 // Web Analytics -> Add a site -> ziegermill.sk); until it is filled in here, nothing is loaded.
-export const CF_ANALYTICS_TOKEN = '';
+export const CF_ANALYTICS_TOKEN = '0175eae055a04700b0e7326f8ea078d1';
 
 // Only the real domain may be indexed. Every other address the site answers on (test.ziegermill.sk, *.vercel.app,
 // *.workers.dev, localhost) tells search engines to stay out.
