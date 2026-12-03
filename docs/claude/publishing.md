@@ -36,6 +36,22 @@ Size is about 14 MB per walkthrough and 1 MB for the selector.
   plates.json + that flag for every walkthrough on R2, reading each flat.json from R2 (use it after a new price list; nothing else of a walk is touched).
   Old script `flats\_bak
 2publish_1124_before_plates_flag.py`.
+- 3 Dec 2026 (Jano: "yes, take the old 3D walks out"; Vercel's 10 GB deployment storage was full because every website push carried
+  the stale 267 MB public/walk): `public/walk/` is out of git (commit 1ed096f) and in .gitignore. The 3D lives only on R2; never
+  commit 3D into this repo again (update_3d.py / sitepublish.py still write public/walk locally - harmless, ignored).
+- 3 Dec 2026 (Jano: "can you also publish latest 3D selector?"): the website selector now takes the layered dusk bake from
+  `walk/selector-bake-layers/` (page order: ../exterior/baked/layers/ = Studio, ../selector-bake-layers/ = R2); without it the site
+  shows "Not baked - live light". First upload by hand (Master, q4540, 40 files 15.1 MB). Since 3 Dec ~16:30 `r2publish.py` has the
+  target: `r2publish.py selector-bake-layers` uploads `flats\exterior\layers\` alone; `r2publish.py selector` (and `--all`) uploads it
+  too, before the page (only changed files go up; dry run 3 Dec: 40 files, 0 to upload). After a layered dusk bake: lay_merge.cjs first,
+  then publish (on Jano's yes).
+- 3 Dec 2026 (Jano: "when selector opens the flat 3D walk, I want it to open in the same embedded window, but I want the URL address
+  to change to flat 3D walk address"; contract = the website session's, app/_site/Offer3dPage.tsx Frame): in a frame with ?embed=1
+  the pages post `{source:'zm-3d', type:'view', view:'selector'}` / `{..., view:'walk', walk:'<folder>'}` to the parent and move only
+  with location.replace (the site pushes its own /cennik/A01/3d history). Selector: flats\selector\index.html (EMBED). Walk: the
+  back button and the walk's message come from `update_3d.py` (button(), WALK_ANNOUNCE) - so every walk gets it on its next
+  `r2publish.py` (no re-export, the engine's walker is unchanged). Test: `_selector_test\embedtest.mjs` (stand-in parent page
+  against public\walk made by `update_3d.py selector a01 a25`).
 - 14 Oct: `r2publish.py` also puts `plates.json` next to every walkthrough (the TVs' and door plates' price, areas, rooms,
   orientation, levels; the Studio serves the same live as `/api/plates` from `cennik.sql`). Before, production's TVs showed
   only the logo and number. After a new price list, run `python flats\r2publish.py --all` (only plates.json changes).
