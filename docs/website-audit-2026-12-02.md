@@ -46,7 +46,7 @@ Functions and technique:
 | M24 | Contact e-mail on the privacy page | none yet (Jano, 3 Dec); the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
 | M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | the form collects the consent since 3 Dec (`leads.newsletter`), the privacy page promises the link; nothing sends yet |
 | M27 | Sales contact on the pages | for later (Jano, 3 Dec); the pages still show the placeholder "vzorovic@ziegermill.sk" |
-| M28 | English and German texts | to be translated from the final Slovak once the whole page is finished (Jano, 3 Dec) |
+| M28 | English and German texts | translated on 3 Dec from the approved Slovak; still to be proofread by a native speaker |
 | M29 | A further unit status, e.g. "Pripravujeme" / sale not opened yet | idea (Jano, 3 Dec): best taken straight from the Studio, shown only on units not yet marked ready for sale there; today's statuses are Voľný / Rezervovaný / Predaný |
 | M30 | Unit page: each unit's own picture | the second section's text is the unit's own since 3 Dec; the picture is the type's render marked "Ilustračná vizualizácia" until a still from each unit's walk is made in the Studio (`UNIT_IMAGE` in `app/_site/UnitPage.tsx`, files in `public/units/`) |
 | M26 | Contracts: free choice from the standard's variants within a deadline | missing in all three drafts of 16 Nov (only paid client changes with a fee per request); the FAQ will promise it |
