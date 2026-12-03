@@ -247,3 +247,11 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - Review of all public texts with proposals: `docs/website-texts-review-2026-12-02.md` (nothing applied until Jano approves per section).
 - Jano, 2 Dec: the original building is **demolished and rebuilt** in its shape, not kept. Public texts must not say the
   project is "in the historic building" or that the original architecture is "complemented"; say built after / in the shape of.
+- `/porovnanie` (noindex): the live texts (left frame) beside the proposal (right frame, named `zm-navrh`; `lang.ts` serves
+  `content-proposal.ts` there). One scrollbar, sections levelled and numbered on both sides.
+- Editing there (Jano, 2 Dec: "yes, build it"): signed in to the admin, "Upraviť texty" -> click a text on the right ->
+  a box at the bottom; saved through `/api/texts` (GET public, PUT `requireUser`) into table `text_proposals`
+  (key = path in the Content object, e.g. `hero.lead`; migration `20261202180000_text_proposals.sql`). Edits lie on top of
+  the proposal and never reach `content.ts` by themselves: a section goes live only when Jano says it is final, then its
+  text is moved into `content.ts` and its rows deleted. Read his edits with `select * from text_proposals`.
+  Not editable there: FAQ answers that are still empty, texts with placeholders, page titles and descriptions.

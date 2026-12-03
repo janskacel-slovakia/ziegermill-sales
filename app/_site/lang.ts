@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { content, LANGS, type Lang } from './content';
-import { proposalSK } from './content-proposal';
+import { proposalSK, withEdits } from './content-proposal';
 
 // One language for the whole public site. Order: ?lang= (coming back from the 3D pages), the visitor's own
 // earlier choice, then a guess from the visitor's country.
@@ -12,6 +12,15 @@ let started = false;
 // The text proposal under review: only inside the frame named PROPOSAL_FRAME on /porovnanie.
 export const PROPOSAL_FRAME = 'zm-navrh';
 let proposal = false;
+let proposalT = proposalSK; // the proposal with Jano's edits on top
+let version = 0;
+
+// Called by /porovnanie (and at start, from /api/texts) with all edits.
+export function setProposalEdits(edits: Record<string, string>) {
+  proposalT = withEdits(proposalSK, edits);
+  version += 1;
+  emit();
+}
 const listeners = new Set<() => void>();
 
 function emit() { listeners.forEach((l) => l()); }
@@ -27,7 +36,12 @@ export function setLang(lang: Lang) {
 function start() {
   if (started) return;
   started = true;
-  if (window.name === PROPOSAL_FRAME) { proposal = true; current = 'SK'; emit(); return; }
+  if (window.name === PROPOSAL_FRAME) {
+    proposal = true; current = 'SK'; emit();
+    (window as Window & { __zmSetEdits?: typeof setProposalEdits }).__zmSetEdits = setProposalEdits;
+    fetch('/api/texts').then((r) => (r.ok ? r.json() : {})).then(setProposalEdits).catch(() => { /* the plain proposal */ });
+    return;
+  }
   const asked = new URLSearchParams(window.location.search).get('lang')?.toUpperCase();
   if (isLang(asked)) { setLang(asked); return; }
   let stored: string | null = null;
@@ -52,7 +66,7 @@ function subscribe(l: () => void) {
 }
 
 export function useLang() {
-  const key = useSyncExternalStore(subscribe, () => (proposal ? 'SK+' : current), () => 'SK');
-  const lang = (key === 'SK+' ? 'SK' : key) as Lang;
-  return { lang, t: key === 'SK+' ? proposalSK : content[lang], setLang };
+  const key = useSyncExternalStore(subscribe, () => (proposal ? `SK+${version}` : current), () => 'SK');
+  const lang = (key.startsWith('SK+') ? 'SK' : key) as Lang;
+  return { lang, t: key.startsWith('SK+') ? proposalT : content[lang], setLang };
 }
