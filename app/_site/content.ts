@@ -39,6 +39,8 @@ export type Content = {
     outside: string; roomsLong: string; compassFull: Record<string, string>;
     interested: string; walk: string; download: string; share: string; copied: string; notFound: string;
     standardTitle: string; standardText: string; standardCta: string;
+    // the unit page's second section, by the unit's type (floors 2-3, 4-5, 6): {layout} {kind} {floor} {orientation} {balcony}
+    intro: Record<'standard' | 'loft' | 'top', { title: string; text: string }>; introBalcony: string; illustrative: string;
   };
   footer: { privacy: string };
 };
@@ -139,6 +141,12 @@ const SK: Content = {
     interested: 'Mám záujem', walk: 'Prejsť sa bytom', download: 'Stiahnuť pôdorys', share: 'Zdieľať', copied: 'Odkaz je skopírovaný', notFound: 'Túto jednotku sme v ponuke nenašli.',
     standardTitle: 'Priznaný železobetón, nadštandardné svetlé výšky a obrovské pásové okná.',
     standardText: 'Stiahnite si dokument s technickým štandardom.', standardCta: 'Stiahnuť technický štandard',
+    intro: {
+      standard: { title: 'Priznaný betón, veľké okná a priestor, ktorý si zariadite po svojom.', text: '{layout} {kind} na {floor}. podlaží. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
+      loft: { title: 'Loft s galériou a stropom vysokým vyše päť metrov.', text: '{layout} {kind} na {floor}. podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
+      top: { title: 'Najvyššie podlažie, galéria a strop vysoký päť a pol metra.', text: '{layout} {kind} na najvyššom podlaží s galériou. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.' },
+    },
+    introBalcony: ', balkón {area}', illustrative: 'Ilustračná vizualizácia.',
   },
   footer: { privacy: 'Ochrana osobných údajov' },
 };
@@ -239,6 +247,12 @@ const EN: Content = {
     interested: 'I am interested', walk: 'Walk through the unit', download: 'Download the floor plan', share: 'Share', copied: 'Link copied', notFound: 'We could not find this unit in the offer.',
     standardTitle: 'Exposed reinforced concrete, generous ceiling heights and huge ribbon windows.',
     standardText: 'Download the technical standard document.', standardCta: 'Download the technical standard',
+    intro: {
+      standard: { title: 'Exposed concrete, large windows and a space to furnish your own way.', text: 'A {layout} {kind} on floor {floor}. Windows facing {orientation}{balcony}. Handed over in the finished standard.' },
+      loft: { title: 'A loft with a gallery and a ceiling over five metres high.', text: 'A {layout} {kind} on floor {floor} with a gallery. Windows facing {orientation}{balcony}. Handed over in the finished standard.' },
+      top: { title: 'The top floor, a gallery and a ceiling five and a half metres high.', text: 'A {layout} {kind} on the top floor with a gallery. Windows facing {orientation}{balcony}. Handed over in the finished standard.' },
+    },
+    introBalcony: ', balcony {area}', illustrative: 'Illustrative visualisation.',
   },
   footer: { privacy: 'Privacy policy' },
 };
@@ -339,6 +353,12 @@ const DE: Content = {
     interested: 'Ich bin interessiert', walk: 'Durch die Einheit gehen', download: 'Grundriss herunterladen', share: 'Teilen', copied: 'Link kopiert', notFound: 'Diese Einheit haben wir im Angebot nicht gefunden.',
     standardTitle: 'Sichtbeton, großzügige Raumhöhen und riesige Fensterbänder.',
     standardText: 'Laden Sie das Dokument zum technischen Standard herunter.', standardCta: 'Technischen Standard herunterladen',
+    intro: {
+      standard: { title: 'Sichtbeton, große Fenster und ein Raum, den Sie nach Ihrem Geschmack einrichten.', text: '{layout} ({kind}) im {floor}. Geschoss. Fenster nach {orientation}{balcony}. Übergabe im fertigen Standard.' },
+      loft: { title: 'Loft mit Galerie und über fünf Meter hoher Decke.', text: '{layout} ({kind}) im {floor}. Geschoss mit Galerie. Fenster nach {orientation}{balcony}. Übergabe im fertigen Standard.' },
+      top: { title: 'Oberstes Geschoss, Galerie und fünfeinhalb Meter hohe Decke.', text: '{layout} ({kind}) im obersten Geschoss mit Galerie. Fenster nach {orientation}{balcony}. Übergabe im fertigen Standard.' },
+    },
+    introBalcony: ', Balkon {area}', illustrative: 'Beispielvisualisierung.',
   },
   footer: { privacy: 'Datenschutz' },
 };

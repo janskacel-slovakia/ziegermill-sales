@@ -9,8 +9,13 @@ import Footer from './Footer';
 import { badge } from './OfferTable';
 import { area, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
 
-// A render already on the site; the designers' own picture replaces it later.
-const STANDARD_IMAGE = '/gallery-8.jpg';
+// The second section is the unit's own (Jano, 3 Dec 2026): a text put together from its data by its type, and its own
+// picture. UNIT_IMAGE gets one still from each unit's 3D walk as they are made (file in public/units/); until then the
+// type's render stands in, marked as illustrative. Types: floors 2-3 usual height, 4-5 loft with gallery, 6 top floor.
+type Kind = 'standard' | 'loft' | 'top';
+const kindOf = (floor: number): Kind => (floor <= 3 ? 'standard' : floor <= 5 ? 'loft' : 'top');
+const UNIT_IMAGE: Record<string, string> = {}; // e.g. A25: '/units/a25.jpg'
+const TYPE_IMAGE: Record<Kind, string> = { standard: '/gallery-2.jpg', loft: '/gallery-4.jpg', top: '/gallery-8.jpg' };
 // The technical standard document: not supplied yet, the button stays switched off until it is.
 const STANDARD_URL: string | null = null;
 
@@ -63,6 +68,17 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
     { k: o.facts.exterior, v: exterior, order: 'lg:order-5' },
     { k: o.facts.orientation, v: orientationLong(unit, t), order: 'lg:order-4' },
   ] : [];
+  const kind = unit ? kindOf(unit.floor_number) : null;
+  const ownImage = unit ? UNIT_IMAGE[unit.id] : undefined;
+  const intro = unit && kind ? {
+    title: o.intro[kind].title,
+    text: o.intro[kind].text
+      .replace('{layout}', layoutOf(unit, t))
+      .replace('{kind}', (unit.unit_type === 'flat' ? o.kind.flat : o.kind.atelier).toLowerCase())
+      .replace('{floor}', String(unit.floor_number))
+      .replace('{orientation}', orientationLong(unit, t))
+      .replace('{balcony}', unit.exterior_area ? o.introBalcony.replace('{area}', area(unit.exterior_area, lang)) : ''),
+  } : null;
   const big = 'mt-[6px] text-[32px] font-bold leading-none tracking-[-0.96px] text-black lg:mt-2 lg:text-[52px] lg:tracking-[-1.56px]';
   const small = 'text-[14px] leading-none text-zm-dark lg:text-[18px]';
 
@@ -147,15 +163,17 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
         <section className="bg-zm-dark text-zm-neutral">
           <div className="relative mx-auto max-w-[1440px] px-5 pt-[76px] lg:min-h-[916px] lg:px-6 lg:pt-[104px]">
             <div className="lg:w-[566px]">
-              <h2 className="text-[32px] font-bold uppercase leading-none tracking-[-0.96px] lg:text-[52px] lg:tracking-[-1.56px]">{o.standardTitle}</h2>
-              <p className="mt-6 text-[20px] leading-none lg:mt-[52px] lg:text-[24px] lg:leading-[1.1]">{o.standardText}</p>
+              <h2 className="text-[32px] font-bold uppercase leading-none tracking-[-0.96px] lg:text-[52px] lg:tracking-[-1.56px]">{intro?.title ?? o.standardTitle}</h2>
+              {intro && <p className="mt-6 text-[20px] leading-[1.15] lg:mt-[52px] lg:text-[24px] lg:leading-[1.15]">{intro.text}</p>}
+              <p className="mt-6 text-[16px] leading-[1.2] opacity-80 lg:mt-[52px] lg:text-[18px]">{o.standardText}</p>
               {STANDARD_URL ? (
-                <a href={STANDARD_URL} target="_blank" rel="noopener noreferrer" className="mt-6 flex h-16 items-center justify-center bg-white px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark hover:bg-zm-neutral lg:mt-[52px] lg:inline-flex lg:h-[62px]">{o.standardCta}</a>
+                <a href={STANDARD_URL} target="_blank" rel="noopener noreferrer" className="mt-4 flex h-16 items-center justify-center bg-white px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark hover:bg-zm-neutral lg:mt-6 lg:inline-flex lg:h-[62px]">{o.standardCta}</a>
               ) : (
-                <span aria-disabled="true" title={o.soon} className="mt-6 flex h-16 cursor-not-allowed items-center justify-center bg-white/60 px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark lg:mt-[52px] lg:inline-flex lg:h-[62px]">{o.standardCta}</span>
+                <span aria-disabled="true" title={o.soon} className="mt-4 flex h-16 cursor-not-allowed items-center justify-center bg-white/60 px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark lg:mt-6 lg:inline-flex lg:h-[62px]">{o.standardCta}</span>
               )}
             </div>
-            <img src={STANDARD_IMAGE} alt={t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
+            <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
+            {unit && !ownImage && <p className="py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
           </div>
         </section>
       </main>
