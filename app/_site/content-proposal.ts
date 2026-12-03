@@ -53,6 +53,8 @@ export const proposalSK: Content = {
   // FAQ (3 Dec, Jano): the pre-sale questions are out, sales start with the launch. Answers come from the contract drafts of
   // 16 Nov 2026 (reservation, future purchase, purchase) and Jano's word; a null answer waits for the lawyer or for him.
   // Sums and dates in the answers are the drafts' bracketed values - check them against the signed versions before going live.
+  // Mortgage (Jano, 3 Dec): contracted mortgage banks are still being arranged, nothing agreed yet - name them in the
+  // mortgage answer only once he says they are agreed.
   faq: {
     ...SK.faq,
     groups: [
