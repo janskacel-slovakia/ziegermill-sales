@@ -35,7 +35,7 @@ Functions and technique:
 |---|---|---|
 | M14 | Leads to Raynet, with the unit named | waits for the Raynet access; leads stay in the website's own list |
 | M15 | E-mails (confirmation to the visitor, alert to sales) | none sent |
-| M16 | Visitor statistics and the cookie notice that goes with them | none |
+| M16 | Visitor statistics and the cookie notice that goes with them | chosen 3 Dec: Cloudflare Web Analytics (free, no cookies, no banner), on the production address only. Code is ready (`CF_ANALYTICS_TOKEN` in `app/lib/site.ts`); waits for the site token from the Cloudflare dashboard, and for a sentence in the privacy page |
 | M17 | Homepage picture weight | 7.8 MB, slow on phones (R1) |
 | M18 | Sold units' prices in the public data feed and database | to close before the first sale (R3) |
 | M19 | Own addresses for English and German | done 3 Dec: `/en/...` and `/de/...`, Slovak at the root; each language is rendered on the server with its own title, description, canonical address and hreflang links; sitemap lists all three. The privacy page is translated too (a translation of the draft that still waits for the lawyer). Left: `<html lang>` is set in the browser only |

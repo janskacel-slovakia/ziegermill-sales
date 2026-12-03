@@ -37,7 +37,7 @@ The website lives in this repo. The Blender pipeline and the Studio data live in
 - Before claiming something doesn't exist, research it and say what was searched.
 - Branding (`LOGO\ZIEGERMILL_IDENTITA_V3.pdf`): name "Ziegermill", never "Mlyn Matadorka" (only the SPV's name; place
   names like "Kúpalisko Matadorka" stay). Colours Orange `#ffa62b`, Dark `#544740`, Neutral `#d6d9c7`, Blue `#3091b2`,
-  Accent Blue `#04318c`. Fonts PP Frama or Google Sans (`LOGO\Google_Sans`). Public pages are in Slovak.
+  Accent Blue `#04318c`. Fonts PP Frama or Google Sans (`LOGO\Google_Sans`). Public pages: Slovak at the root, English `/en`, German `/de` (3 Dec).
 - Website changes Jano asked for are committed and pushed to `atelier-walkthrough` right away, without asking (Jano, 3 Dec 2026:
   "don't ask me to push, always automatically push after requested change"). Anything else: commit or push only when he asks.
   `main` is production.
@@ -61,12 +61,16 @@ New facts go into the matching file, not here; keep this file to rules and point
 | `docs/claude/pipeline.md` | Studio / engine, flats' build / furnish / bake (Draft, Publish) / export, notes, decisions by date |
 | `docs/claude/selector.md` | 3D selector, city model, far pictures, layers, dusk bake, zm_master / build_selector, hand-overs |
 | `docs/claude/open_items.md` | open items, sessions' leftovers |
-| `docs/claude/handoff_master_*.md` | the Master Session's latest hand-over (read first after a clear) |
+| `docs/claude/handoff_website_3dec.md` | the website session's hand-over: texts, FAQ, language addresses, form, Jano's decisions, open list |
+| `docs/website-audit-2026-12-02.md` | the website's audit and open items M1-M30 |
+| `docs/claude/handoff_master_*.md` | the Master Session's latest hand-over (read first after a clear; newest = `_3dec_pm`) |
 
 ## Essentials
 
 - Website: Next.js 16 (App Router), React 19, Tailwind 4; Supabase project `ghensbmcgjhxarcdwasq` via `supabase-zieger`;
   keys in `.env.local`, never print them. pnpm via npx; dev server "web" / "web-next" in `.claude/launch.json`.
+  Test site `https://test.ziegermill.sk` deploys itself a few minutes after a push to `atelier-walkthrough`; check a change there.
+  Texts: `app/_site/content.ts` (SK / EN / DE); proposals and Jano's own edits: `/porovnanie`.
 - Static 3D pages are linked with the full `.../index.html` path and plain `<a>` links. Remote `janskacel-slovakia/ziegermill-sales`.
 - Ownership: engine (Studio, walker, bake scripts, queue) = Common Studio session; selector / city / Exterior = "3D selector and
   Exterior" session (mirror the selector page into `flats\_export\selector` after every page change); Compass light map = its own session.

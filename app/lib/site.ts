@@ -10,6 +10,11 @@ export const DEFAULT_TITLE = 'Ziegermill – ateliéry a loftové byty v Petrža
 export const DEFAULT_DESCRIPTION =
   'Ateliéry a loftové byty v novej štvrti Petržalky, pár minút od stanice s priamym vlakom do Viedne. Vysoké stropy, priznaný betón, veľké okná – cenník, pôdorysy a 3D prehliadky.';
 
+// Cloudflare Web Analytics (Jano, 3 Dec 2026): free, no cookies, so no consent banner. Counted on the real domain only -
+// never on the test addresses. The token is the site's public one from the Cloudflare dashboard (Analytics & Logs ->
+// Web Analytics -> Add a site -> ziegermill.sk); until it is filled in here, nothing is loaded.
+export const CF_ANALYTICS_TOKEN = '';
+
 // Only the real domain may be indexed. Every other address the site answers on (test.ziegermill.sk, *.vercel.app,
 // *.workers.dev, localhost) tells search engines to stay out.
 const PRODUCTION_HOSTS = ['ziegermill.sk', 'www.ziegermill.sk'];

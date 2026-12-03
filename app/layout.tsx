@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Lato, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL, isProductionHost } from "./lib/site";
+import { CF_ANALYTICS_TOKEN, DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL, isProductionHost } from "./lib/site";
 
 // 2. Configure Lato (Body Font)
 const lato = Lato({
@@ -39,11 +39,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // visitor statistics: on ziegermill.sk only, and only once the token is set (app/lib/site.ts)
+  const analytics = CF_ANALYTICS_TOKEN && (await isProductionHost());
   return (
     // 4. Inject the CSS variables into the HTML tag
     <html lang="sk" suppressHydrationWarning className={`${lato.variable} ${playfair.variable}`}>
@@ -52,6 +54,10 @@ export default function RootLayout({
         {/* the public pages' scale on screens wider than the 1440 px design (see .zm-page in globals.css) */}
         <Script id="zm-zoom" strategy="beforeInteractive">{ZOOM_SCRIPT}</Script>
         {children}
+        {analytics && (
+          <Script id="cf-analytics" src="https://static.cloudflareinsights.com/beacon.min.js" strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })} />
+        )}
       </body>
     </html>
   );
