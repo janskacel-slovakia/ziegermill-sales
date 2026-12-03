@@ -38,7 +38,7 @@ Functions and technique:
 | M16 | Visitor statistics and the cookie notice that goes with them | none |
 | M17 | Homepage picture weight | 7.8 MB, slow on phones (R1) |
 | M18 | Sold units' prices in the public data feed and database | to close before the first sale (R3) |
-| M19 | Own addresses for English and German | done 3 Dec: `/en/...` and `/de/...`, Slovak at the root; each language is rendered on the server with its own title, description, canonical address and hreflang links; sitemap lists all three. Left: `<html lang>` is set in the browser only, the privacy page is Slovak only |
+| M19 | Own addresses for English and German | done 3 Dec: `/en/...` and `/de/...`, Slovak at the root; each language is rendered on the server with its own title, description, canonical address and hreflang links; sitemap lists all three. The privacy page is translated too (a translation of the draft that still waits for the lawyer). Left: `<html lang>` is set in the browser only |
 | M20 | Next.js security update | waits for Jano's word (4.2) |
 | M21 | Move to Cloudflare only, real domain switched from "Už čoskoro" | Vercel set-up and spare domains still there (5.7) |
 | M22 | Search Console, Bing, Google Business Profile | not set up (2.13) |

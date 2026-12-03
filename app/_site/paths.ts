@@ -31,4 +31,4 @@ export function pathFor(lang: Lang, path: string): string {
 }
 
 // Pages that exist in Slovak only.
-const LOCAL_ONLY = ['/ochrana-osobnych-udajov', '/porovnanie', '/admin', '/review', '/makler', '/mapper'];
+const LOCAL_ONLY = ['/porovnanie', '/admin', '/review', '/makler', '/mapper'];

@@ -55,7 +55,7 @@ const reason = 'mt-2 text-[12px] font-bold leading-[1.1] text-zm-red';
 type FieldName = 'name' | 'email' | 'consent';
 
 function LeadForm() {
-  const { t } = useLang();
+  const { t, href } = useLang();
   const uid = useId(); // the form is in the page twice (desktop and mobile layout)
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -129,7 +129,7 @@ function LeadForm() {
             </span>
             <label htmlFor={`${uid}-consent`} className="cursor-pointer text-[14px] font-medium leading-[1.2] text-zm-dark lg:leading-[1.1]">
               {t.form.consent}{' '}
-              <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">{t.form.consentLink}</a>
+              <a href={href(PRIVACY_URL)} target="_blank" rel="noopener noreferrer" className="underline">{t.form.consentLink}</a>
             </label>
           </div>
           {shown('consent') && <p id={`${uid}-consent-why`} className={reason}>{shown('consent')}</p>}
@@ -178,7 +178,7 @@ function DirectSale({ className = '', title }: { className?: string; title: [str
 // Figma "FOOTER" (desktop) and "footer-mobile". On a unit's page (`unit`) the form asks about that unit and the
 // contact card reads "Alebo nás kontaktujte priamo". `pad`: the space above the bar motif where a page's design differs.
 export default function Footer({ unit, pad }: { unit?: { name: string; floor: number }; pad?: string }) {
-  const { t } = useLang();
+  const { t, href } = useLang();
   const sale = unit ? t.contact.unitTitle : t.contact.title;
   const formHead = (
     <div className="flex flex-col gap-6 text-zm-dark">
@@ -225,7 +225,7 @@ export default function Footer({ unit, pad }: { unit?: { name: string; floor: nu
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 pb-[52px] pt-8 text-[16px] leading-[1.2] text-black lg:flex-row lg:items-start lg:gap-0 lg:px-[26px] lg:pb-[61px]">
         <p className="order-2 lg:order-1 lg:w-[235px]">{company.copyright}</p>
-        <a href={PRIVACY_URL} className="order-3 text-[14px] font-bold uppercase leading-[1.1] tracking-[-0.28px] underline lg:ml-auto">{t.footer.privacy}</a>
+        <a href={href(PRIVACY_URL)} className="order-3 text-[14px] font-bold uppercase leading-[1.1] tracking-[-0.28px] underline lg:ml-auto">{t.footer.privacy}</a>
       </div>
     </footer>
   );
