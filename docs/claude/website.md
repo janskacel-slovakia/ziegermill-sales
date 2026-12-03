@@ -262,3 +262,7 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   address (`useLang` in `app/_site/lang.ts`, no more localStorage / country guess); `?lang=xx` (the 3D pages' way back) is moved to that address
   by `useLangSync` in the header. The pages' code is once in `app/lib/public-pages.tsx`; `app/page.tsx`, `app/cennik/...` and `app/[lang]/...`
   are thin files. Titles and descriptions per language: `META` in `app/lib/site.ts`. Links inside the site go through `href()` from `useLang`.
+- 3 Dec 2026, contact form: the browser no longer writes into `leads` itself; it posts to `/api/lead`, which updates a known e-mail's row
+  (`sent_count`, `last_sent_at`, `unit`, `lang`; the newsletter consent once given stays) instead of failing on the unique e-mail - that was
+  Jano's "niečo sa pokazilo". Failures go to the table `form_errors` (`app/lib/form-errors.ts`; the browser reports its own to `/api/form-error`)
+  and show in the admin under "Kontakty z webu". No personal data in that log.

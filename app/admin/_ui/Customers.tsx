@@ -3,11 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import { Customer, Activity, Spinner, api, customerName, date, dateTime, StageBadge, Card, Th, Drawer, Field, inputCls, btnPrimary, btnSoft, btnGrey, btnDanger, ErrorLine, ActivityList } from './shared';
 
-type Lead = { id: number; name: string; email: string; phone: string; created_at: string; customer_id: string | null; newsletter?: boolean };
+type Lead = { id: number; name: string; email: string; phone: string; created_at: string; customer_id: string | null; newsletter?: boolean; last_sent_at?: string; sent_count?: number; unit?: string | null; lang?: string | null };
+// a failure of a website form (table form_errors)
+type FormError = { id: number; created_at: string; form: string; stage: string; message: string | null; path: string | null; lang: string | null; user_agent: string | null };
 
 export default function Customers({ openDeal, canDelete }: { openDeal: (id: string) => void; canDelete?: boolean }) {
   const [list, setList] = useState<Customer[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [formErrors, setFormErrors] = useState<FormError[]>([]);
   const [q, setQ] = useState('');
   const [edit, setEdit] = useState<Partial<Customer> | null>(null);
   const [view, setView] = useState<'clients' | 'leads'>('clients');
@@ -15,6 +18,7 @@ export default function Customers({ openDeal, canDelete }: { openDeal: (id: stri
   const load = () => {
     api<Customer[]>(`/api/admin/customers${q ? `?q=${encodeURIComponent(q)}` : ''}`).then(setList).catch(() => {});
     api<Lead[]>('/api/admin/leads').then(setLeads).catch(() => {});
+    api<FormError[]>('/api/admin/form-errors').then(setFormErrors).catch(() => {});
   };
   useEffect(() => { const t = setTimeout(load, 250); return () => clearTimeout(t); }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -59,8 +63,8 @@ export default function Customers({ openDeal, canDelete }: { openDeal: (id: stri
               <tbody>
                 {leads.map(l => (
                   <tr key={l.id} className="border-b border-zm-line">
-                    <td className="py-2 px-3 text-xs text-zm-muted whitespace-nowrap">{dateTime(l.created_at)}</td>
-                    <td className="py-2 px-3">{l.name}</td>
+                    <td className="py-2 px-3 text-xs text-zm-muted whitespace-nowrap">{dateTime(l.last_sent_at || l.created_at)}{(l.sent_count || 1) > 1 && <span className="ml-1 font-bold text-zm-dark" title={`Formulár poslal ${l.sent_count}×, prvýkrát ${dateTime(l.created_at)}`}>×{l.sent_count}</span>}</td>
+                    <td className="py-2 px-3">{l.name}{l.unit && <span className="ml-2 text-xs text-zm-muted">{l.unit}</span>}</td>
                     <td className="py-2 px-3">{l.email}{l.newsletter && <span className="ml-2 text-[10px] font-bold uppercase bg-zm-orange/30 text-zm-dark rounded px-1" title="Súhlasil s posielaním noviniek">novinky</span>}</td>
                     <td className="py-2 px-3 whitespace-nowrap">{l.phone}</td>
                     <td className="py-2 px-3 text-right">{l.customer_id ? <span className="text-xs text-green-700">✓ klient</span> : <button onClick={() => fromLead(l)} className={btnSoft}>Vytvoriť klienta</button>}</td>
@@ -69,6 +73,27 @@ export default function Customers({ openDeal, canDelete }: { openDeal: (id: stri
                 {leads.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-zm-muted">Žiadne kontakty z webu.</td></tr>}
               </tbody>
             </table>
+          )}
+          {view === 'leads' && (
+            <div className="border-t border-zm-neutral p-3 text-sm">
+              <div className="font-bold">Chyby formulára na webe: {formErrors.length === 0 ? 'žiadne' : `${formErrors.length} posledných`}</div>
+              {formErrors.length > 0 && (
+                <table className="mt-2 w-full text-xs">
+                  <thead><tr className="bg-zm-paper border-b border-zm-neutral">{['Dátum', 'Kde', 'Čo sa stalo', 'Stránka', 'Prehliadač'].map(h => <Th key={h}>{h}</Th>)}</tr></thead>
+                  <tbody>
+                    {formErrors.map(e => (
+                      <tr key={e.id} className="border-b border-zm-line align-top">
+                        <td className="py-1 px-3 whitespace-nowrap text-zm-muted">{dateTime(e.created_at)}</td>
+                        <td className="py-1 px-3 whitespace-nowrap">{e.stage === 'client' ? 'u návštevníka' : 'u nás'}</td>
+                        <td className="py-1 px-3">{e.message}</td>
+                        <td className="py-1 px-3 whitespace-nowrap">{e.path}{e.lang ? ` (${e.lang})` : ''}</td>
+                        <td className="py-1 px-3 text-zm-muted">{(e.user_agent || '').slice(0, 60)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
           )}
         </div>
       </Card>

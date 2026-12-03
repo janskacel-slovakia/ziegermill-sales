@@ -2,12 +2,10 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useId, useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import { company, directSale } from './content';
 import { useLang } from './lang';
 import { PrimaryButton, Rich } from './ui';
 
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL || '', process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '');
 
 export const PRIVACY_URL = '/ochrana-osobnych-udajov';
 
@@ -54,8 +52,8 @@ const reason = 'mt-2 text-[12px] font-bold leading-[1.1] text-zm-red';
 
 type FieldName = 'name' | 'email' | 'consent';
 
-function LeadForm() {
-  const { t, href } = useLang();
+function LeadForm({ unit }: { unit?: string }) {
+  const { t, href, lang } = useLang();
   const uid = useId(); // the form is in the page twice (desktop and mobile layout)
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -86,8 +84,20 @@ function LeadForm() {
       return;
     }
     setStatus('loading');
-    const { error } = await supabase.from('leads').insert([{ name: name.trim(), email: email.trim(), phone: phone.trim(), newsletter }]);
-    if (error) { console.error(error); setStatus('error'); return; }
+    // /api/lead saves the contact (a known e-mail is updated, not refused); a failure is reported to /api/form-error
+    const where = { path: window.location.pathname, lang };
+    let problem: string | null = null;
+    try {
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.trim(), email: email.trim(), phone: phone.trim(), newsletter, unit, ...where }) });
+      if (!res.ok) problem = `HTTP ${res.status}`;
+    } catch (err) {
+      problem = `no answer: ${err instanceof Error ? err.message : String(err)}`;
+    }
+    if (problem) {
+      fetch('/api/form-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ form: 'lead', message: problem, ...where }) }).catch(() => { /* nothing more to do */ });
+      setStatus('error');
+      return;
+    }
     setStatus('success');
     reset();
   };
@@ -207,7 +217,7 @@ export default function Footer({ unit, pad }: { unit?: { name: string; floor: nu
           <DirectSale title={sale} className="absolute left-[2.87%] top-[76px] w-[32.9%]" />
           <div className="absolute left-[48.49%] top-[76px] flex h-[740px] w-[43.89%] flex-col items-start justify-between bg-zm-neutral px-[37px] py-[52px]">
             {formHead}
-            <LeadForm />
+            <LeadForm unit={unit?.name} />
           </div>
         </div>
 
@@ -216,7 +226,7 @@ export default function Footer({ unit, pad }: { unit?: { name: string; floor: nu
           <img src="/site/footer-pattern-m.svg" alt="" className="absolute inset-0 size-full" />
           <div className="relative flex flex-col gap-8 bg-zm-neutral px-8 py-[52px]">
             {formHead}
-            <LeadForm />
+            <LeadForm unit={unit?.name} />
             <DirectSale title={sale} />
           </div>
           <img src="/site/footer-logo-m.svg" alt="Ziegermill" className="relative mt-[60px] block w-full" />

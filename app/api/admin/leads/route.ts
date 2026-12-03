@@ -7,7 +7,7 @@ export async function GET() {
   if (user instanceof NextResponse) return user;
   const sb = getSupabaseAdmin();
   const [leads, linked] = await Promise.all([
-    sb.from('leads').select('*').order('created_at', { ascending: false }).limit(500),
+    sb.from('leads').select('*').order('last_sent_at', { ascending: false }).limit(500),
     sb.from('customers').select('id, lead_id').not('lead_id', 'is', null),
   ]);
   if (leads.error) return NextResponse.json({ error: leads.error.message }, { status: 500 });
