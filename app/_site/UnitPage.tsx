@@ -147,6 +147,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
                     <div className="mt-6 flex flex-col gap-2">
                       {!sold && <a href="#kontakt" className={`${action} bg-zm-blue text-white hover:bg-[#28809f]`}>{o.interested}</a>}
                       {walk && <a href={walk} className={`${action} bg-zm-orange text-black hover:bg-[#f09a20]`}>{o.walk}</a>}
+                      <p className="pt-2 text-[13px] leading-[1.4] opacity-70">{!sold && `${o.priceNote} `}{walk && o.visualNote}</p>
                     </div>
                   )}
                 </div>

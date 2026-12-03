@@ -69,3 +69,10 @@ built are in `docs/claude/website.md`; the open list is in `docs/website-audit-2
 - Local preview: `preview_start` name `web-next`; the first navigate after start often fails - navigate again.
 - After a push: poll `https://test.ziegermill.sk` for a string of the change (a background loop), then look at the page.
 - Whole-site check: crawl of all pages in three languages, links and pictures (123 pages, 146 links, 40 files on 3 Dec, all OK).
+
+## Jano's decisions, 3 Dec evening
+
+- Fonts: Google Sans only (the designers' word); PP Frama is off the list. No parking and no storage on the public site.
+- Mail: Resend, sender `info@ziegermill.sk`. He creates the account and sets `RESEND_API_KEY` on the Worker himself (never ask for the key in chat).
+- Search Console / Bing: at the production launch, not before.
+- Small print: `offer.priceNote` and `offer.visualNote` (content.ts); homepage 3D button goes to `/cennik/3d`; privacy page has "Návštevnosť webu".

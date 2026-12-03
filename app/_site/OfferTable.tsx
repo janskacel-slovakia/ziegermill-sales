@@ -204,6 +204,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
           </div>
         </div>
         {hasNote && <div className="py-10">{notes}</div>}
+        <p className="py-6 text-[14px] leading-[1.4] text-zm-dark/80">{o.priceNote} {o.visualNote}</p>
       </div>
 
       {/* Mobile: one card per unit */}
@@ -258,6 +259,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
             <img src="/site/arrow-down.svg" alt="" width={24} height={24} className="size-6" />
           </button>
         )}
+        <p className="mt-6 text-[13px] leading-[1.4] text-black/80">{o.priceNote} {o.visualNote}</p>
       </div>
     </div>
   );

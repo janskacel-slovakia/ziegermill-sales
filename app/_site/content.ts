@@ -42,6 +42,8 @@ export type Content = {
     standardTitle: string; standardText: string; standardCta: string;
     // the unit page's second section, by the unit's type (floors 2-3, 4-5, 6): {layout} {kind} {floor} {orientation} {balcony}
     intro: Record<'standard' | 'loft' | 'top', { title: string; text: string }>; introBalcony: string; illustrative: string;
+    // small print (Jano, 3 Dec 2026): under the price list; beside visualisations and the 3D
+    priceNote: string; visualNote: string;
   };
   footer: { privacy: string };
 };
@@ -259,6 +261,8 @@ const SK: Content = {
     },
     introBalcony: ', balkón {area}',
     illustrative: 'Ilustračná vizualizácia.',
+    priceNote: 'Ceny sú uvedené vrátane DPH. Cenník má informatívny charakter a nie je záväznou ponukou.',
+    visualNote: 'Vizualizácie a 3D prehliadky sú ilustračné. Zariadenie, materiály a výhľady sa môžu od skutočnosti líšiť.',
   },
   footer: { privacy: 'Ochrana osobných údajov' },
 };
@@ -473,6 +477,8 @@ const EN: Content = {
     },
     introBalcony: ', balcony {area}',
     illustrative: 'Illustrative visualisation.',
+    priceNote: 'Prices include VAT. The price list is for information only and is not a binding offer.',
+    visualNote: 'Visualisations and 3D walkthroughs are illustrative. Furnishings, materials and views may differ from reality.',
   },
   footer: { privacy: 'Privacy policy' },
 };
@@ -686,6 +692,8 @@ const DE: Content = {
     },
     introBalcony: ', Balkon {area}',
     illustrative: 'Beispielvisualisierung.',
+    priceNote: 'Die Preise verstehen sich inklusive MwSt. Die Preisliste dient nur der Information und ist kein verbindliches Angebot.',
+    visualNote: 'Visualisierungen und 3D-Rundgänge dienen der Veranschaulichung. Einrichtung, Materialien und Ausblicke können von der Wirklichkeit abweichen.',
   },
   footer: { privacy: 'Datenschutz' },
 };

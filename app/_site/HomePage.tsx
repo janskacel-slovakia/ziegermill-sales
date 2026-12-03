@@ -9,7 +9,7 @@ import Footer from './Footer';
 import Faq from './Faq';
 import Gallery from './Gallery';
 import LocationMap from './LocationMap';
-import { selectorUrl } from './offer';
+import { OFFER_3D_URL } from './OfferHead';
 
 
 // The hero shows the design's own picture (Jano, 3 Dec 2026): the building behind the brick halls. Other renders are
@@ -33,8 +33,8 @@ const year = 'font-bold leading-[1.1] text-white text-[44px] lg:text-[72px]';
 
 // Figma "v3" (desktop 1440) and "HP Mobile - 402w".
 export default function HomePage() {
-  const { lang, t, href } = useLang();
-  const selector = selectorUrl(lang);
+  const { t, href } = useLang();
+  const selector = href(OFFER_3D_URL); // the 3D inside the site, not the bare selector (Jano, 3 Dec 2026)
 
   return (
     <div id="top" className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased`}>
@@ -73,6 +73,7 @@ export default function HomePage() {
         {/* Gallery */}
         <section aria-label="Galéria" className="mx-auto mt-[52px] max-w-[1440px] lg:mt-[30px] lg:px-6">
           <Gallery images={GALLERY} alt={t.gallery.imageAlt} />
+          <p className="px-5 pt-3 text-[13px] leading-[1.4] opacity-80 lg:px-0">{t.offer.visualNote}</p>
         </section>
 
         {/* O projekte */}

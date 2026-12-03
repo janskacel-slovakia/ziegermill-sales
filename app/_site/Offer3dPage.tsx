@@ -32,6 +32,7 @@ export default function Offer3dPage() {
               className="block size-full border-0" />
           )}
         </div>
+        <p className="px-5 pt-3 text-[13px] leading-[1.4] opacity-80 lg:px-px">{t.offer.visualNote}</p>
       </main>
       <Footer pad="pt-[52px] lg:pt-[72px]" />
     </div>
