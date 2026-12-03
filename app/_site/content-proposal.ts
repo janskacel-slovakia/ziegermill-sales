@@ -7,11 +7,11 @@ const SK = content.SK;
 
 export const proposalSK: Content = {
   ...SK,
-  nav: { ...SK.nav, offer: 'Cenník' },
+  nav: { ...SK.nav, offer: 'Ponuka' }, // 'Ponuka' everywhere (Jano, 3 Dec): menu, the price list's heading, the hero button
   hero: {
     ...SK.hero,
     lead: 'Ateliéry a loftové byty v Petržalke, pár krokov od stanice s priamym vlakom do Viedne. Továrenská architektúra Heinricha Ziegera zo začiatku 20. storočia sa vracia v novej podobe.',
-    cta: 'Pozrieť cenník',
+    cta: 'Pozrieť ponuku',
     h1: 'Ziegermill – ateliéry a loftové byty v Petržalke, Bratislava',
   },
   about: {
@@ -93,8 +93,10 @@ export const proposalSK: Content = {
   },
   offer: {
     ...SK.offer,
-    title: 'Ateliéry a byty',
-    cols: { ...SK.offer.cols, area: 'Plocha interiéru' },
+    title: 'Ponuka',
+    cols: { ...SK.offer.cols, area: 'Interiér', exterior: 'Balkón' }, // two columns, no total (Jano, 3 Dec; there are no terraces)
+    facts: { ...SK.offer.facts, area: 'Interiér', exterior: 'Balkón' },
+    outside: 'balkón',
     walk: 'Prejsť sa v 3D',
     standardTitle: 'Priznaný betón, veľké okná a lofty s vysokými stropmi.',
   },
