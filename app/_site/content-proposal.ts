@@ -80,7 +80,6 @@ export const proposalSK: Content = {
       { title: 'Parkovanie a dom', items: [
         { q: 'Ako je riešené parkovanie?', a: 'Parkovacie miesta sú v **podzemnej garáži** a pri dome. Kupujú sa samostatne k jednotke; voľné miesta a ceny vám pošleme na požiadanie.' },
         { q: 'Dá sa v garáži nabíjať elektromobil?', a: 'Áno, s nabíjaním elektromobilov sa v podzemnej garáži počíta. Podrobnosti upresníme.' },
-        { q: 'Budú v dome pivnice?', a: 'Pivnice v dome nebudú.' },
         { q: 'Čo bude na prízemí?', a: 'Priestory pre obchody a služby, aby dom žil aj pre okolie. Konkrétne prevádzky predstavíme postupne.' },
       ] },
       { title: 'Obhliadka', items: [
