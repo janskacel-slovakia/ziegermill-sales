@@ -45,6 +45,8 @@ Functions and technique:
 | M23 | Homepage button "Vstúpte do 3D modelu" | still leaves the site instead of opening `/cennik/3d` (3.8) |
 | M24 | Contact e-mail on the privacy page | none yet (Jano, 3 Dec); the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
 | M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | the form collects the consent since 3 Dec (`leads.newsletter`), the privacy page promises the link; nothing sends yet |
+| M27 | Sales contact on the pages | for later (Jano, 3 Dec); the pages still show the placeholder "vzorovic@ziegermill.sk" |
+| M28 | English and German texts | to be translated from the final Slovak once the whole page is finished (Jano, 3 Dec) |
 | M26 | Contracts: free choice from the standard's variants within a deadline | missing in all three drafts of 16 Nov (only paid client changes with a fee per request); the FAQ will promise it |
 
 ## Re-run, 2 Dec evening (commit `f779ba8` on `test.ziegermill.sk` and `ziegermill.vercel.app`)
