@@ -284,4 +284,5 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   (`/api/admin/newsletter/image`, signed upload); the preview is the server's (`preview: true`), desktop / phone width; "Vzorová šablóna" is the
   starter. `{{unsubscribe}}` in the design becomes the recipient's link, else the small print is added before `</body>` (`designedHtml`).
   Migration `20261203210000_newsletter_html.sql`. Not yet seen signed in.
-- `/cennik/3d` scrolls its 3D box under the header on arrival (Jano, 3 Dec). The walks keep opening in the full window (his question; advice given).
+- `/cennik/3d` scrolls its 3D box under the header on arrival (Jano, 3 Dec). Unit walks open inside the same page's frame (Jano, 3 Dec evening, after seeing the selector's walk there): `walkUrl` gives
+  `/cennik/3d?walk=<name>` (name from `walkthrough_url`), `walkFrameUrl` the frame's address on 3d.ziegermill.sk; the walk's own back button leads to the selector in the frame.

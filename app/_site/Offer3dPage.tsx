@@ -6,7 +6,7 @@ import { useLang } from './lang';
 import Header from './Header';
 import Footer from './Footer';
 import OfferHead from './OfferHead';
-import { selectorUrl } from './offer';
+import { selectorUrl, walkFrameUrl } from './offer';
 
 const noop = () => () => {};
 
@@ -17,6 +17,8 @@ export default function Offer3dPage() {
   const { lang, t } = useLang();
   // ?unit=A04 from the table's "3D" buttons; null on the server and until the page is in the browser
   const unit = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('unit'), () => null);
+  // ?walk=a25 from a unit's "3D" / "Prejsť sa v 3D": the frame opens that unit's walkthrough instead of the selector
+  const walk = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('walk'), () => null);
   const ready = useSyncExternalStore(noop, () => true, () => false);
   // Arriving here ("3D zobrazenie", the homepage's button) scrolls the 3D box right under the header, so the whole view
   // is on screen without the visitor scrolling (Jano, 3 Dec 2026).
@@ -36,7 +38,7 @@ export default function Offer3dPage() {
         </div>
         <div ref={box} className="mt-8 h-[627px] bg-zm-neutral lg:ml-px lg:mt-[51px] lg:h-[1027px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[560px]">
           {ready && (
-            <iframe src={`${selectorUrl(lang, unit ?? undefined)}&embed=1`} title={t.offer.view3d} allow="fullscreen; accelerometer; gyroscope"
+            <iframe src={(walk && walkFrameUrl(walk, lang)) || `${selectorUrl(lang, unit ?? undefined)}&embed=1`} title={t.offer.view3d} allow="fullscreen; accelerometer; gyroscope" allowFullScreen
               className="block size-full border-0" />
           )}
         </div>

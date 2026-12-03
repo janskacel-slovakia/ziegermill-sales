@@ -17,10 +17,10 @@ Content and material:
 |---|---|---|---|
 | M1 | Technical standard document | does not exist; its button on the unit page is switched off | Jano |
 | M2 | FAQ answers | done 3 Dec: 14 questions in 5 groups, all answered | - |
-| M3 | 3D walks of the flats | done 3 Dec for the links: all 37 walks are on 3d.ziegermill.sk and every row has its "3D" button (`walkthrough_url` filled for all, Jano's yes); the walks' own quality is the Studio's | Studio |
+| M3 | 3D walks of the flats | done 3 Dec for the links (walks open inside the site's 3D page frame, Jano 3 Dec): all 37 walks are on 3d.ziegermill.sk and every row has its "3D" button (`walkthrough_url` filled for all, Jano's yes); the walks' own quality is the Studio's | Studio |
 | M4 | 3D selector | not finished; inside the site it still shows its own logo and "Späť na web", and does not open at a chosen unit (3.7) | Studio |
 | M5 | Floor plans | no unit has one; the unit page says "Pôdorys pripravujeme" | architect / Jano |
-| M6 | Texts of every section | the designers' proposal; each needs reassessing and fine-tuning (hero, about, location, history, gallery, model, offer, form, thank-you) | Jano |
+| M6 | Texts of every section | done 3 Dec: the review's proposal with Jano's own edits is the live Slovak text | - |
 | M7 | Direct-sale contact | a made-up person, phone and e-mail | Jano |
 | M8 | Privacy text | the designers' sample; company details are in, the contact e-mail and website address are still gaps (the lawyer's check was dropped by Jano, 3 Dec) | Jano |
 | M9 | Pictures | older renders as stand-ins; final ones not supplied; the share picture is a stand-in too | Jano |
