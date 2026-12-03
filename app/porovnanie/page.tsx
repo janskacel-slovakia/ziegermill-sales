@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { googleSans } from '../_site/font';
 import { PROPOSAL_FRAME } from '../_site/lang';
+import { content } from '../_site/content';
 import { flatten, proposalSK, withEdits } from '../_site/content-proposal';
 
 // Internal: the live texts (left) beside the proposed ones (right, docs/website-texts-review-2026-12-02.md).
@@ -12,6 +13,7 @@ import { flatten, proposalSK, withEdits } from '../_site/content-proposal';
 // Each section carries a number on both sides, for talking about it ("screen 4").
 // Editing (2 Dec, Jano): signed in to the admin, "Upraviť texty" makes every text of the right side clickable; the
 // edit is saved in the table text_proposals (/api/texts) and shown at once. Nothing reaches the live texts from here.
+// "Ponechať text z dizajnu" (3 Dec) saves the live text (the designers' wording) as the edit: his decision to keep it.
 const PAGES = [['/', 'Domov'], ['/cennik', 'Cenník'], ['/cennik/A25', 'Jednotka']] as const;
 const WIDTHS = { desktop: 1440, mobile: 402 } as const;
 const PARTS = 'main > *, footer';
@@ -44,6 +46,7 @@ export default function Compare() {
   const area = useRef<HTMLTextAreaElement>(null);
 
   const base = useMemo(() => flatten(proposalSK), []);
+  const now = useMemo(() => flatten(content.SK), []); // the live texts, as the designers wrote them (left side)
   // What is on the page -> its key. The same words in two places (menu and heading): the menu's keys start "nav.".
   const lookup = useMemo(() => {
     const map = new Map<string, string[]>();
@@ -241,11 +244,13 @@ export default function Compare() {
               rows={Math.min(8, Math.max(2, Math.ceil(open.text.length / 90)))} aria-label="Text"
               className="w-full bg-white p-3 text-[17px] leading-[1.35] text-black outline-none focus:outline-3 focus:outline-zm-orange" />
             {open.key in edits && <p className="text-[13px] leading-[1.3] opacity-80">Pôvodný návrh: {base[open.key]}</p>}
+            {now[open.key] !== base[open.key] && <p className="text-[13px] leading-[1.3] opacity-80">Text z dizajnu (teraz na stránke): {now[open.key]}</p>}
             <div className="flex flex-wrap items-center gap-2">
               <button type="submit" disabled={saving === 'busy' || !open.text.trim()} className="bg-zm-orange px-4 py-2 text-[14px] font-bold uppercase text-black disabled:opacity-50">Uložiť</button>
               <button type="button" onClick={() => setOpen(null)} className="px-3 py-2 text-[14px] font-bold uppercase hover:bg-black">Zrušiť</button>
               {canBold(open.key) && <button type="button" onClick={bold} title="Označte slová a stlačte" className="px-3 py-2 text-[14px] font-bold hover:bg-black">B tučné</button>}
               {open.key in edits && <button type="button" onClick={() => save(open.key, null)} className="px-3 py-2 text-[14px] font-bold uppercase hover:bg-black">Vrátiť pôvodný návrh</button>}
+              {now[open.key] !== base[open.key] && edits[open.key] !== now[open.key] && <button type="button" disabled={saving === 'busy'} onClick={() => save(open.key, now[open.key])} title="Použije text, ktorý je na stránke teraz" className="px-3 py-2 text-[14px] font-bold uppercase hover:bg-black">Ponechať text z dizajnu</button>}
               <span className="ml-auto text-[13px] opacity-80">{saving === 'error' ? 'Uloženie zlyhalo. Ste prihlásený?' : saving === 'busy' ? 'Ukladám…' : canBold(open.key) ? 'Tučné slová sú medzi **hviezdičkami**. Ctrl + Enter uloží.' : 'Ctrl + Enter uloží.'}</span>
             </div>
           </div>
