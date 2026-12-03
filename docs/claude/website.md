@@ -287,3 +287,12 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - `/cennik/3d` scrolls its 3D box under the header on arrival (Jano, 3 Dec). Unit walks open inside the same page's frame (Jano, 3 Dec evening, after seeing the selector's walk there): `walkUrl` gives
   the unit's own address `/cennik/<id>/3d` (pages `app/cennik/[id]/3d`, `app/[lang]/cennik/[id]/3d`; title "Ateliér 01 – 3D prehliadka", canonical =
   the unit's page so search ranks that one; not in the sitemap; `?walk=<name>` on `/cennik/3d` still works; name from `walkthrough_url`), `walkFrameUrl` the frame's address on 3d.ziegermill.sk; the walk's own back button leads to the selector in the frame.
+- 3 Dec 2026, the 3D page follows its frame (Jano via Master: "when selector opens the flat 3D walk ... same embedded window, but I want the URL
+  address to change to flat 3D walk address"). Website side done (`Frame` in `app/_site/Offer3dPage.tsx`, the contract is in its comment):
+  the embedded page (opened with `embed=1`) posts `{ source: 'zm-3d', type: 'view', view: 'walk', walk: 'a25' }` or `{ ..., view: 'selector' }`
+  to `window.parent` once loaded, and moves between selector and walk with `location.replace()`. The site then puts `/cennik/A25/3d` or `/cennik/3d`
+  into the history (pushState) and sets the tab's title; Back / Forward load the frame anew with that view; only the selector's origin counts
+  (`NEXT_PUBLIC_SELECTOR_URL`). `Offer3dView` / `UnitWalkView` pass `views` (walk folder -> unit id + title) from the units.
+  Tested 3 Dec with stand-in pages (a local server and a temporary `.env.development.local`, both removed): open, back button, Back, Forward,
+  direct address, EN. The selector / walker side is the "3D selector and Exterior" session's (walker: Common Studio); until it is on R2 the
+  frame behaves as before (walk opens in the frame, address stays).

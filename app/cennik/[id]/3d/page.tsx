@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // One unit's 3D walkthrough in Slovak ("/cennik/A25/3d"); English and German: app/[lang]/cennik/[id]/3d/page.tsx.
 export default async function Page({ params }: Props) {
-  return <UnitWalkView rawId={(await params).id} />;
+  return <UnitWalkView lang="SK" rawId={(await params).id} />;
 }

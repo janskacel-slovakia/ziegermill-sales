@@ -11,6 +11,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // "/en/cennik/A25/3d" and "/de/cennik/A25/3d"
 export default async function Page({ params }: Props) {
-  await langOf(params);
-  return <UnitWalkView rawId={(await params).id} />;
+  return <UnitWalkView lang={await langOf(params)} rawId={(await params).id} />;
 }

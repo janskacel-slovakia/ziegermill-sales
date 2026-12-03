@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import HomePage from '../_site/HomePage';
 import OfferPage from '../_site/OfferPage';
-import Offer3dPage from '../_site/Offer3dPage';
+import Offer3dPage, { type FrameViews } from '../_site/Offer3dPage';
 import UnitPage from '../_site/UnitPage';
 import { content, type Lang } from '../_site/content';
 import { area, layoutOf, orientationLong, price, unitName, walkName } from '../_site/offer-format';
@@ -59,8 +59,8 @@ export async function OfferView() {
 export const offer3dMeta = (lang: Lang): Metadata =>
   pageMeta({ title: META[lang].offer3dTitle, description: META[lang].offer3dDescription, path: '/cennik/3d', lang });
 
-export function Offer3dView() {
-  return <Offer3dPage />;
+export async function Offer3dView({ lang }: { lang: Lang }) {
+  return <Offer3dPage views={await frameViews(lang)} />;
 }
 
 // --- one unit (Figma "ponuka byvania - detail jednotky": app/_site/UnitPage.tsx) ---
@@ -127,18 +127,32 @@ const WALK: Record<Lang, { title: string; description: string }> = {
   DE: { title: '{name} – 3D-Rundgang', description: '3D-Rundgang: {name} im Ziegermill, Petržalka – {layout}, {area}, {floor}. Die Visualisierung dient der Veranschaulichung.' },
 };
 
+const walkFill = (lang: Lang, unit: NonNullable<Awaited<ReturnType<typeof loadUnit>>['unit']>) => (text: string) => {
+  const t = content[lang];
+  return text.replace('{name}', unitName(unit, lang, t)).replace('{layout}', layoutOf(unit, t))
+    .replace('{area}', area(unit.interior_area, lang)).replace('{floor}', FLOOR[lang](unit.floor_number));
+};
+
+// What the 3D page's frame can show, and the tab's title for each: the page follows the frame (Offer3dPage.tsx).
+async function frameViews(lang: Lang): Promise<FrameViews> {
+  const walks: FrameViews['walks'] = {};
+  for (const u of (await getPublicUnits()) ?? []) {
+    const name = walkName(u);
+    if (name) walks[name.toLowerCase()] = { id: u.id, title: `${walkFill(lang, u)(WALK[lang].title)} | ${SITE_NAME}` };
+  }
+  return { selector: `${META[lang].offer3dTitle} | ${SITE_NAME}`, walks };
+}
+
 export async function unitWalkMeta(lang: Lang, rawId: string): Promise<Metadata> {
   const { unit } = await loadUnit(rawId);
   if (!unit || !walkName(unit)) return { title: META[lang].notFound, robots: { index: false, follow: false } };
-  const t = content[lang];
-  const fill = (s: string) => s.replace('{name}', unitName(unit, lang, t)).replace('{layout}', layoutOf(unit, t))
-    .replace('{area}', area(unit.interior_area, lang)).replace('{floor}', FLOOR[lang](unit.floor_number));
+  const fill = walkFill(lang, unit);
   return pageMeta({ title: fill(WALK[lang].title), description: fill(WALK[lang].description), path: `/cennik/${unit.id}`, lang });
 }
 
-export async function UnitWalkView({ rawId }: { rawId: string }) {
+export async function UnitWalkView({ lang, rawId }: { lang: Lang; rawId: string }) {
   const { units, unit } = await loadUnit(rawId);
   const name = unit && walkName(unit);
   if (units && !name) notFound(); // no such unit, or it has no walkthrough
-  return <Offer3dPage walk={name || undefined} />;
+  return <Offer3dPage walk={name || undefined} views={await frameViews(lang)} />;
 }
