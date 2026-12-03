@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { googleSans } from './font';
 import { useLang } from './lang';
 import Header from './Header';
@@ -18,6 +18,14 @@ export default function Offer3dPage() {
   // ?unit=A04 from the table's "3D" buttons; null on the server and until the page is in the browser
   const unit = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get('unit'), () => null);
   const ready = useSyncExternalStore(noop, () => true, () => false);
+  // Arriving here ("3D zobrazenie", the homepage's button) scrolls the 3D box right under the header, so the whole view
+  // is on screen without the visitor scrolling (Jano, 3 Dec 2026).
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!box.current) return;
+    const head = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+    window.scrollTo({ top: box.current.getBoundingClientRect().top + window.scrollY - head, behavior: 'smooth' });
+  }, []);
 
   return (
     <div className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased`}>
@@ -26,7 +34,7 @@ export default function Offer3dPage() {
         <div className="px-5 lg:pl-1 lg:pr-0">
           <OfferHead view="3d" />
         </div>
-        <div className="mt-8 h-[627px] bg-zm-neutral lg:ml-px lg:mt-[51px] lg:h-[1027px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[560px]">
+        <div ref={box} className="mt-8 h-[627px] bg-zm-neutral lg:ml-px lg:mt-[51px] lg:h-[1027px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[560px]">
           {ready && (
             <iframe src={`${selectorUrl(lang, unit ?? undefined)}&embed=1`} title={t.offer.view3d} allow="fullscreen; accelerometer; gyroscope"
               className="block size-full border-0" />

@@ -112,14 +112,33 @@ const NEWS: Record<Lang, { why: string; off: string }> = {
   DE: { why: 'Sie erhalten diese E-Mail, weil Sie auf der Ziegermill-Website dem Empfang von Neuigkeiten zugestimmt haben.', off: 'Von den Neuigkeiten abmelden' },
 };
 
-export function newsletterMail(site: string, n: { subject: string; body: string }, l: { email: string; lang: Lang; unsub_token: string }): Mail {
+// A designed e-mail's HTML as it goes out. "{{unsubscribe}}" (or "{{odhlasenie}}") in the design becomes the recipient's
+// own unsubscribe address; a design without it gets the standard small print added at its end, so no newsletter can
+// leave without the link.
+const UNSUB = /\{\{\s*(?:unsubscribe|odhlasenie)\s*\}\}/gi;
+export function designedHtml(html: string, lang: Lang, off: string) {
+  const t = NEWS[lang];
+  if (html.search(UNSUB) >= 0) return html.replace(UNSUB, off);
+  const foot = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px 12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#544740">${esc(t.why)} <a href="${off}" style="color:#04318c">${esc(t.off)}</a><br>${esc(SENDER)}</td></tr></table>`;
+  const end = html.search(/<\/body\s*>/i);
+  return end >= 0 ? html.slice(0, end) + foot + html.slice(end) : html + foot;
+}
+
+// The words of a designed e-mail, for mail programs that show no HTML (and for the admin's history).
+export function htmlToText(html: string) {
+  return html.replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi, '\n')
+    .replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(UNSUB, '').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+export function newsletterMail(site: string, n: { subject: string; body: string; html?: string | null }, l: { email: string; lang: Lang; unsub_token: string }): Mail {
   const t = NEWS[l.lang];
   const off = unsubscribeUrl(site, l.lang, l.unsub_token);
   return {
     to: l.email,
     subject: n.subject,
     text: `${n.body.trim()}\n\n--\n${t.why}\n${t.off}: ${off}\n${SENDER}`,
-    html: frame(paragraphs(n.body), `${esc(t.why)} <a href="${off}" style="color:#04318c">${esc(t.off)}</a><br>${esc(SENDER)}`),
+    html: n.html ? designedHtml(n.html, l.lang, off) : frame(paragraphs(n.body), `${esc(t.why)} <a href="${off}" style="color:#04318c">${esc(t.off)}</a><br>${esc(SENDER)}`),
     // the mail programs' own "unsubscribe" button (one click, no page)
     headers: { 'List-Unsubscribe': `<${site}/api/newsletter/unsubscribe?t=${l.unsub_token}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
   };

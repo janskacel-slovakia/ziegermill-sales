@@ -276,3 +276,12 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   Nothing is sent until the Worker has `RESEND_API_KEY` or `SMTP_*` (and `MAIL_FROM`); development prints the e-mails to the server log.
   Checked locally: both form e-mails in the log, the unsubscribe page end to end; the "Novinky" tab not yet seen signed in.
 - 3 Dec 2026: Next 16.4.6, nodemailer 10, supabase-js 2.120 (`pnpm audit --prod` clean).
+- 3 Dec 2026 (later): mail is live - Resend, domain `ziegermill.sk` verified, Worker secret `RESEND_API_KEY` set by Jano, sender `info@ziegermill.sk`
+  (the code's default). Resend's "receiving" stays off (incoming mail goes through Cloudflare Email Routing). Test form on the test site: accepted,
+  no `form_errors`. Test contacts in `leads`: `test-claude@example.com`, `delivered@resend.dev` (Resend's test inbox).
+- Designed newsletters (Jano: "stylized emails with graphics and pictures designed probably by claude"): tab "Novinky" has "Text" and "Dizajn (HTML)".
+  A design is one HTML file pasted / uploaded (`newsletters.html`); pictures go to the public Storage bucket `newsletter`
+  (`/api/admin/newsletter/image`, signed upload); the preview is the server's (`preview: true`), desktop / phone width; "Vzorová šablóna" is the
+  starter. `{{unsubscribe}}` in the design becomes the recipient's link, else the small print is added before `</body>` (`designedHtml`).
+  Migration `20261203210000_newsletter_html.sql`. Not yet seen signed in.
+- `/cennik/3d` scrolls its 3D box under the header on arrival (Jano, 3 Dec). The walks keep opening in the full window (his question; advice given).

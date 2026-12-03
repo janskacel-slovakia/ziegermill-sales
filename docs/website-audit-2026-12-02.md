@@ -34,7 +34,7 @@ Functions and technique:
 | # | What | State today |
 |---|---|---|
 | M14 | Leads to Raynet, with the unit named | waits for the Raynet access; leads stay in the website's own list |
-| M15 | E-mails (confirmation to the visitor, alert to sales) | built 3 Dec (`app/lib/lead-mail.ts`, `/api/lead`): confirmation in the page's language, at most one a day per address; alert to `LEADS_NOTIFY_TO` or the active administrators. Nothing goes out until a mail service is set on the Worker. Jano, 3 Dec: Resend, sender `info@ziegermill.sk` (the code's default); he creates the account, verifies the domain and sets the Worker secret `RESEND_API_KEY` |
+| M15 | E-mails (confirmation to the visitor, alert to sales) | built 3 Dec (`app/lib/lead-mail.ts`, `/api/lead`): confirmation in the page's language, at most one a day per address; alert to `LEADS_NOTIFY_TO` or the active administrators. Live since 3 Dec: Resend, sender `info@ziegermill.sk`, Worker secret `RESEND_API_KEY` set by Jano; test form accepted |
 | M16 | Visitor statistics and the cookie notice that goes with them | chosen 3 Dec: Cloudflare Web Analytics (free, no cookies, no banner), on the production address only. Token set 3 Dec (`CF_ANALYTICS_TOKEN` in `app/lib/site.ts`, commit `1b59d8d`); starts counting once on `main`; the privacy page has its paragraph "Návštevnosť webu" (section 3, three languages) since 3 Dec |
 | M17 | Homepage picture weight | 7.8 MB, slow on phones (R1) |
 | M18 | Sold units' prices in the public data feed and database | to close before the first sale (R3) |
@@ -44,7 +44,7 @@ Functions and technique:
 | M22 | Search Console, Bing, Google Business Profile | not set up (2.13) |
 | M23 | Homepage button "Vstúpte do 3D modelu" | done 3 Dec: opens `/cennik/3d` (the 3D inside the site) |
 | M24 | Contact e-mail on the privacy page | none yet (Jano, 3 Dec); the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
-| M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | built 3 Dec: admin tab "Novinky" (administrator only; test copy to oneself, sending by language, history), every e-mail with its recipient's unsubscribe link (`/odhlasenie`, also `/en`, `/de`). Sends once the mail service of M15 is set; the tab itself not yet seen signed in |
+| M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | built 3 Dec: admin tab "Novinky" (administrator only; test copy to oneself, sending by language, history), every e-mail with its recipient's unsubscribe link (`/odhlasenie`, also `/en`, `/de`). Mail service is live (M15). Also a "Dizajn (HTML)" mode for designed e-mails with pictures and a preview. The tab itself not yet seen signed in |
 | M27 | Sales contact on the pages | for later (Jano, 3 Dec); the pages still show the placeholder "vzorovic@ziegermill.sk" |
 | M28 | English and German texts | translated on 3 Dec from the approved Slovak; still to be proofread by a native speaker |
 | M29 | A further unit status, e.g. "Pripravujeme" / sale not opened yet | idea (Jano, 3 Dec): best taken straight from the Studio, shown only on units not yet marked ready for sale there; today's statuses are Voľný / Rezervovaný / Predaný |
