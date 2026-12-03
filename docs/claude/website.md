@@ -85,7 +85,7 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
     - Stand-ins to replace: the floor plan (no unit has `floor_plan_pdf_url` or a plan picture - the panel says
       "Pôdorys pripravujeme", the download button shows only with a PDF); the technical standard document (`STANDARD_URL`
       in the page, the button is switched off); the render (`STANDARD_IMAGE`); the render (see above). The icons `arrow-left.svg`, `download.svg`, `send.svg` in `public/site/` are the designers' since 2 Dec (`design/figma/icons`).
-    - "Prejsť sa bytom" shows only for a unit with `walkthrough_url` (3 on 2 Dec: A25, A32, B01) and opens it on 3d.ziegermill.sk.
+    - "Prejsť sa bytom" shows only for a unit with `walkthrough_url` (all 37 since 3 Dec, Jano's yes; before only A25, A32, B01; a new unit's link is filled by hand or by `import_cennik.py`'s WALKS) and opens it on 3d.ziegermill.sk.
       A sold unit has no price and no "Mám záujem".
     - `/api/units` also returns `walkthrough_url` and `floor_plan_pdf_url`.
     - Leads (Jano, 2 Dec): no unit column in `leads` for now - Michal Tichý will use Raynet for leads; his API access is
@@ -266,3 +266,13 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   (`sent_count`, `last_sent_at`, `unit`, `lang`; the newsletter consent once given stays) instead of failing on the unique e-mail - that was
   Jano's "niečo sa pokazilo". Failures go to the table `form_errors` (`app/lib/form-errors.ts`; the browser reports its own to `/api/form-error`)
   and show in the admin under "Kontakty z webu". No personal data in that log.
+- 3 Dec 2026, e-mails and newsletter (Jano: "do confirmation and alert emails now. Also newsletter sending tool"): `app/lib/lead-mail.ts` holds the
+  texts (SK / EN / DE) and the brand frame. `/api/lead` sends, after its answer (`after()`), the confirmation to the visitor (at most one a day
+  per address: `leads.confirm_sent_at`) and the alert to sales (`LEADS_NOTIFY_TO`, comma list; else the active administrators - `email`, or the
+  login name when that is an e-mail). Newsletter: admin tab "Novinky" (`app/admin/_ui/Newsletter.tsx`, `/api/admin/newsletter` and `/<id>`,
+  administrator only): test copy to oneself, audience by `leads.lang`, ten e-mails per request, `newsletter_sends` keeps anyone from getting
+  it twice. Unsubscribe: `/odhlasenie?t=<leads.unsub_token>` (+ `/en`, `/de`; a button posts to `/api/newsletter/unsubscribe`, which also takes
+  the mail programs' one-click POST); sets `newsletter` false and `newsletter_off_at`. Migration `20261203190000_lead_mails_newsletter.sql`.
+  Nothing is sent until the Worker has `RESEND_API_KEY` or `SMTP_*` (and `MAIL_FROM`); development prints the e-mails to the server log.
+  Checked locally: both form e-mails in the log, the unsubscribe page end to end; the "Novinky" tab not yet seen signed in.
+- 3 Dec 2026: Next 16.4.6, nodemailer 10, supabase-js 2.120 (`pnpm audit --prod` clean).

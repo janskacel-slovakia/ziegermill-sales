@@ -16,13 +16,13 @@ Content and material:
 | # | What | State today | Who |
 |---|---|---|---|
 | M1 | Technical standard document | does not exist; its button on the unit page is switched off | Jano |
-| M2 | FAQ answers | 1 of 10 written; the rest say "Odpoveď pripravujeme." | Jano |
-| M3 | 3D walks of the flats | 3 of 37 published (Ateliér 25, Ateliér 32, Byt 01); the other rows have no "3D" button | Studio |
+| M2 | FAQ answers | done 3 Dec: 14 questions in 5 groups, all answered | - |
+| M3 | 3D walks of the flats | done 3 Dec for the links: all 37 walks are on 3d.ziegermill.sk and every row has its "3D" button (`walkthrough_url` filled for all, Jano's yes); the walks' own quality is the Studio's | Studio |
 | M4 | 3D selector | not finished; inside the site it still shows its own logo and "Späť na web", and does not open at a chosen unit (3.7) | Studio |
 | M5 | Floor plans | no unit has one; the unit page says "Pôdorys pripravujeme" | architect / Jano |
 | M6 | Texts of every section | the designers' proposal; each needs reassessing and fine-tuning (hero, about, location, history, gallery, model, offer, form, thank-you) | Jano |
 | M7 | Direct-sale contact | a made-up person, phone and e-mail | Jano |
-| M8 | Privacy text | the designers' sample; company details are in, the contact e-mail and website address are still gaps; wording to be written by a lawyer | lawyer |
+| M8 | Privacy text | the designers' sample; company details are in, the contact e-mail and website address are still gaps (the lawyer's check was dropped by Jano, 3 Dec) | Jano |
 | M9 | Pictures | older renders as stand-ins; final ones not supplied; the share picture is a stand-in too | Jano |
 | M10 | English and German | working translations, not proofread; they follow the Slovak texts, so after M6 | translator |
 | M11 | Price notes | "prices with VAT", "informative, not a binding offer", date of the list are not on the price table | Jano |
@@ -34,17 +34,17 @@ Functions and technique:
 | # | What | State today |
 |---|---|---|
 | M14 | Leads to Raynet, with the unit named | waits for the Raynet access; leads stay in the website's own list |
-| M15 | E-mails (confirmation to the visitor, alert to sales) | none sent |
-| M16 | Visitor statistics and the cookie notice that goes with them | chosen 3 Dec: Cloudflare Web Analytics (free, no cookies, no banner), on the production address only. Code is ready (`CF_ANALYTICS_TOKEN` in `app/lib/site.ts`); waits for the site token from the Cloudflare dashboard, and for a sentence in the privacy page |
+| M15 | E-mails (confirmation to the visitor, alert to sales) | built 3 Dec (`app/lib/lead-mail.ts`, `/api/lead`): confirmation in the page's language, at most one a day per address; alert to `LEADS_NOTIFY_TO` or the active administrators. Nothing goes out until a mail service is set on the Worker (`RESEND_API_KEY` or `SMTP_*`, `MAIL_FROM`) - waits for Jano |
+| M16 | Visitor statistics and the cookie notice that goes with them | chosen 3 Dec: Cloudflare Web Analytics (free, no cookies, no banner), on the production address only. Token set 3 Dec (`CF_ANALYTICS_TOKEN` in `app/lib/site.ts`, commit `1b59d8d`); starts counting once on `main`; still waits for a sentence in the privacy page |
 | M17 | Homepage picture weight | 7.8 MB, slow on phones (R1) |
 | M18 | Sold units' prices in the public data feed and database | to close before the first sale (R3) |
 | M19 | Own addresses for English and German | done 3 Dec: `/en/...` and `/de/...`, Slovak at the root; each language is rendered on the server with its own title, description, canonical address and hreflang links; sitemap lists all three. The privacy page is translated too (a translation of the draft that still waits for the lawyer). Left: `<html lang>` is set in the browser only |
-| M20 | Next.js security update | waits for Jano's word (4.2) |
+| M20 | Next.js security update | done 3 Dec: Next 16.4.6, nodemailer 10, supabase-js 2.120 and the flagged sub-packages; `pnpm audit --prod` reports nothing |
 | M21 | Move to Cloudflare only, real domain switched from "Už čoskoro" | Vercel set-up and spare domains still there (5.7) |
 | M22 | Search Console, Bing, Google Business Profile | not set up (2.13) |
 | M23 | Homepage button "Vstúpte do 3D modelu" | still leaves the site instead of opening `/cennik/3d` (3.8) |
 | M24 | Contact e-mail on the privacy page | none yet (Jano, 3 Dec); the page still shows "[kontaktný e-mail]" and "[webová adresa]" |
-| M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | the form collects the consent since 3 Dec (`leads.newsletter`), the privacy page promises the link; nothing sends yet |
+| M25 | Newsletter: a sending tool with an unsubscribe link in every e-mail | built 3 Dec: admin tab "Novinky" (administrator only; test copy to oneself, sending by language, history), every e-mail with its recipient's unsubscribe link (`/odhlasenie`, also `/en`, `/de`). Sends once the mail service of M15 is set; the tab itself not yet seen signed in |
 | M27 | Sales contact on the pages | for later (Jano, 3 Dec); the pages still show the placeholder "vzorovic@ziegermill.sk" |
 | M28 | English and German texts | translated on 3 Dec from the approved Slovak; still to be proofread by a native speaker |
 | M29 | A further unit status, e.g. "Pripravujeme" / sale not opened yet | idea (Jano, 3 Dec): best taken straight from the Studio, shown only on units not yet marked ready for sale there; today's statuses are Voľný / Rezervovaný / Predaný |

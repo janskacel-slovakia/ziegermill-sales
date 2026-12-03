@@ -12,5 +12,5 @@ export async function GET() {
   ]);
   if (leads.error) return NextResponse.json({ error: leads.error.message }, { status: 500 });
   const byLead = Object.fromEntries((linked.data || []).map(c => [c.lead_id, c.id]));
-  return NextResponse.json((leads.data || []).map(l => ({ ...l, customer_id: byLead[l.id] || null })));
+  return NextResponse.json((leads.data || []).map(l => ({ ...l, unsub_token: undefined, customer_id: byLead[l.id] || null }))); // the unsubscribe key stays on the server
 }

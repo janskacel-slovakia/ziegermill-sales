@@ -54,11 +54,13 @@ built are in `docs/claude/website.md`; the open list is in `docs/website-audit-2
 
 ## Open (see the audit for the full list)
 
-- Before launch: lawyer over the FAQ and the privacy page; sums and dates against the signed contracts; contracts lack the free choice
+- Before launch (the lawyer's check of the FAQ and privacy page was dropped by Jano, 3 Dec - don't list it): sums and dates against the signed contracts; contracts lack the free choice
   of standard variants (M26); sales contact is the placeholder "vzorovic@ziegermill.sk" (M27); privacy contact e-mail (M24);
-  newsletter sending tool with unsubscribe (M25); technical standard document; floor plans; native proofreading of EN / DE.
+  a mail service for the e-mails and the newsletter (M15, M25: both built 3 Dec, nothing sends until `RESEND_API_KEY` or `SMTP_*`
+  + `MAIL_FROM` are set on the Cloudflare Worker); technical standard document; floor plans; native proofreading of EN / DE.
 - Ideas noted: unit status "Pripravujeme" taken from the Studio (M29); a still from each unit's walk for its page (M30, Studio job).
-- Analytics: the token (above); the privacy page should then mention the cookieless statistics.
+- Analytics: token set 3 Dec (counts once on `main`); the privacy page should mention the cookieless statistics.
+- 3 Dec evening: all 37 units have `walkthrough_url`; Next 16.4.6 and the other packages updated (audit clean).
 - Not mine: sold prices in `/api/units` and the database (selector session must confirm before closing), Next.js upgrade only on his word.
 
 ## How I check things

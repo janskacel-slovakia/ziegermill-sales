@@ -10,8 +10,9 @@ import Templates from './_ui/Templates';
 import Users, { Account } from './_ui/Users';
 import Login from './_ui/Login';
 import Dashboard from './_ui/Dashboard';
+import Newsletter from './_ui/Newsletter';
 
-type Tab = 'dashboard' | 'deals' | 'units' | 'parking' | 'customers' | 'templates' | 'users' | 'account';
+type Tab = 'dashboard' | 'deals' | 'units' | 'parking' | 'customers' | 'newsletter' | 'templates' | 'users' | 'account';
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -47,7 +48,7 @@ export default function AdminPage() {
   const reservedLate = deals.filter(d => d.stage === 'reserved' && d.reserved_until && d.reserved_until < new Date().toISOString().slice(0, 10)).length;
   const tabs: [Tab, string][] = [
     ['dashboard', 'Prehľad'], ['deals', `Obchody${reservedLate ? ` ⚠${reservedLate}` : ''}`], ['units', 'Jednotky'], ['parking', 'Parkovanie'], ['customers', 'Klienti'],
-    ['templates', 'Šablóny zmlúv'], ...(isAdmin ? [['users', 'Používatelia'] as [Tab, string]] : []), ['account', 'Môj účet'],
+    ...(isAdmin ? [['newsletter', 'Novinky'] as [Tab, string]] : []), ['templates', 'Šablóny zmlúv'], ...(isAdmin ? [['users', 'Používatelia'] as [Tab, string]] : []), ['account', 'Môj účet'],
   ];
 
   return (
@@ -75,6 +76,7 @@ export default function AdminPage() {
         {tab === 'units' && <Units user={user} units={units} reload={reload} openDeal={showDeal} />}
         {tab === 'parking' && <Parking user={user} spaces={spaces} reload={reload} openDeal={showDeal} />}
         {tab === 'customers' && <Customers openDeal={showDeal} canDelete={isAdmin} />}
+        {tab === 'newsletter' && isAdmin && <Newsletter />}
         {tab === 'templates' && <Templates user={user} />}
         {tab === 'users' && isAdmin && <Users user={user} />}
         {tab === 'account' && <Account user={user} onChanged={relogin => { if (relogin) handleLogout(); else fetch('/api/admin/me').then(r => r.json()).then(d => setUser(d.user)); }} />}
