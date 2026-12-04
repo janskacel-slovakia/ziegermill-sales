@@ -21,11 +21,13 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from('units')
-    .select('id, name, unit_type, floor_number, rooms, interior_area, exterior_area, exterior_type, orientation, price, price_per_m2, status, walkthrough_url, floor_plan_pdf_url')
+    .select('id, name, unit_type, floor_number, rooms, interior_area, exterior_area, exterior_type, orientation, price, price_per_m2, status, walkthrough_url, floor_plan_pdf_url, detail_enabled')
     .in('status', ['available', 'reserved', 'sold'])
     .order('floor_number', { ascending: false })
     .order('id');
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500, headers: CORS });
-  return NextResponse.json(data, { headers: CORS });
+  // A unit not switched on yet (units.detail_enabled, Jano 4 Dec 2026) has no detail page and no walkthrough: its links stay here.
+  const rows = (data ?? []).map((u) => (u.detail_enabled ? u : { ...u, walkthrough_url: null, floor_plan_pdf_url: null }));
+  return NextResponse.json(rows, { headers: CORS });
 }

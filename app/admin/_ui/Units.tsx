@@ -20,11 +20,16 @@ export default function Units({ user, units, reload, openDeal }: { user: User; u
     setErr('');
     try { await api(`/api/admin/units/${u.id}/design`, 'PATCH', { status }); reload(); } catch (e: any) { setErr(e.message); }
   };
+  // the unit's detail page and 3D walkthrough on the website (Jano, 4 Dec 2026): one tick per unit, straight in the list
+  const setDetail = async (u: Unit, on: boolean) => {
+    setErr('');
+    try { await api(`/api/admin/units/${u.id}`, 'PATCH', { detail_enabled: on }); reload(); } catch (e: any) { setErr(e.message); }
+  };
   const count = (s: string) => units.filter(u => u.status === s && u.is_public).length;
 
   return (
     <>
-      <Card title={<>Jednotky <span className="text-zm-muted font-normal">({units.filter(u => u.is_public).length} na webe)</span></>}
+      <Card title={<>Jednotky <span className="text-zm-muted font-normal">({units.filter(u => u.is_public).length} na webe, {units.filter(u => u.detail_enabled).length} s detailom)</span></>}
         actions={<>
           {['', 'available', 'reserved', 'sold'].map(s => (
             <button key={s} onClick={() => setFilter(s)} className={filter === s ? btnPrimary : btnGrey}>
@@ -41,7 +46,7 @@ export default function Units({ user, units, reload, openDeal }: { user: User; u
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead><tr className="bg-zm-paper border-b border-zm-neutral">
-              {['', 'Názov', 'NP', 'Typ', 'Izby', 'Interiér', 'Galéria', 'Ext.', 'Spolu', 'Cena', '€/m²', 'Stav', 'Projekt', ...(isAdmin ? ['Architekt'] : []), 'Obchod'].map(h => <Th key={h}>{h}</Th>)}
+              {['', 'Názov', 'NP', 'Typ', 'Izby', 'Interiér', 'Galéria', 'Ext.', 'Spolu', 'Cena', '€/m²', 'Stav', 'Detail', 'Projekt', ...(isAdmin ? ['Architekt'] : []), 'Obchod'].map(h => <Th key={h}>{h}</Th>)}
             </tr></thead>
             <tbody>
               {shown.map(u => (
@@ -58,6 +63,9 @@ export default function Units({ user, units, reload, openDeal }: { user: User; u
                   <td className="py-2 px-3 font-bold whitespace-nowrap">{eur(u.price)}</td>
                   <td className="py-2 px-3 text-zm-muted text-xs whitespace-nowrap">{eur(u.price_per_m2)}</td>
                   <td className="py-2 px-3"><StatusBadge status={u.status} /></td>
+                  <td className="py-2 px-3" onClick={e => isAdmin && e.stopPropagation()} title="Detail a 3D prehliadka na webe">
+                    <input type="checkbox" checked={!!u.detail_enabled} disabled={!isAdmin} onChange={e => setDetail(u, e.target.checked)} />
+                  </td>
                   <td className="py-2 px-3" onClick={e => isAdmin && e.stopPropagation()} title={u.design?.note || DESIGN_LABELS[u.design?.status || 'unchecked'].hint}>
                     {isAdmin ? <DesignSelect value={u.design?.status || 'unchecked'} onChange={s => setDesign(u, s)} /> : <DesignBadge status={u.design?.status || 'unchecked'} />}
                   </td>
@@ -93,7 +101,7 @@ function UnitEditor({ unit, isAdmin, onClose, onSaved, openDeal }: { unit: Unit;
   const save = async () => {
     setSaving(true); setErr('');
     const fields = isAdmin ? ['name', 'rooms', 'rooms_count', 'layout', 'view_type', 'orientation', 'interior_area', 'gallery_area', 'exterior_area',
-      'exterior_type', 'total_area', 'area_with_podium', 'price', 'status', 'is_public', 'description', 'walkthrough_url', 'sort_order'] : ['status'];
+      'exterior_type', 'total_area', 'area_with_podium', 'price', 'status', 'is_public', 'detail_enabled', 'description', 'walkthrough_url', 'sort_order'] : ['status'];
     const changes: Record<string, any> = {};
     for (const f of fields) {
       let v = d[f];
@@ -143,6 +151,11 @@ function UnitEditor({ unit, isAdmin, onClose, onSaved, openDeal }: { unit: Unit;
         {isAdmin && (
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
             <input type="checkbox" checked={!!d.is_public} onChange={e => set('is_public', e.target.checked)} /> Zobraziť na webe
+          </label>
+        )}
+        {isAdmin && (
+          <label className="flex items-center gap-2 text-sm sm:col-span-2" title="Vypnuté: jednotka je v cenníku s cenou a nápisom Pripravujeme, bez detailu a 3D prehliadky.">
+            <input type="checkbox" checked={!!d.detail_enabled} onChange={e => set('detail_enabled', e.target.checked)} /> Detail a 3D prehliadka na webe (hotová jednotka)
           </label>
         )}
       </div>

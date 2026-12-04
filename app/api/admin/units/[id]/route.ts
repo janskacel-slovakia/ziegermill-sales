@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin, requireUser, allowFields, logActivity, diff } from '@/app/lib/admin-auth';
 
 const ADMIN_FIELDS = ['name', 'rooms', 'rooms_count', 'layout', 'view_type', 'orientation', 'interior_area', 'exterior_area',
-  'exterior_type', 'gallery_area', 'total_area', 'area_with_podium', 'price', 'status', 'is_public', 'description',
+  'exterior_type', 'gallery_area', 'total_area', 'area_with_podium', 'price', 'status', 'is_public', 'detail_enabled', 'description',
   'floor_plan_pdf_url', 'walkthrough_url', 'sort_order', 'price_list'];
 const AGENT_FIELDS = ['status'];
 

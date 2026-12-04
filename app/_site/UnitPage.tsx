@@ -7,7 +7,7 @@ import { useLang } from './lang';
 import Header, { OFFER_URL } from './Header';
 import Footer from './Footer';
 import { badge } from './OfferTable';
-import { area, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
+import { area, hasDetail, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
 
 // The second section is the unit's own (Jano, 3 Dec 2026): a text put together from its data by its type, and its own
 // picture. UNIT_IMAGE gets one still from each unit's 3D walk as they are made (file in public/units/); until then the
@@ -28,7 +28,8 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
   const { units, state } = useUnits(initial);
   const [copied, setCopied] = useState(false);
   const o = t.offer;
-  const unit = units.find((u) => u.id === id);
+  const listed = units.find((u) => u.id === id);
+  const unit = listed && hasDetail(listed) ? listed : undefined; // not switched on yet: no card, one sentence (Jano, 4 Dec 2026)
   // The whole card (floor plan + the unit's data and buttons) is on screen at once (Jano, 4 Dec 2026: "shouldn't the whole
   // section be visible from the page load? I need to scroll down to see whole floor plan"): on desktop the card is never
   // taller than the window under the header, and on arrival the page scrolls it right under the header when it doesn't
@@ -42,7 +43,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
     const head = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
     window.scrollTo({ top: r.top + window.scrollY - head, behavior: 'smooth' });
   }, [found]);
-  const name = unit ? unitName(unit, lang, t) : state === 'ready' ? o.detail : ' ';
+  const name = listed ? unitName(listed, lang, t) : state === 'ready' ? o.detail : ' ';
 
   const share = async () => {
     const data = { title: `${name} | Ziegermill`, url: window.location.href };
@@ -167,14 +168,14 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
               </div>
             ) : (
               <div className="mt-5 bg-white p-6 text-[18px] text-zm-dark lg:mt-8 lg:p-12" aria-busy={state === 'loading'}>
-                {state === 'loading' ? o.loading : state === 'error' ? o.error : o.notFound}
+                {state === 'loading' ? o.loading : state === 'error' ? o.error : listed ? o.detailSoon : o.notFound}
               </div>
             )}
           </div>
         </div>
 
         {/* Technical standard */}
-        <section className="bg-zm-dark text-zm-neutral">
+        {(unit || !listed) && <section className="bg-zm-dark text-zm-neutral">
           <div className="relative mx-auto max-w-[1440px] px-5 pt-[76px] lg:min-h-[916px] lg:px-6 lg:pt-[104px]">
             <div className="lg:w-[566px]">
               <h2 className="text-[32px] font-bold uppercase leading-none tracking-[-0.96px] lg:text-[52px] lg:tracking-[-1.56px]">{intro?.title ?? o.standardTitle}</h2>
@@ -189,7 +190,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
             <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
             {unit && !ownImage && <p className="py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
           </div>
-        </section>
+        </section>}
       </main>
       <Footer unit={unit ? { name, floor: unit.floor_number } : undefined} />
     </div>

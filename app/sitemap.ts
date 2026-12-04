@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/', changeFrequency: 'weekly', priority: 1 },
     { path: '/cennik', changeFrequency: 'daily', priority: 0.9 },
     { path: '/cennik/3d', changeFrequency: 'monthly', priority: 0.7 },
-    ...units.map((u) => ({ path: `/cennik/${u.id}`, changeFrequency: 'daily' as const, priority: 0.8 })),
+    ...units.filter((u) => u.detail_enabled).map((u) => ({ path: `/cennik/${u.id}`, changeFrequency: 'daily' as const, priority: 0.8 })),
     { path: '/ochrana-osobnych-udajov', changeFrequency: 'yearly', priority: 0.2 },
   ];
   const abs = (lang: (typeof LANGS)[number], path: string) => `${SITE_URL}${pathFor(lang, path)}`;

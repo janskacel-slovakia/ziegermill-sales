@@ -81,6 +81,8 @@ const WORDS: Record<Lang, { inSite: string; facing: string; price: string; vat: 
 export async function unitMeta(lang: Lang, rawId: string): Promise<Metadata> {
   const { unit } = await loadUnit(rawId);
   if (!unit) return { title: META[lang].notFound, robots: { index: false, follow: false } };
+  // not switched on yet (units.detail_enabled): the page says "pripravujeme" and stays out of search
+  if (!unit.detail_enabled) return { title: unitName(unit, lang, content[lang]), robots: { index: false, follow: false } };
   const t = content[lang], w = WORDS[lang];
   const name = unitName(unit, lang, t);
   const sold = unit.status === 'sold';
@@ -95,7 +97,7 @@ export async function UnitView({ lang, rawId }: { lang: Lang; rawId: string }) {
   const { id, units, unit } = await loadUnit(rawId);
   if (units && !unit) notFound(); // the list was read and has no such unit
   const url = unit ? abs(lang, `/cennik/${unit.id}`) : '';
-  const data = unit && {
+  const data = unit && unit.detail_enabled && {
     '@context': 'https://schema.org',
     '@type': 'Apartment',
     name: `${unitName(unit, lang, content[lang])} – ${SITE_NAME}`,

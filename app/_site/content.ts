@@ -44,6 +44,8 @@ export type Content = {
     intro: Record<'standard' | 'loft' | 'top', { title: string; text: string }>; introBalcony: string; illustrative: string;
     // small print (Jano, 3 Dec 2026): under the price list; beside visualisations and the 3D
     priceNote: string; visualNote: string;
+    // a unit whose detail page is not switched on yet (Jano, 4 Dec 2026): the price list's label, the page's sentence
+    preparing: string; detailSoon: string;
   };
   footer: { privacy: string };
 };
@@ -263,6 +265,8 @@ const SK: Content = {
     illustrative: 'Ilustračná vizualizácia.',
     priceNote: 'Ceny sú uvedené vrátane DPH. Cenník má informatívny charakter a nie je záväznou ponukou.',
     visualNote: 'Vizualizácie a 3D prehliadky sú ilustračné. Zariadenie, materiály a výhľady sa môžu od skutočnosti líšiť.',
+    preparing: 'Pripravujeme',
+    detailSoon: 'Podrobnosti a 3D prehliadku tohto priestoru pripravujeme. Cenu a výmery nájdete v ponuke.',
   },
   footer: { privacy: 'Ochrana osobných údajov' },
 };
@@ -479,6 +483,8 @@ const EN: Content = {
     illustrative: 'Illustrative visualisation.',
     priceNote: 'Prices include VAT. The price list is for information only and is not a binding offer.',
     visualNote: 'Visualisations and 3D walkthroughs are illustrative. Furnishings, materials and views may differ from reality.',
+    preparing: 'Coming soon',
+    detailSoon: 'The details and the 3D walkthrough of this unit are being prepared. You will find its price and areas in the price list.',
   },
   footer: { privacy: 'Privacy policy' },
 };
@@ -694,6 +700,8 @@ const DE: Content = {
     illustrative: 'Beispielvisualisierung.',
     priceNote: 'Die Preise verstehen sich inklusive MwSt. Die Preisliste dient nur der Information und ist kein verbindliches Angebot.',
     visualNote: 'Visualisierungen und 3D-Rundgänge dienen der Veranschaulichung. Einrichtung, Materialien und Ausblicke können von der Wirklichkeit abweichen.',
+    preparing: 'In Vorbereitung',
+    detailSoon: 'Die Details und der 3D-Rundgang dieser Einheit sind in Vorbereitung. Preis und Flächen finden Sie in der Preisliste.',
   },
   footer: { privacy: 'Datenschutz' },
 };

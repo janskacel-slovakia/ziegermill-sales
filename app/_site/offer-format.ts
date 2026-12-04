@@ -15,7 +15,12 @@ export type Unit = {
   interior_area: number | null; exterior_area: number | null; exterior_type: string | null; orientation: string | null;
   price: number | null; price_per_m2: number | null; status: UnitStatus;
   walkthrough_url?: string | null; floor_plan_pdf_url?: string | null;
+  // The unit's detail page and 3D walkthrough are shown (Jano, 4 Dec 2026: only for the flats switched on - admin,
+  // Jednotky; later the Studio's Publish). Off: the unit stays in the price list with "Pripravujeme".
+  detail_enabled?: boolean;
 };
+
+export const hasDetail = (u: Unit) => u.detail_enabled === true;
 
 const LOCALE: Record<Lang, string> = { SK: 'sk-SK', EN: 'en-GB', DE: 'de-DE' };
 

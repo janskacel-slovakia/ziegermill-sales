@@ -3,7 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { useLang } from './lang';
-import { area, detailUrl, orientation, price, roomsOf, unitName, walkUrl, useUnits, SHOW_SOLD_PRICE, type Unit, type UnitStatus } from './offer';
+import { area, detailUrl, hasDetail, orientation, price, roomsOf, unitName, walkUrl, useUnits, SHOW_SOLD_PRICE, type Unit, type UnitStatus } from './offer';
 
 type SortKey = 'name' | 'floor' | 'area' | 'exterior' | 'rooms' | 'orientation' | 'price';
 type Sort = { key: SortKey; dir: 1 | -1 };
@@ -35,6 +35,8 @@ const grid =
 const focus = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black';
 const select = `h-[42px] w-full cursor-pointer appearance-none rounded-none bg-white pl-3 pr-10 text-[14px] font-bold leading-[1.1] tracking-[-0.28px] text-black lg:text-[16px] lg:tracking-[-0.32px] ${focus}`;
 const btn3d = 'flex h-[44px] min-w-[62px] items-center justify-center border-3 border-zm-dark px-4 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-dark hover:text-white';
+// a unit whose detail page is not switched on yet: this label stands where its buttons would be (Jano, 4 Dec 2026)
+const preparing = 'flex h-[44px] items-center whitespace-nowrap text-[14px] leading-none text-zm-dark/70';
 const MOBILE_FIRST = 15; // the mobile design lists 15 cards, then "Načítať ďalších N"
 
 function Toggle({ value, on, onClick, label }: { value: number; on: boolean; onClick: () => void; label: string }) {
@@ -189,14 +191,14 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                     <span className={`border ${badgeBox} ${badge[u.status] ?? badge.sold}`}>{o.status[u.status] ?? u.status}</span>
                   </div>
                   <div role="cell" className="flex justify-end gap-2">
-                    {!sold && (
+                    {!sold && (hasDetail(u) ? (
                       <>
                         {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
                         <a href={href(detailUrl(u.id))} aria-label={`${o.detail}: ${name}`} className="flex size-[44px] items-center justify-center bg-zm-dark transition-colors hover:bg-black">
                           <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
                         </a>
                       </>
-                    )}
+                    ) : <span className={preparing}>{o.preparing}</span>)}
                   </div>
                 </div>
               );
@@ -237,14 +239,16 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                 ) : (
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
-                    <div className="flex gap-2">
-                      {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
-                      <a href={href(detailUrl(u.id))} aria-label={`${o.detail}: ${name}`}
-                        className="flex h-[44px] items-center gap-[13px] bg-zm-dark px-[17px] text-[16px] font-bold uppercase leading-none text-white">
-                        {o.detailShort}
-                        <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
-                      </a>
-                    </div>
+                    {hasDetail(u) ? (
+                      <div className="flex gap-2">
+                        {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
+                        <a href={href(detailUrl(u.id))} aria-label={`${o.detail}: ${name}`}
+                          className="flex h-[44px] items-center gap-[13px] bg-zm-dark px-[17px] text-[16px] font-bold uppercase leading-none text-white">
+                          {o.detailShort}
+                          <img src="/site/arrow-right.svg" alt="" width={24} height={24} className="size-6" />
+                        </a>
+                      </div>
+                    ) : <span className={preparing}>{o.preparing}</span>}
                   </div>
                 )}
               </li>

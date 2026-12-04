@@ -11,7 +11,7 @@ export type Unit = {
   id: string; name: string; unit_type: string; layout: string | null; floor_number: number; rooms: string; rooms_count: number | null;
   view_type: string | null; interior_area: number; gallery_area: number | null; exterior_area: number; exterior_type: string | null;
   total_area: number | null; area_with_podium: number | null; orientation: string; price: number; price_per_m2: number;
-  status: string; is_public: boolean; description: string | null; walkthrough_url: string | null; sort_order: number | null;
+  status: string; is_public: boolean; detail_enabled: boolean; description: string | null; walkthrough_url: string | null; sort_order: number | null;
   price_list: string | null; updated_at: string; deals: DealRef[];
   design: { status: DesignStatus; note: string | null; updated_by?: string | null; updated_at?: string };
   review: { n: number; title: string; status: 'open' | 'answered' | 'agreed' | 'done'; important: boolean }[];
@@ -75,7 +75,7 @@ export const SOURCE_LABELS: Record<string, string> = {
 };
 export const FIELD_LABELS: Record<string, string> = {
   price: 'cena', status: 'stav', stage: 'fáza', interior_area: 'interiér', exterior_area: 'exteriér', total_area: 'spolu',
-  gallery_area: 'galéria', is_public: 'na webe', notes: 'poznámka', reserved_until: 'rezervácia do', reserved_at: 'rezervované',
+  gallery_area: 'galéria', is_public: 'na webe', detail_enabled: 'detail a 3D na webe', notes: 'poznámka', reserved_until: 'rezervácia do', reserved_at: 'rezervované',
   parking: 'parkovanie', customers: 'klienti', name: 'názov', label: 'názov', email: 'email', phone: 'telefón', role: 'rola',
   is_current: 'platná', reservation_fee: 'rezervačný poplatok', list_price: 'cenníková cena', closed_at: 'uzavreté',
   future_contract_at: 'ZOBZ dňa', purchase_contract_at: 'KZ dňa', walkthrough_url: '3D prehliadka', description: 'popis',
