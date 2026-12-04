@@ -15,9 +15,9 @@ export async function getPublicUnits(): Promise<Unit[] | undefined> {
     if (error) throw error;
     // A sold unit's price is not shown (Jano, 2 Dec), so it does not leave the server with the page either.
     // A unit not switched on yet (units.detail_enabled, Jano 4 Dec 2026): no walkthrough and no floor plan leave the server,
-    // nor the data that may still change (areas, rooms, price per m²).
+    // nor the data that may still change (areas, rooms, the price; Jano 4 Dec: "Hide it too").
     return (data as Unit[])
-      .map((u) => (u.detail_enabled ? u : { ...u, walkthrough_url: null, floor_plan_pdf_url: null, interior_area: null, exterior_area: null, exterior_type: null, rooms: null, price_per_m2: null }))
+      .map((u) => (u.detail_enabled ? u : { ...u, walkthrough_url: null, floor_plan_pdf_url: null, interior_area: null, exterior_area: null, exterior_type: null, rooms: null, price: null, price_per_m2: null }))
       .map((u) => (u.status === 'sold' && !SHOW_SOLD_PRICE ? { ...u, price: null, price_per_m2: null } : u)) as Unit[];
   } catch (e) {
     console.error('units', e);

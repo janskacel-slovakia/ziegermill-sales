@@ -182,12 +182,12 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                 <div key={u.id} role="row" className={`${grid} h-[64px] border-b border-zm-dark/10 text-[16px] text-zm-dark`}>
                   <div role="cell" className="truncate font-bold uppercase">{name}</div>
                   <div role="cell">{u.floor_number}</div>
-                  {/* a unit still being finished shows nothing that may change: no areas, no rooms (Jano, 4 Dec 2026) */}
+                  {/* a unit still being finished shows nothing that may change: no areas, no rooms, no price (Jano, 4 Dec 2026) */}
                   <div role="cell">{hasDetail(u) ? area(u.interior_area, lang) : ''}</div>
                   <div role="cell">{hasDetail(u) ? area(u.exterior_area, lang) : ''}</div>
                   <div role="cell">{hasDetail(u) ? roomsOf(u) ?? '-' : ''}</div>
                   <div role="cell">{orientation(u, t)}</div>
-                  <div role="cell" className="whitespace-nowrap font-bold">{sold ? soldPrice(u) ?? '-' : price(u.price, lang)}</div>
+                  <div role="cell" className="whitespace-nowrap font-bold">{!hasDetail(u) ? '' : sold ? soldPrice(u) ?? '-' : price(u.price, lang)}</div>
                   <div role="cell" className="flex justify-end xl:pr-3">
                     <span className={`border ${badgeBox} ${badge[u.status] ?? badge.sold}`}>{o.status[u.status] ?? u.status}</span>
                   </div>
@@ -239,7 +239,7 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                   SHOW_SOLD_PRICE && <p className="mt-4 text-[16px] font-bold leading-[1.25] text-black">{soldPrice(u)}</p>
                 ) : (
                   <div className="mt-4 flex items-center justify-between gap-3">
-                    <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{price(u.price, lang)}</p>
+                    <p className="whitespace-nowrap text-[16px] font-bold leading-none text-black">{hasDetail(u) ? price(u.price, lang) : ''}</p>
                     {hasDetail(u) ? (
                       <div className="flex gap-2">
                         {walk && <a href={walk} aria-label={`3D – ${o.walk}: ${name}`} className={btn3d}>3D</a>}
