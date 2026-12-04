@@ -1,7 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { googleSans } from './font';
 import { useLang } from './lang';
 import Header, { OFFER_URL } from './Header';
@@ -29,6 +29,19 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
   const [copied, setCopied] = useState(false);
   const o = t.offer;
   const unit = units.find((u) => u.id === id);
+  // The whole card (floor plan + the unit's data and buttons) is on screen at once (Jano, 4 Dec 2026: "shouldn't the whole
+  // section be visible from the page load? I need to scroll down to see whole floor plan"): on desktop the card is never
+  // taller than the window under the header, and on arrival the page scrolls it right under the header when it doesn't
+  // fit below the heading - as the 3D page does with its box. The unit's name stays on the card.
+  const card = useRef<HTMLDivElement>(null);
+  const found = !!unit;
+  useEffect(() => {
+    if (!found || !card.current || !window.matchMedia('(min-width: 1024px)').matches) return;
+    const r = card.current.getBoundingClientRect();
+    if (r.bottom <= window.innerHeight) return;
+    const head = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+    window.scrollTo({ top: r.top + window.scrollY - head, behavior: 'smooth' });
+  }, [found]);
   const name = unit ? unitName(unit, lang, t) : state === 'ready' ? o.detail : ' ';
 
   const share = async () => {
@@ -98,7 +111,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
             </div>
 
             {unit ? (
-              <div className="mt-5 lg:mt-8 lg:flex lg:h-[702px]">
+              <div ref={card} className="mt-5 lg:mt-8 lg:flex lg:h-[702px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[580px]">
                 {/* Floor plan */}
                 <div className="relative h-[292px] bg-white lg:h-auto lg:w-[50.86%]">
                   <p className="absolute inset-x-5 top-[40%] text-center text-[16px] text-zm-dark/70 lg:top-[45%] lg:text-[20px]">{o.soon}</p>
@@ -133,7 +146,7 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
                         </div>
                       )}
                     </div>
-                    <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 lg:mt-[52px] lg:flex lg:flex-col lg:gap-3">
+                    <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 lg:mt-8 lg:flex lg:flex-col lg:gap-3">
                       {facts.map((f) => (
                         <div key={f.k} className={`flex flex-col gap-[6px] lg:flex-row lg:gap-2 ${f.order}`}>
                           <dt className={`${small} lg:w-[132px] lg:shrink-0`}>{f.k}</dt>
@@ -144,10 +157,10 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
                   </div>
                   <div className="absolute right-8 top-8 hidden lg:block">{status}</div>
                   {(!sold || walk) && (
-                    <div className="mt-6 flex flex-col gap-2">
-                      {!sold && <a href="#kontakt" className={`${action} bg-zm-blue text-white hover:bg-[#28809f]`}>{o.interested}</a>}
-                      {walk && <a href={walk} className={`${action} bg-zm-orange text-black hover:bg-[#f09a20]`}>{o.walk}</a>}
-                      <p className="pt-2 text-[13px] leading-[1.4] opacity-70">{!sold && `${o.priceNote} `}{walk && o.visualNote}</p>
+                    <div className="mt-6 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:gap-3">
+                      {!sold && <a href="#kontakt" className={`${action} bg-zm-blue text-white hover:bg-[#28809f] lg:flex-1 lg:px-3 lg:text-center`}>{o.interested}</a>}
+                      {walk && <a href={walk} className={`${action} bg-zm-orange text-black hover:bg-[#f09a20] lg:flex-1 lg:px-3 lg:text-center`}>{o.walk}</a>}
+                      <p className="pt-2 text-[13px] leading-[1.4] opacity-70 lg:w-full lg:pt-0">{!sold && `${o.priceNote} `}{walk && o.visualNote}</p>
                     </div>
                   )}
                 </div>
