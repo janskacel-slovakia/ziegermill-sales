@@ -182,9 +182,10 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
                 <div key={u.id} role="row" className={`${grid} h-[64px] border-b border-zm-dark/10 text-[16px] text-zm-dark`}>
                   <div role="cell" className="truncate font-bold uppercase">{name}</div>
                   <div role="cell">{u.floor_number}</div>
-                  <div role="cell">{area(u.interior_area, lang)}</div>
-                  <div role="cell">{area(u.exterior_area, lang)}</div>
-                  <div role="cell">{roomsOf(u) ?? '-'}</div>
+                  {/* a unit still being finished shows nothing that may change: no areas, no rooms (Jano, 4 Dec 2026) */}
+                  <div role="cell">{hasDetail(u) ? area(u.interior_area, lang) : ''}</div>
+                  <div role="cell">{hasDetail(u) ? area(u.exterior_area, lang) : ''}</div>
+                  <div role="cell">{hasDetail(u) ? roomsOf(u) ?? '-' : ''}</div>
                   <div role="cell">{orientation(u, t)}</div>
                   <div role="cell" className="whitespace-nowrap font-bold">{sold ? soldPrice(u) ?? '-' : price(u.price, lang)}</div>
                   <div role="cell" className="flex justify-end xl:pr-3">
@@ -216,10 +217,10 @@ export default function OfferTable({ initial }: { initial?: Unit[] }) {
             const sold = u.status === 'sold';
             const name = unitName(u, lang, t);
             const walk = walkUrl(u, lang);
-            const facts: [string, React.ReactNode][] = [
+            const facts: [string, React.ReactNode][] = hasDetail(u) ? [
               [o.cols.floor, u.floor_number], [o.cols.rooms, roomsOf(u) ?? '-'], [o.cols.orientation, orientation(u, t)],
               [o.cols.area, area(u.interior_area, lang)], [o.cols.exterior, area(u.exterior_area, lang)],
-            ];
+            ] : [[o.cols.floor, u.floor_number], [o.cols.orientation, orientation(u, t)]];
             return (
               <li key={u.id} className="bg-white p-4">
                 <div className="flex min-h-[33px] items-center justify-between gap-3">

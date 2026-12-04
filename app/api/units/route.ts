@@ -27,7 +27,9 @@ export async function GET() {
     .order('id');
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500, headers: CORS });
-  // A unit not switched on yet (units.detail_enabled, Jano 4 Dec 2026) has no detail page and no walkthrough: its links stay here.
-  const rows = (data ?? []).map((u) => (u.detail_enabled ? u : { ...u, walkthrough_url: null, floor_plan_pdf_url: null }));
+  // A unit not switched on yet (units.detail_enabled, Jano 4 Dec 2026) has no detail page and no walkthrough: its links stay here,
+  // and so does what may still change while it is being finished - areas, rooms, price per m² (Jano, 4 Dec: "on PRIPRAVUJEME lines
+  // don't show any data about the flat that may change (especially interior size").
+  const rows = (data ?? []).map((u) => (u.detail_enabled ? u : { ...u, walkthrough_url: null, floor_plan_pdf_url: null, interior_area: null, exterior_area: null, exterior_type: null, rooms: null, price_per_m2: null }));
   return NextResponse.json(rows, { headers: CORS });
 }
