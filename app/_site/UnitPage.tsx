@@ -7,6 +7,7 @@ import { useLang } from './lang';
 import Header, { OFFER_URL } from './Header';
 import Footer from './Footer';
 import { badge } from './OfferTable';
+import type { UnitMedia } from '../lib/media';
 import { area, hasDetail, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
 
 // The second section is the unit's own (Jano, 3 Dec 2026): a text put together from its data by its type, and its own
@@ -23,10 +24,21 @@ const iconButton = 'flex size-[54px] items-center justify-center bg-zm-dark tran
 const action = 'flex h-12 items-center justify-center text-[16px] font-bold uppercase leading-none transition-colors lg:h-[62px] lg:text-[18px] lg:tracking-[-0.54px]';
 
 // Figma "ponuka byvania - detail jednotky" (desktop 1440) and "Mobile - ponuka byvania - detail jednotky" (402).
-export default function UnitPage({ id, initial }: { id: string; initial?: Unit[] }) {
+export default function UnitPage({ id, initial, media }: { id: string; initial?: Unit[]; media?: UnitMedia | null }) {
   const { lang, t, href } = useLang();
   const { units, state } = useUnits(initial);
   const [copied, setCopied] = useState(false);
+  // The unit's own floor plan and pictures, published from the Studio (app/lib/media.ts; Jano, 4 Dec 2026). Without them
+  // the page is as before: "Pôdorys pripravujeme" and the type's render.
+  const plan = media?.plan ?? null;
+  const [large, setLarge] = useState(false); // the plan's large view
+  const [shot, setShot] = useState(0);
+  useEffect(() => {
+    if (!large) return;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setLarge(false); };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [large]);
   const o = t.offer;
   const listed = units.find((u) => u.id === id);
   const unit = listed && hasDetail(listed) ? listed : undefined; // not switched on yet: no card, one sentence (Jano, 4 Dec 2026)
@@ -84,6 +96,10 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
   ] : [];
   const kind = unit ? kindOf(unit.floor_number) : null;
   const ownImage = unit ? UNIT_IMAGE[unit.id] : undefined;
+  // pictures made for this box ("detail", 4:3) when the Studio has any, else whatever is ticked there, cut to the box
+  const all = unit ? media?.visuals ?? [] : [];
+  const shots = all.some((v) => v.shape === 'detail') ? all.filter((v) => v.shape === 'detail') : all;
+  const at = shots.length ? shot % shots.length : 0;
   const intro = unit && kind ? {
     title: o.intro[kind].title,
     text: o.intro[kind].text
@@ -115,12 +131,20 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
               <div ref={card} className="mt-5 lg:mt-8 lg:flex lg:h-[702px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[580px]">
                 {/* Floor plan */}
                 <div className="relative h-[292px] bg-white lg:h-auto lg:w-[50.86%]">
-                  <p className="absolute inset-x-5 top-[40%] text-center text-[16px] text-zm-dark/70 lg:top-[45%] lg:text-[20px]">{o.soon}</p>
+                  {plan ? (
+                    <button type="button" onClick={() => setLarge(true)} aria-label={`${o.planZoom}: ${name}`} title={o.planZoom}
+                      className="absolute inset-x-3 bottom-[84px] top-3 cursor-zoom-in focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black lg:inset-x-8 lg:bottom-[120px] lg:top-8">
+                      <img src={plan.thumb} srcSet={`${plan.thumb} 480w, ${plan.img} ${plan.w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
+                        width={plan.w} height={plan.h} alt={`${o.plan} – ${name}`} decoding="async" className="size-full object-contain" />
+                    </button>
+                  ) : (
+                    <p className="absolute inset-x-5 top-[40%] text-center text-[16px] text-zm-dark/70 lg:top-[45%] lg:text-[20px]">{o.soon}</p>
+                  )}
                   <div className="absolute inset-x-5 bottom-5 flex items-center justify-between lg:inset-x-12 lg:bottom-[49px] lg:justify-start">
                     <div className="lg:hidden">{status}</div>
                     <div className="flex gap-2 lg:gap-3">
-                      {unit.floor_plan_pdf_url && (
-                        <a href={unit.floor_plan_pdf_url} target="_blank" rel="noopener noreferrer" aria-label={o.download} title={o.download} className={iconButton}>
+                      {(plan?.pdf || unit.floor_plan_pdf_url) && (
+                        <a href={plan?.pdf || unit.floor_plan_pdf_url || undefined} target="_blank" rel="noopener noreferrer" aria-label={o.download} title={o.download} className={iconButton}>
                           <img src="/site/download.svg" alt="" width={20} height={19} className="h-[19px] w-5" />
                         </a>
                       )}
@@ -187,11 +211,39 @@ export default function UnitPage({ id, initial }: { id: string; initial?: Unit[]
                 <span aria-disabled="true" title={o.soon} className="mt-4 flex h-16 cursor-not-allowed items-center justify-center bg-white/60 px-8 text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark lg:mt-6 lg:inline-flex lg:h-[62px]">{o.standardCta}</span>
               )}
             </div>
-            <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
+            {shots.length ? (
+              <div className="relative -mx-5 mt-8 h-[362px] w-[calc(100%+40px)] lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]">
+                <img key={shots[at].img} src={shots[at].mid} srcSet={`${shots[at].thumb} 480w, ${shots[at].mid} 1200w, ${shots[at].img} ${shots[at].w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={[name, shots[at].room].filter(Boolean).join(' – ')} loading="lazy" decoding="async" className="size-full object-cover" />
+                {shots.length > 1 && (
+                  <div className="absolute bottom-4 right-4 flex items-center gap-2">
+                    <span className="bg-black px-3 py-[13px] text-[14px] leading-none text-white">{at + 1} / {shots.length}</span>
+                    {(['prev', 'next'] as const).map((dir) => (
+                      <button key={dir} type="button" aria-label={t.gallery[dir]} onClick={() => setShot((at + (dir === 'prev' ? shots.length - 1 : 1)) % shots.length)}
+                        className="flex size-11 items-center justify-center bg-black transition-colors hover:bg-zm-orange focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        <img src="/site/arrow-right-gallery.svg" alt="" width={24} height={24} className={`size-6 ${dir === 'prev' ? 'rotate-180' : ''}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
+            )}
             {unit && !ownImage && <p className="py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
           </div>
         </section>}
       </main>
+      {/* The floor plan's large view: the whole plan on white, closed by the button, a click beside it or Esc */}
+      {plan && large && (
+        <div role="dialog" aria-modal="true" aria-label={`${o.plan} – ${name}`} onClick={() => setLarge(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 lg:p-10">
+          <img src={plan.img} width={plan.w} height={plan.h} alt={`${o.plan} – ${name}`} onClick={(e) => e.stopPropagation()}
+            className="max-h-full max-w-full bg-white object-contain" />
+          <button type="button" autoFocus onClick={() => setLarge(false)} aria-label={o.planClose} title={o.planClose}
+            className="absolute right-3 top-3 flex size-[52px] items-center justify-center bg-white text-[28px] leading-none text-zm-dark hover:bg-zm-neutral focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white lg:right-6 lg:top-6">×</button>
+        </div>
+      )}
       <Footer unit={unit ? { name, floor: unit.floor_number } : undefined} />
     </div>
   );

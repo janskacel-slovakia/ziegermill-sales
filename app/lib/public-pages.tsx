@@ -8,6 +8,7 @@ import { content, type Lang } from '../_site/content';
 import { area, layoutOf, orientationLong, price, unitName, walkName } from '../_site/offer-format';
 import { pathFor, toLang } from '../_site/paths';
 import { getPublicUnits } from './units';
+import { getUnitMedia } from './media';
 import { META, SITE_NAME, SITE_URL, jsonLd, pageMeta } from './site';
 
 // The public pages, once for every language: app/page.tsx, app/cennik/... (Slovak) and app/[lang]/... (English, German)
@@ -96,6 +97,8 @@ export async function unitMeta(lang: Lang, rawId: string): Promise<Metadata> {
 export async function UnitView({ lang, rawId }: { lang: Lang; rawId: string }) {
   const { id, units, unit } = await loadUnit(rawId);
   if (units && !unit) notFound(); // the list was read and has no such unit
+  // the unit's floor plan and pictures from the Studio's manifest; a unit not switched on shows none of it
+  const media = unit?.detail_enabled ? await getUnitMedia(unit.id) : null;
   const url = unit ? abs(lang, `/cennik/${unit.id}`) : '';
   const data = unit && unit.detail_enabled && {
     '@context': 'https://schema.org',
@@ -115,7 +118,7 @@ export async function UnitView({ lang, rawId }: { lang: Lang; rawId: string }) {
   return (
     <>
       {data && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />}
-      <UnitPage id={id} initial={units} />
+      <UnitPage id={id} initial={units} media={media} />
     </>
   );
 }
