@@ -251,7 +251,7 @@ const SK: Content = {
     standardCta: 'Stiahnuť technický štandard',
     intro: {
       standard: {
-        title: 'Priznaný betón, veľké okná a priestor, ktorý si zariadite po svojom.',
+        title: 'Priznaný betón a veľké okná.',
         text: '{layout} {kind} na {floor}. podlaží. Okná na {orientation}{balcony}. Odovzdávame ho v hotovom štandarde.',
       },
       loft: {
@@ -470,7 +470,7 @@ const EN: Content = {
     standardCta: 'Download the technical standard',
     intro: {
       standard: {
-        title: 'Exposed concrete, large windows and a space to furnish your own way.',
+        title: 'Exposed concrete and large windows.',
         text: 'A {layout} {kind} on floor {floor}. Windows facing {orientation}{balcony}. Handed over in the finished standard.',
       },
       loft: {
@@ -688,7 +688,7 @@ const DE: Content = {
     standardCta: 'Technischen Standard herunterladen',
     intro: {
       standard: {
-        title: 'Sichtbeton, große Fenster und ein Raum, den Sie nach Ihrem Geschmack einrichten.',
+        title: 'Sichtbeton und große Fenster.',
         text: '{layout} ({kind}) im {floor}. Geschoss. Fenster nach {orientation}{balcony}. Übergabe im fertigen Standard.',
       },
       loft: {

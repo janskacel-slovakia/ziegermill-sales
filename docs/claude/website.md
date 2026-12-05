@@ -353,3 +353,5 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - Tested with a made-up manifest: scale taken from the picture's own bar (5 m = 1150 px of 1308) gives the same length on the
   page (265.3 px both) and 4.83 m for the atelier's inner width. To prove again with the Studio's real `m_per_px`.
 - Same day: with FIT_SCREEN the home page's 3D picture no longer runs 24 px past the page's right edge (`zm-fit-edge`).
+
+- 5 Dec (Jano): unit page, desktop: the plan's scale bar sits centred under the plan on the buttons' row (own absolutely placed box in UnitPage.tsx, PlanScale centres its SVG); the second section's heading for standard units is just "Priznaný betón a veľké okná." (SK / EN / DE).

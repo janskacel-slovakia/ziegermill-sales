@@ -31,14 +31,14 @@ export default function PlanScale({ image, w, h, mPerPx, className = '' }: { ima
   return (
     <div ref={room} className={`min-w-0 ${className}`}>
       {bar && (
-        <svg width={len + 28} height={30} viewBox={`-6 0 ${len + 28} 30`} role="img" aria-label={`0 – ${bar.n} m`} className="block text-zm-dark" fontSize={12} fill="currentColor">
+        <svg width={len + 28} height={30} viewBox={`-14 0 ${len + 28} 30`} role="img" aria-label={`0 – ${bar.n} m`} className="mx-auto block text-zm-dark" fontSize={12} fill="currentColor">
           {Array.from({ length: bar.n }, (_, i) => (
             <rect key={i} x={i * bar.px} y={1} width={bar.px} height={7} fill={i % 2 ? '#fff' : 'currentColor'} stroke="currentColor" strokeWidth={1} />
           ))}
           {Array.from({ length: bar.n + 1 }, (_, i) => (
             <text key={i} x={i * bar.px} y={24} textAnchor="middle">{i}</text>
           ))}
-          <text x={len + 8} y={24}>m</text>
+          <text x={len + 8} y={24} textAnchor="start">m</text>
         </svg>
       )}
     </div>

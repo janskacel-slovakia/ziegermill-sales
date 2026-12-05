@@ -157,8 +157,13 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
                         <img src="/site/send.svg" alt="" width={22} height={22} className="size-[22px]" />
                       </button>
                     </div>
-                    {plan?.mPerPx && <PlanScale image={planImg} w={plan.w} h={plan.h} mPerPx={plan.mPerPx} className="ml-6 hidden flex-1 lg:block" />}
                   </div>
+                  {/* the scale, centred under the plan on the buttons' row (Jano, 5 Dec 2026), between the buttons and their mirror on the right */}
+                  {plan?.mPerPx && (
+                    <div className="pointer-events-none absolute inset-x-[204px] bottom-[49px] hidden h-[54px] items-center lg:flex">
+                      <PlanScale image={planImg} w={plan.w} h={plan.h} mPerPx={plan.mPerPx} className="w-full" />
+                    </div>
+                  )}
                   <p role="status" className={`absolute bottom-[84px] right-5 bg-zm-dark px-3 py-2 text-[14px] text-white lg:bottom-[115px] lg:left-12 lg:right-auto ${copied ? '' : 'hidden'}`}>{copied ? o.copied : ''}</p>
                 </div>
 
