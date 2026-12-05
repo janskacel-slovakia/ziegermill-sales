@@ -340,3 +340,7 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   part is safe to be live before the selector page's part (selector session) is published to R2.
 - Tested locally with the message sent by hand from the selector's frame: open, back, Forward, Back - the selector's frame is
   never reloaded. Not yet tested with the real selector page, nor its memory use measured.
+- 5 Dec later: `keep` also needs `navigator.deviceMemory >= 8` (selector session measured about 4.3 GB for the browser with the
+  selector kept; Safari / Firefox report nothing and reload as before). Tested with the Studio's selector page
+  (`NEXT_PUBLIC_SELECTOR_URL=http://127.0.0.1:8790/walk/selector/index.html`): A01 -> "Prejsť sa bytom" -> walk over the selector,
+  address `/cennik/A01/3d`; Back -> the same selector frame at once, A01 still selected. Waits for the selector's R2 publish.

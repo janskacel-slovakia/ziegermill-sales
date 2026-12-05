@@ -47,7 +47,10 @@ function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: strin
     const byId = id ? Object.keys(views.walks).find((w) => views.walks[w].id === id) : undefined;
     return byId ?? new URLSearchParams(window.location.search).get('walk')?.toLowerCase() ?? null;
   }, [views]);
-  const [keep] = useState(() => KEEP_SELECTOR && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches);
+  // Only on computers with enough memory: the kept selector holds about 4 GB in the browser (measured 5 Dec 2026), so the
+  // browser must report 8 GB (Chrome, Edge; Safari and Firefox report nothing and reload the selector as before).
+  const [keep] = useState(() => KEEP_SELECTOR && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches
+    && ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 0) >= 8);
   // The frames: the selector's (sel: loaded or not; n counts its reloads) and a walk's, over it (walk; wn counts its loads).
   // At first the page's own view, then whatever the frames and Back / Forward ask for.
   const [load, setLoad] = useState(() => {
