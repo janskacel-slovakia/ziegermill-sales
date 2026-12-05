@@ -17,7 +17,7 @@ export default function PlanScale({ image, w, h, mPerPx, className = '' }: { ima
     const measure = () => {
       const shown = Math.min(img.clientWidth, (img.clientHeight * w) / h); // the picture's drawn width inside its box
       const px = shown / (w * mPerPx);
-      const n = Math.min(5, Math.floor((box.clientWidth - 28) / px)); // 28: half a number left, "m" right
+      const n = Math.min(5, Math.floor((box.clientWidth - 48) / px)); // 48: room for the "m" right, the same left so the bar stays centred
       setBar(shown > 0 && n >= 1 ? { px, n } : null);
     };
     measure();
@@ -31,7 +31,7 @@ export default function PlanScale({ image, w, h, mPerPx, className = '' }: { ima
   return (
     <div ref={room} className={`min-w-0 ${className}`}>
       {bar && (
-        <svg width={len + 28} height={30} viewBox={`-14 0 ${len + 28} 30`} role="img" aria-label={`0 – ${bar.n} m`} className="mx-auto block text-zm-dark" fontSize={12} fill="currentColor">
+        <svg width={len + 48} height={30} viewBox={`-24 0 ${len + 48} 30`} role="img" aria-label={`0 – ${bar.n} m`} className="mx-auto block text-zm-dark" fontSize={12} fill="currentColor">
           {Array.from({ length: bar.n }, (_, i) => (
             <rect key={i} x={i * bar.px} y={1} width={bar.px} height={7} fill={i % 2 ? '#fff' : 'currentColor'} stroke="currentColor" strokeWidth={1} />
           ))}
