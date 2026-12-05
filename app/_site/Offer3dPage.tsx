@@ -127,6 +127,20 @@ function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: strin
     return () => { window.removeEventListener('message', onMessage); window.removeEventListener('popstate', onPop); };
   }, [views, href, viewOfAddress, keep]);
 
+  // On phones a walk fills the screen under the header and the page doesn't scroll (Jano, 5 Dec 2026: "maximize it until
+  // the bottom of the screen and don't allow scroll down. if user wants to get to the form, he will tap back button
+  // first"). The class does it (globals.css, below 1024 px only); --zm-head is the header's height.
+  const walkShown = !!load.walk;
+  useEffect(() => {
+    if (!walkShown) return;
+    const root = document.documentElement;
+    const head = () => root.style.setProperty('--zm-head', `${document.querySelector('header')?.getBoundingClientRect().height ?? 68}px`);
+    head();
+    root.classList.add('zm-walk-full');
+    window.addEventListener('resize', head);
+    return () => { root.classList.remove('zm-walk-full'); window.removeEventListener('resize', head); };
+  }, [walkShown]);
+
   const frame = 'absolute inset-0 block size-full border-0';
   return (
     <div className="relative size-full">
@@ -164,7 +178,7 @@ export default function Offer3dPage({ walk, views }: { walk?: string; views: Fra
         <div className="px-5 lg:pl-1 lg:pr-0">
           <OfferHead view="3d" />
         </div>
-        <div ref={box} className="mt-8 h-[627px] bg-zm-neutral lg:ml-px lg:mt-[51px] lg:h-[1027px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[560px]">
+        <div ref={box} className="zm-3d-box mt-8 h-[627px] bg-zm-neutral lg:ml-px lg:mt-[51px] lg:h-[1027px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[560px]">
           {ready && <Frame views={views} unitWalk={walk} title={t.offer.view3d} />}
         </div>
         <p className="px-5 pt-3 text-[13px] leading-[1.4] opacity-80 lg:px-px">{t.offer.visualNote}</p>

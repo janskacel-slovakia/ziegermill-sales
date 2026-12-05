@@ -79,3 +79,10 @@ html { scroll-behavior: smooth; }
   /* the 3D picture ends at the page's right edge like the other sections (Jano, 5 Dec: "aligned ... to the blue button"); the design let it run 24 px further, to the window's edge */
   .zm-fit .zm-fit-edge { margin-right: 0; }
 }
+
+/* A flat's 3D walk on phones: the frame fills the screen under the header, the page behind doesn't scroll
+   (Offer3dPage.tsx sets the class while a walk is shown, and --zm-head). */
+@media (max-width: 1023px) {
+  html.zm-walk-full { overflow: hidden; }
+  html.zm-walk-full .zm-3d-box { position: fixed; inset: var(--zm-head, 68px) 0 0 0; z-index: 30; height: auto; margin: 0; }
+}
