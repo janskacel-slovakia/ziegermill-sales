@@ -355,3 +355,4 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - Same day: with FIT_SCREEN the home page's 3D picture no longer runs 24 px past the page's right edge (`zm-fit-edge`).
 
 - 5 Dec (Jano): unit page, desktop: the plan's scale bar sits centred under the plan on the buttons' row (own absolutely placed box in UnitPage.tsx, PlanScale centres its SVG); the second section's heading for standard units is just "Priznaný betón a veľké okná." (SK / EN / DE).
+- 5 Dec (Jano, for testing): "Stiahnuť technický štandard" on the unit page downloads the working version, public/docs/technicky-standard-pracovna-verzia.pdf (copy of design/document-format/dist/technicky-standard.pdf of 3 Dec; copy again after a rebuild). STANDARD_URL in UnitPage.tsx; null = off.

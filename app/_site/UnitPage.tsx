@@ -18,8 +18,9 @@ type Kind = 'standard' | 'loft' | 'top';
 const kindOf = (floor: number): Kind => (floor <= 3 ? 'standard' : floor <= 5 ? 'loft' : 'top');
 const UNIT_IMAGE: Record<string, string> = {}; // e.g. A25: '/units/a25.jpg'
 const TYPE_IMAGE: Record<Kind, string> = { standard: '/gallery-2.jpg', loft: '/gallery-4.jpg', top: '/gallery-8.jpg' };
-// The technical standard document: not supplied yet, the button stays switched off until it is.
-const STANDARD_URL: string | null = null;
+// The technical standard document. For testing (Jano, 5 Dec 2026) the button gives the current working version, a copy of
+// design/document-format/dist/technicky-standard.pdf (Slovak, in every language); null switches the button off again.
+const STANDARD_URL: string | null = '/docs/technicky-standard-pracovna-verzia.pdf';
 
 const iconButton = 'flex size-[54px] items-center justify-center bg-zm-dark transition-colors hover:bg-black focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black';
 const action = 'flex h-12 items-center justify-center text-[16px] font-bold uppercase leading-none transition-colors lg:h-[62px] lg:text-[18px] lg:tracking-[-0.54px]';
