@@ -69,7 +69,7 @@ const SK: Content = {
     title: 'O projekte',
     text: 'Ziegermill prináša 34 ateliérov a 3 byty, od kompaktných jednoizbových až po veľkorysé lofty s galériou. **Priznaný betón, obrovské okná, vysoké stropy a presvetlené izby.**',
     stat: ['37', 'ateliérov', 'a bytov'],
-    text2: '**Priestory si prispôsobíte na bývanie, na prácu alebo na oboje pod jednou strechou.** Odovzdávame ich v hotovom štandarde, takže sa nemusíte púšťať do stavebných úprav: stačí si doniesť nábytok a vlastný vkus.',
+    text2: '**Priestory si prispôsobíte na bývanie, na prácu alebo na oboje pod jednou strechou.** Odovzdávame ich v hotovom štandarde, takže sa nemusíte púšťať do stavebných úprav.',
   },
   history: {
     title: 'História',
@@ -290,7 +290,7 @@ const EN: Content = {
     title: 'The project',
     text: 'Ziegermill brings 34 studios and 3 apartments, from compact one-room units to generous lofts with a gallery. **Exposed concrete, huge windows, high ceilings and rooms full of light.**',
     stat: ['37', 'studios and', 'apartments'],
-    text2: '**Shape the space to suit you: for living, for work, or for both under one roof.** We hand it over in the finished standard, so there is no building work ahead of you – just bring your furniture and your own taste.',
+    text2: '**Shape the space to suit you: for living, for work, or for both under one roof.** We hand it over in the finished standard, so there is no building work ahead of you.',
   },
   history: {
     title: 'History',
@@ -508,7 +508,7 @@ const DE: Content = {
     title: 'Das Projekt',
     text: 'Ziegermill bringt 34 Ateliers und 3 Wohnungen, von kompakten Einzimmer-Einheiten bis zu großzügigen Lofts mit Galerie. **Sichtbeton, riesige Fenster, hohe Decken und lichtdurchflutete Räume.**',
     stat: ['37', 'Ateliers und', 'Wohnungen'],
-    text2: '**Die Räume passen Sie sich an: zum Wohnen, zum Arbeiten oder für beides unter einem Dach.** Wir übergeben sie im fertigen Standard, Bauarbeiten bleiben Ihnen also erspart – bringen Sie nur Ihre Möbel und Ihren eigenen Geschmack mit.',
+    text2: '**Die Räume passen Sie sich an: zum Wohnen, zum Arbeiten oder für beides unter einem Dach.** Wir übergeben sie im fertigen Standard, Bauarbeiten bleiben Ihnen also erspart.',
   },
   history: {
     title: 'Geschichte',
