@@ -9,6 +9,7 @@ import Footer from './Footer';
 import { badge } from './OfferTable';
 import type { UnitMedia } from '../lib/media';
 import PlanScale from './PlanScale';
+import { FIT_SCREEN } from './fit';
 import { area, hasDetail, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
 
 // The second section is the unit's own (Jano, 3 Dec 2026): a text put together from its data by its type, and its own
@@ -119,12 +120,12 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
   const small = 'text-[14px] leading-none text-zm-dark lg:text-[18px]';
 
   return (
-    <div className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased`}>
+    <div className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased ${FIT_SCREEN ? 'zm-fit' : ''}`}>
       <Header />
       <main>
         {/* the brown band of the next section starts behind the card's lower part */}
         <div className="bg-[linear-gradient(to_bottom,transparent_calc(100%-96px),var(--color-zm-dark)_calc(100%-96px))] lg:bg-[linear-gradient(to_bottom,transparent_calc(100%-175px),var(--color-zm-dark)_calc(100%-175px))]">
-          <div className="mx-auto max-w-[1440px] px-5 pt-8 lg:px-6 lg:pt-[52px]">
+          <div className="zm-fit-unit-top mx-auto max-w-[1440px] px-5 pt-8 lg:px-6 lg:pt-[52px]">
             <div className="flex items-center gap-5 lg:items-start lg:gap-8">
               <a href={href(OFFER_URL)} aria-label={o.back} className="flex size-[52px] shrink-0 items-center justify-center gap-[10px] bg-white text-[18px] font-bold uppercase leading-none tracking-[-0.54px] text-zm-dark transition-colors hover:bg-zm-neutral lg:mt-2 lg:w-auto lg:pl-[14px] lg:pr-5">
                 <img src="/site/arrow-left.svg" alt="" width={17} height={17} className="m-[3.5px] size-[17px]" />
@@ -134,7 +135,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
             </div>
 
             {unit ? (
-              <div ref={card} className="mt-5 lg:mt-8 lg:flex lg:h-[702px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[580px]">
+              <div ref={card} className="zm-fit-unit-card mt-5 lg:mt-8 lg:flex lg:h-[702px] lg:max-h-[calc(100svh/var(--zm-zoom,1)_-_110px)] lg:min-h-[580px]">
                 {/* Floor plan */}
                 <div className="relative h-[292px] bg-white lg:h-auto lg:w-[50.86%]">
                   {plan ? (
@@ -212,7 +213,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
 
         {/* Technical standard */}
         {(unit || !listed) && <section className="bg-zm-dark text-zm-neutral">
-          <div className="relative mx-auto max-w-[1440px] px-5 pt-[76px] lg:min-h-[916px] lg:px-6 lg:pt-[104px]">
+          <div className="zm-fit-unit relative mx-auto max-w-[1440px] px-5 pt-[76px] lg:min-h-[916px] lg:px-6 lg:pt-[104px]">
             <div className="lg:w-[566px]">
               <h2 className="text-[32px] font-bold uppercase leading-none tracking-[-0.96px] lg:text-[52px] lg:tracking-[-1.56px]">{intro?.title ?? o.standardTitle}</h2>
               {intro && <p className="mt-6 text-[20px] leading-[1.15] lg:mt-[52px] lg:text-[24px] lg:leading-[1.15]">{intro.text}</p>}
@@ -224,7 +225,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
               )}
             </div>
             {shots.length ? (
-              <div className="relative -mx-5 mt-8 aspect-square w-[calc(100%+40px)] lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[708px] lg:w-[49.17%]">
+              <div className="zm-fit-unit-pic relative -mx-5 mt-8 aspect-square w-[calc(100%+40px)] lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[708px] lg:w-[49.17%]">
                 <img key={shots[at].img} src={shots[at].mid} srcSet={`${shots[at].thumb} 480w, ${shots[at].mid} 1200w, ${shots[at].img} ${shots[at].w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
                   alt={[name, shots[at].room].filter(Boolean).join(' – ')} loading="lazy" decoding="async" className="size-full object-cover" />
                 {shots.length > 1 && (
@@ -240,9 +241,9 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
                 )}
               </div>
             ) : (
-              <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="-mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
+              <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="zm-fit-unit-pic -mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
             )}
-            {unit && !ownImage && <p className="py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
+            {unit && !ownImage && <p className="zm-fit-unit-cap py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
           </div>
         </section>}
       </main>

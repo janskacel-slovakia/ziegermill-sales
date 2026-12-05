@@ -86,3 +86,13 @@ html { scroll-behavior: smooth; }
   html.zm-walk-full { overflow: hidden; }
   html.zm-walk-full .zm-3d-box { position: fixed; inset: var(--zm-head, 68px) 0 0 0; z-index: 30; height: auto; margin: 0; }
 }
+
+/* The unit page under the same trial (FIT_SCREEN; Jano, 5 Dec 2026): the title with the card, and the second section
+   with its picture, each fit the window under the header; the picture ends at the page's right edge like the card. */
+@media (min-width: 1024px) {
+  .zm-fit .zm-fit-unit-top { padding-top: 24px; }
+  .zm-fit .zm-fit-unit-card { margin-top: 20px; min-height: 520px; max-height: calc(100svh / var(--zm-zoom, 1) - 86px - 132px); }
+  .zm-fit .zm-fit-unit { --zm-pic: clamp(420px, calc(100svh / var(--zm-zoom, 1) - 86px - 64px - 44px), 708px); padding-top: 64px; min-height: calc(var(--zm-pic) + 148px); }
+  .zm-fit .zm-fit-unit-pic { top: 64px; width: calc(49.17% - 24px); height: var(--zm-pic); }
+  .zm-fit .zm-fit-unit-cap { top: calc(64px + var(--zm-pic) + 12px); }
+}
