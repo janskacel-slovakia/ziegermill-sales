@@ -243,7 +243,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
             ) : (
               <img src={ownImage ?? TYPE_IMAGE[kind ?? 'top']} alt={ownImage ? name : t.model.imageAlt} loading="lazy" decoding="async" className="zm-fit-unit-pic -mx-5 mt-8 block h-[362px] w-[calc(100%+40px)] max-w-none object-cover lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]" />
             )}
-            {unit && !ownImage && <p className="zm-fit-unit-cap py-3 text-[13px] leading-none opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{o.illustrative}</p>}
+            {unit && !ownImage && <p className="zm-fit-unit-cap py-3 text-[13px] leading-[1.3] opacity-70 lg:absolute lg:left-[50.83%] lg:top-[820px] lg:py-0">{shots.length ? o.ownVisual : o.illustrative}</p>}
           </div>
         </section>}
       </main>

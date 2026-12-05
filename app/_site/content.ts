@@ -41,7 +41,7 @@ export type Content = {
     interested: string; walk: string; download: string; share: string; copied: string; notFound: string;
     standardTitle: string; standardText: string; standardCta: string;
     // the unit page's second section, by the unit's type (floors 2-3, 4-5, 6): {layout} {kind} {floor} {orientation} {balcony}
-    intro: Record<'standard' | 'loft' | 'top', { title: string; text: string }>; introBalcony: string; illustrative: string;
+    intro: Record<'standard' | 'loft' | 'top', { title: string; text: string }>; introBalcony: string; illustrative: string; ownVisual: string;
     // small print (Jano, 3 Dec 2026): under the price list; beside visualisations and the 3D
     priceNote: string; visualNote: string;
     // a unit whose detail page is not switched on yet (Jano, 4 Dec 2026): the price list's label, the page's sentence
@@ -265,6 +265,7 @@ const SK: Content = {
     },
     introBalcony: ', balkón {area}',
     illustrative: 'Ilustračná vizualizácia.',
+    ownVisual: 'Zariadenie a okolie na vizualizácii sú ilustračné a nie sú súčasťou ponuky.',
     priceNote: 'Ceny sú uvedené vrátane DPH. Cenník má informatívny charakter a nie je záväznou ponukou.',
     visualNote: 'Vizualizácie a 3D prehliadky sú ilustračné. Zariadenie, materiály a výhľady sa môžu od skutočnosti líšiť.',
     preparing: 'Pripravujeme',
@@ -484,6 +485,7 @@ const EN: Content = {
     },
     introBalcony: ', balcony {area}',
     illustrative: 'Illustrative visualisation.',
+    ownVisual: 'Furnishings and surroundings in the visualisation are illustrative and not part of the offer.',
     priceNote: 'Prices include VAT. The price list is for information only and is not a binding offer.',
     visualNote: 'Visualisations and 3D walkthroughs are illustrative. Furnishings, materials and views may differ from reality.',
     preparing: 'Coming soon',
@@ -702,6 +704,7 @@ const DE: Content = {
     },
     introBalcony: ', Balkon {area}',
     illustrative: 'Beispielvisualisierung.',
+    ownVisual: 'Einrichtung und Umgebung in der Visualisierung dienen der Veranschaulichung und sind nicht Teil des Angebots.',
     priceNote: 'Die Preise verstehen sich inklusive MwSt. Die Preisliste dient nur der Information und ist kein verbindliches Angebot.',
     visualNote: 'Visualisierungen und 3D-Rundgänge dienen der Veranschaulichung. Einrichtung, Materialien und Ausblicke können von der Wirklichkeit abweichen.',
     preparing: 'In Vorbereitung',
