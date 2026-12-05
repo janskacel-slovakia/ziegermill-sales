@@ -161,7 +161,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
                   </div>
                   {/* the scale, centred under the plan on the buttons' row (Jano, 5 Dec 2026), between the buttons and their mirror on the right */}
                   {plan?.mPerPx && (
-                    <div className="pointer-events-none absolute inset-x-[204px] bottom-[49px] hidden h-[54px] items-center lg:flex">
+                    <div className="pointer-events-none absolute inset-x-[184px] bottom-[49px] hidden h-[54px] items-center lg:flex">
                       <PlanScale image={planImg} w={plan.w} h={plan.h} mPerPx={plan.mPerPx} className="w-full" />
                     </div>
                   )}
