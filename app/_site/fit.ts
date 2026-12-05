@@ -7,3 +7,6 @@
 export const FIT_SCREEN = true;
 // GALLERY_MENU: "Galéria" in the menu, scrolling to the home page's pictures.
 export const GALLERY_MENU = true;
+// KEEP_SELECTOR: on computers the 3D selector stays loaded behind a flat's walk (app/_site/Offer3dPage.tsx), so "back" shows
+// it at once (Jano, 5 Dec 2026). false = the selector is loaded anew each time, as before.
+export const KEEP_SELECTOR = true;

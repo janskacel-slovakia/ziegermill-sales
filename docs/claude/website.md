@@ -331,3 +331,12 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
 - Unit page: the slider shows the pictures ticked for `unit_page` (older manifest: the 4:3 ones, else all), first = main; its box
   is a square below 1024 px (was a 362 px strip) so the 1:1 crop holds. Home pictures keep their focal points (hero 78 % / 50 %).
 - Tested with a made-up local manifest (gallery order, hero, 3D picture, unit slider "1 / 2", square at 768); not yet with real pictures.
+
+## 5 Dec: the 3D selector stays in memory behind a walk (Jano: "Yes, build it"; computers only, phones reload as before)
+- Switch `KEEP_SELECTOR` in `app/_site/fit.ts`. `Frame` in `app/_site/Offer3dPage.tsx` (contract in its comment): on a computer
+  (>= 1024 px, fine pointer) the selector is loaded with `&keep=1`; on `{source:'zm-3d', type:'open', walk}` from it the walk
+  goes into a second frame over the selector (selector `invisible`, told `{source:'zm-site', type:'pause'}`, on return `resume`).
+- A selector that doesn't know `keep` yet still does its location.replace(): handled as before (reload on back). So the site
+  part is safe to be live before the selector page's part (selector session) is published to R2.
+- Tested locally with the message sent by hand from the selector's frame: open, back, Forward, Back - the selector's frame is
+  never reloaded. Not yet tested with the real selector page, nor its memory use measured.

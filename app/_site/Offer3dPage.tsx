@@ -7,6 +7,7 @@ import Header from './Header';
 import Footer from './Footer';
 import OfferHead from './OfferHead';
 import { SELECTOR_URL, selectorUrl, walkFrameUrl } from './offer';
+import { KEEP_SELECTOR } from './fit';
 
 const noop = () => () => {};
 
@@ -28,6 +29,15 @@ export type FrameViews = { selector: string; walks: Record<string, { id: string;
 //   page -> frame   no messages: on Back / Forward the page loads the frame anew with the address's view.
 // Only messages from the selector's origin count. A message for the view the address already names changes nothing;
 // another one puts the view's address into the history ("/cennik/3d" or "/cennik/A25/3d") and sets the tab's title.
+//
+// The selector stays in memory behind a walk (Jano, 5 Dec 2026: "3D selector being always reloaded, when I click back
+// from the flat 3D walk ... can we keep it in memory" - on computers; phones keep the reload, two 3D scenes are too much
+// for them). There the selector is loaded with "keep=1", and the contract grows by:
+//   frame -> page   window.parent.postMessage({ source: 'zm-3d', type: 'open', walk: 'a25' }, '*')
+//                   the selector, in place of its location.replace(): it stays as it is, this page puts the walk into a
+//                   second frame over it. A selector that doesn't know "keep" yet still moves itself: handled as before.
+//   page -> frame   postMessage({ source: 'zm-site', type: 'pause' } / { ..., type: 'resume' }, <3D origin>)
+//                   to the selector while it is hidden behind a walk: stop drawing / draw again.
 function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: string; title: string }) {
   const { lang, href } = useLang();
   // the view the address names: "/cennik/A25/3d" -> "a25", "?walk=a25" -> "a25", else the selector (null)
@@ -37,19 +47,35 @@ function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: strin
     const byId = id ? Object.keys(views.walks).find((w) => views.walks[w].id === id) : undefined;
     return byId ?? new URLSearchParams(window.location.search).get('walk')?.toLowerCase() ?? null;
   }, [views]);
-  // what the frame was loaded with: at first the page's own view, then whatever Back / Forward asked for
-  const [load, setLoad] = useState(() => ({
-    walk: unitWalk?.toLowerCase() ?? viewOfAddress(), n: 0,
-    unit: new URLSearchParams(window.location.search).get('unit'), // ?unit=A04: the selector opens at that unit
-  }));
-  const shown = useRef(load.walk); // what the frame shows now
+  const [keep] = useState(() => KEEP_SELECTOR && window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches);
+  // The frames: the selector's (sel: loaded or not; n counts its reloads) and a walk's, over it (walk; wn counts its loads).
+  // At first the page's own view, then whatever the frames and Back / Forward ask for.
+  const [load, setLoad] = useState(() => {
+    const walk = unitWalk?.toLowerCase() ?? viewOfAddress();
+    return { sel: !walk, n: 0, walk, wn: 0, unit: new URLSearchParams(window.location.search).get('unit') }; // ?unit=A04: the selector opens at that unit
+  });
+  const shown = useRef(load.walk); // what is on screen now
   const pushed = useRef(0); // history entries this page added (only for browsers without the Navigation API)
+  const selFrame = useRef<HTMLIFrameElement>(null);
+  const selMoved = useRef(false); // the selector's frame went to a walk itself (location.replace): the selector is gone from it
 
   useEffect(() => {
     const origin = new URL(SELECTOR_URL).origin;
     const on3dPage = () => /\/cennik\/(?:[^/]+\/)?3d\/?$/i.test(window.location.pathname);
     const titleOf = (w: string | null) => (w && views.walks[w]?.title) || views.selector;
     const addressOf = (w: string | null) => (!w ? href('/cennik/3d') : views.walks[w] ? href(`/cennik/${views.walks[w].id}/3d`) : `${href('/cennik/3d')}?walk=${w}`);
+    const tell = (type: 'pause' | 'resume') => selFrame.current?.contentWindow?.postMessage({ source: 'zm-site', type }, origin);
+    // Put a view on screen. The selector: the one kept behind the walk if it is still there, else a new one.
+    // A walk: over the kept selector, else alone.
+    const show = (w: string | null) => {
+      shown.current = w;
+      const kept = keep && !!selFrame.current && !selMoved.current;
+      if (kept) tell(w ? 'pause' : 'resume');
+      else selMoved.current = false; // the selector's frame is loaded anew or dropped
+      setLoad((p) => (w
+        ? { ...p, sel: kept, walk: w, wn: p.wn + 1 }
+        : { ...p, sel: true, n: kept ? p.n : p.n + 1, walk: null, unit: kept ? p.unit : null }));
+    };
     // The walk's back button (Jano, 3 Dec 2026: a real Back - opened from the price table it returns to the table, opened
     // from the selector to the selector). With an earlier page of the site in this tab's history, that is the browser's
     // Back. Without one (the walk's address opened directly, e.g. a shared link) the selector is the place to go.
@@ -58,22 +84,31 @@ function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: strin
       const earlier = nav?.currentEntry ? nav.currentEntry.index > 0 // the entries of this site in this tab
         : pushed.current > 0 || (!!document.referrer && new URL(document.referrer).origin === window.location.origin);
       if (earlier) return window.history.back();
-      shown.current = null;
       pushed.current += 1;
       window.history.pushState(null, '', addressOf(null));
       document.title = titleOf(null);
-      setLoad((p) => ({ walk: null, unit: null, n: p.n + 1 }));
+      show(null);
     };
     const onMessage = (e: MessageEvent) => {
       const d = e.data as { source?: unknown; type?: unknown; view?: unknown; walk?: unknown } | null;
       if (e.origin !== origin || !d || d.source !== 'zm-3d') return;
       if (d.type === 'back') return goBack();
+      const walk = typeof d.walk === 'string' && /^[a-z0-9_-]+$/i.test(d.walk) ? d.walk.toLowerCase() : null;
+      const fromSel = !!selFrame.current && e.source === selFrame.current.contentWindow;
+      if (d.type === 'open' && walk && fromSel) { // the kept selector asks for a walk
+        if (viewOfAddress() !== walk) { pushed.current += 1; window.history.pushState(null, '', addressOf(walk)); }
+        document.title = titleOf(walk);
+        return show(walk);
+      }
       if (d.type !== 'view') return;
       let w: string | null;
-      if (d.view === 'walk' && typeof d.walk === 'string' && /^[a-z0-9_-]+$/i.test(d.walk)) w = d.walk.toLowerCase();
+      if (d.view === 'walk' && walk) w = walk;
       else if (d.view === 'selector') w = null;
       else return;
-      shown.current = w;
+      if (fromSel) selMoved.current = !!w; // its frame shows a walk now, or the selector again
+      else if (!w) return; // only the selector's own frame speaks for the selector
+      if (fromSel || w === shown.current) shown.current = w;
+      else return; // a frame that is no longer on screen
       if (viewOfAddress() !== w) { pushed.current += 1; window.history.pushState(null, '', addressOf(w)); }
       document.title = titleOf(w);
     };
@@ -82,17 +117,25 @@ function Frame({ views, unitWalk, title }: { views: FrameViews; unitWalk?: strin
       const w = viewOfAddress();
       document.title = titleOf(w);
       if (w === shown.current) return;
-      shown.current = w;
-      setLoad((p) => ({ walk: w, unit: null, n: p.n + 1 })); // a new frame: its first load adds nothing to the history
+      show(w); // a new frame's first load adds nothing to the history
     };
     window.addEventListener('message', onMessage);
     window.addEventListener('popstate', onPop);
     return () => { window.removeEventListener('message', onMessage); window.removeEventListener('popstate', onPop); };
-  }, [views, href, viewOfAddress]);
+  }, [views, href, viewOfAddress, keep]);
 
+  const frame = 'absolute inset-0 block size-full border-0';
   return (
-    <iframe key={load.n} src={(load.walk && walkFrameUrl(load.walk, lang)) || `${selectorUrl(lang, load.unit ?? undefined)}&embed=1`} title={title}
-      allow="fullscreen; accelerometer; gyroscope" allowFullScreen className="block size-full border-0" />
+    <div className="relative size-full">
+      {load.sel && (
+        <iframe ref={selFrame} key={`s${load.n}`} src={`${selectorUrl(lang, load.unit ?? undefined)}&embed=1${keep ? '&keep=1' : ''}`} title={title}
+          allow="fullscreen; accelerometer; gyroscope" allowFullScreen className={`${frame} ${load.walk ? 'invisible' : ''}`} />
+      )}
+      {load.walk && (
+        <iframe key={`w${load.wn}`} src={walkFrameUrl(load.walk, lang) || undefined} title={title}
+          allow="fullscreen; accelerometer; gyroscope" allowFullScreen className={frame} />
+      )}
+    </div>
   );
 }
 
