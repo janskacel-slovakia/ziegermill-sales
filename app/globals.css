@@ -66,3 +66,14 @@ html { scroll-behavior: smooth; }
   .zm-map .zm-map-pin { width: calc(80px * var(--zm-zoom, 1)); height: calc(80px * var(--zm-zoom, 1)); border-width: calc(4px * var(--zm-zoom, 1)); }
   .zm-map .zm-map-project { width: calc(117px * var(--zm-zoom, 1)); height: calc(123px * var(--zm-zoom, 1)); }
 }
+
+/* Trial (Jano, 5 Dec 2026), switch FIT_SCREEN in app/_site/fit.ts: on the home page (.zm-fit) no picture or section is
+   taller than the window under the 70 px header. Desktop layout only; phones keep the design's heights. */
+@media (min-width: 1024px) {
+  .zm-fit .zm-fit-h { max-height: calc(100svh / var(--zm-zoom, 1) - 86px); min-height: 420px; }
+  .zm-fit .zm-fit-hero { max-height: calc(100svh / var(--zm-zoom, 1) - 100px); min-height: 640px; }
+  .zm-fit .zm-fit-hero-img { max-height: calc(100% - 68px); }
+  .zm-fit .zm-fit-history { padding-top: 96px; }
+  .zm-fit .zm-fit-map { max-height: calc(100svh / var(--zm-zoom, 1) - 70px); min-height: 640px; }
+  .zm-fit .zm-fit-card { margin-top: 40px; gap: 40px; }
+}

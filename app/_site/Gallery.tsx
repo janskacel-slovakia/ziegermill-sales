@@ -34,7 +34,7 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
   );
 
   return (
-      <div className="relative h-[550px] overflow-hidden lg:h-[800px]" {...swipe}>
+      <div className="zm-fit-h relative h-[550px] overflow-hidden lg:h-[800px]" {...swipe}>
         {images.map((src, i) => (
           <img key={src} src={src} alt={`${alt} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
             className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${i === index ? 'opacity-100' : 'opacity-0'}`} />

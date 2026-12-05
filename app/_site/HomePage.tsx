@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { googleSans } from './font';
+import { FIT_SCREEN } from './fit';
 import { useLang } from './lang';
 import { h2, lead, wrap, PrimaryLink, Rich } from './ui';
 import Header, { OFFER_URL } from './Header';
@@ -37,16 +38,16 @@ export default function HomePage() {
   const selector = href(OFFER_3D_URL); // the 3D inside the site, not the bare selector (Jano, 3 Dec 2026)
 
   return (
-    <div id="top" className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased`}>
+    <div id="top" className={`${googleSans.className} zm-page bg-zm-orange text-black antialiased${FIT_SCREEN ? ' zm-fit' : ''}`}>
       <Header home />
       <main>
         {/* Hero */}
         <section className="mx-auto max-w-[1440px] px-[10px] pt-2 lg:px-6 lg:pt-[30px]">
           <h1 className="sr-only">{t.hero.h1}</h1>
-          <div className="relative hidden h-[974px] lg:block">
+          <div className="zm-fit-hero relative hidden h-[974px] lg:block">
             <img src="/site/hero-pattern.svg" alt="" className="absolute inset-0 size-full" />
             <img src="/site/hero-logo.svg" alt="" className="absolute left-0 top-[43px] w-[46.77%]" />
-            <img src={HERO_IMAGE} alt={t.hero.imageAlt} className="absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover object-[78%_50%]" />
+            <img src={HERO_IMAGE} alt={t.hero.imageAlt} className="zm-fit-hero-img absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover object-[78%_50%]" />
             <div className="absolute left-[2.87%] top-[354px] min-h-[275px] w-[43.1%] bg-zm-orange px-[31px] pb-[33px] pt-[26px]">
               <p className="text-[24px] font-bold leading-none">{t.hero.lead}</p>
               <div className="mt-6 flex items-center justify-between gap-6">
@@ -71,7 +72,7 @@ export default function HomePage() {
         </section>
 
         {/* Gallery */}
-        <section aria-label="Galéria" className="mx-auto mt-[52px] max-w-[1440px] lg:mt-[30px] lg:px-6">
+        <section id="galeria" aria-label="Galéria" className="mx-auto mt-[52px] max-w-[1440px] scroll-mt-[68px] lg:mt-[30px] lg:scroll-mt-[86px] lg:px-6">
           <Gallery images={GALLERY} alt={t.gallery.imageAlt} />
           <p className="px-5 pt-3 text-[13px] leading-[1.4] opacity-80 lg:px-0">{t.offer.visualNote}</p>
         </section>
@@ -85,7 +86,7 @@ export default function HomePage() {
               {t.about.text2 && <p className={lead}><Rich text={t.about.text2} /></p>}
             </div>
           </div>
-          <div className="relative mx-[10px] mt-[74px] h-[474px] lg:mx-0 lg:mt-0 lg:h-[845px] lg:w-[48.92%]">
+          <div className="relative mx-[10px] mt-[74px] h-[474px] lg:mx-0 lg:mt-0 lg:h-[845px] lg:w-[48.92%] zm-fit-h">
             <img src="/site/about-pattern.svg" alt="" className="absolute inset-0 hidden size-full lg:block" />
             <img src="/site/about-pattern-m.svg" alt="" className="absolute inset-0 size-full lg:hidden" />
             <div className="absolute left-0 top-[25px] h-[174px] w-[68.85%] bg-zm-neutral lg:hidden" />
@@ -97,7 +98,7 @@ export default function HomePage() {
 
         {/* História */}
         <section id="historia" className="mt-[71px] scroll-mt-[60px] bg-zm-dark lg:mt-[72px] lg:scroll-mt-[70px]">
-          <div className="mx-auto max-w-[1440px] pb-[119px] lg:flex lg:items-start lg:px-6 lg:pb-[142px] lg:pt-[187px]">
+          <div className="mx-auto max-w-[1440px] pb-[119px] lg:flex lg:items-start lg:px-6 lg:pb-[142px] lg:pt-[187px] zm-fit-history">
             {/* Mobile: the photographs overlap, the years sit on their edges */}
             <div className="relative pt-[78px] lg:hidden">
               <p className={`${year} absolute left-0 top-[49px] z-10 w-[66.4%] text-center`}>1905</p>
@@ -138,9 +139,9 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative mt-16 lg:mt-[68px]">
-            <LocationMap className="h-[603px] w-full lg:h-[1047px]" />
+            <LocationMap className="h-[603px] w-full lg:h-[1047px] zm-fit-map" />
             <div className="pointer-events-none relative z-10 mx-auto max-w-[1440px] px-5 lg:absolute lg:inset-0 lg:px-6">
-              <div className="pointer-events-auto relative -mt-[66px] flex flex-col gap-8 bg-zm-dark p-8 text-zm-neutral lg:mt-[235px] lg:w-[447px] lg:gap-[104px]">
+              <div className="pointer-events-auto relative zm-fit-card -mt-[66px] flex flex-col gap-8 bg-zm-dark p-8 text-zm-neutral lg:mt-[235px] lg:w-[447px] lg:gap-[104px]">
                 <h3 className="text-[40px] font-bold uppercase leading-none tracking-[-1.2px] lg:text-[52px] lg:tracking-[-1.56px]">
                   {t.walk.title[0]} <br className="hidden lg:block" />{t.walk.title[1]}
                 </h3>
@@ -163,7 +164,7 @@ export default function HomePage() {
             <h2 className={h2}>{t.model.title[0]}<br />{t.model.title[1]}</h2>
             <p className={`${lead} max-w-[332px]`}><Rich text={t.model.text} /></p>
           </div>
-          <div className="relative h-[700px] lg:-mr-6 lg:h-[868px]">
+          <div className="relative h-[700px] lg:-mr-6 lg:h-[868px] zm-fit-h">
             <img src={MODEL_IMAGE} alt={t.model.imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-black/55 to-transparent lg:hidden" />
             <h2 className="absolute inset-x-5 top-10 text-center text-[40px] font-bold uppercase leading-[1.1] tracking-[-1.2px] text-white lg:hidden">

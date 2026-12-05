@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { LANGS } from './content';
 import { useLang, useLangSync } from './lang';
 import { Arrow } from './ui';
+import { GALLERY_MENU } from './fit';
 
 export const OFFER_URL = '/cennik';
 
@@ -67,6 +68,7 @@ export default function Header({ home = false }: { home?: boolean }) {
   const base = home ? '' : href('/');
   const links = [
     // the page's own order (Ivan Vajda, 2 Dec 2026: "O projekte, História, Lokalita")
+    ...(GALLERY_MENU ? [{ href: `${base}#galeria`, label: t.nav.gallery }] : []),
     { href: `${base}#projekt`, label: t.nav.project },
     { href: `${base}#historia`, label: t.nav.history },
     { href: `${base}#lokalita`, label: t.nav.location },

@@ -10,7 +10,7 @@ type Faq = { q: string; a: string | null };
 type FaqGroup = { title: string; items: Faq[] };
 
 export type Content = {
-  nav: { project: string; location: string; history: string; offer: string; offerShort: string; menu: string; close: string };
+  nav: { gallery: string; project: string; location: string; history: string; offer: string; offerShort: string; menu: string; close: string };
   hero: { lead: string; cta: string; more: string; moreShort: string; h1: string; imageAlt: string };
   gallery: { prev: string; next: string; zoom: string; close: string; imageAlt: string };
   about: { title: string; text: string; text2?: string; stat: [string, string, string] }; // text2: a second paragraph (so far only in the proposal)
@@ -55,7 +55,7 @@ export type Content = {
 // Slovak: the texts Jano approved on 3 Dec 2026 (the review's proposal with his own edits from /porovnanie).
 // FAQ sums and dates come from the contract drafts of 16 Nov 2026 - compare with the signed versions before the launch.
 const SK: Content = {
-  nav: { project: 'O projekte', location: 'Lokalita', history: 'História', offer: 'Ponuka', offerShort: 'Ponuka', menu: 'Menu', close: 'Zavrieť' },
+  nav: { gallery: 'Galéria', project: 'O projekte', location: 'Lokalita', history: 'História', offer: 'Ponuka', offerShort: 'Ponuka', menu: 'Menu', close: 'Zavrieť' },
   hero: {
     lead: 'Loftové ateliéry a byty v novej štvrti Petržalky. Industriálna architektúra Heinricha Ziegera zo začiatku 20. storočia sa vracia v novej podobe.',
     cta: 'Pozrieť ponuku',
@@ -276,7 +276,7 @@ const SK: Content = {
 
 // English and German: translated on 3 Dec 2026 from the Slovak texts approved that day - to be proofread by a native speaker.
 const EN: Content = {
-  nav: { project: 'The project', location: 'Location', history: 'History', offer: 'Offer', offerShort: 'Offer', menu: 'Menu', close: 'Close' },
+  nav: { gallery: 'Gallery', project: 'The project', location: 'Location', history: 'History', offer: 'Offer', offerShort: 'Offer', menu: 'Menu', close: 'Close' },
   hero: {
     lead: 'Loft studios and apartments in a new quarter of Petržalka. Heinrich Zieger\'s industrial architecture from the early 20th century returns in a new form.',
     cta: 'See the offer',
@@ -494,7 +494,7 @@ const EN: Content = {
 };
 
 const DE: Content = {
-  nav: { project: 'Das Projekt', location: 'Lage', history: 'Geschichte', offer: 'Angebot', offerShort: 'Angebot', menu: 'Menü', close: 'Schließen' },
+  nav: { gallery: 'Galerie', project: 'Das Projekt', location: 'Lage', history: 'Geschichte', offer: 'Angebot', offerShort: 'Angebot', menu: 'Menü', close: 'Schließen' },
   hero: {
     lead: 'Loft-Ateliers und Wohnungen in einem neuen Viertel von Petržalka. Die Industriearchitektur von Heinrich Zieger vom Anfang des 20. Jahrhunderts kehrt in neuer Gestalt zurück.',
     cta: 'Zum Angebot',

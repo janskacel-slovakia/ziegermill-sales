@@ -6,6 +6,7 @@ import "./globals.css";
 import { CF_ANALYTICS_TOKEN, DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL, isProductionHost } from "./lib/site";
 
 // 2. Configure Lato (Body Font)
+import { FIT_SCREEN } from './_site/fit';
 const lato = Lato({
   subsets: ["latin", "latin-ext"], // latin-ext is crucial for Slovak characters (ľ, š, č, ť, ž, ý, á, í, é)
   weight: ["300", "400", "700"],
@@ -21,8 +22,9 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+// With FIT_SCREEN the zoom also follows the window's height (height / 760), so a low, wide window is enlarged less.
 // Sets --zm-zoom (window width / 1440, between 1 and 1920 / 1440) and its inverse --zm-unzoom, before the first paint and on resize.
-const ZOOM_SCRIPT = "(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;var z=Math.min(Math.max(w/1440,1),1920/1440);d.style.setProperty('--zm-zoom',String(z));d.style.setProperty('--zm-unzoom',String(1/z))}s();window.addEventListener('resize',s)})()";
+const ZOOM_SCRIPT = "(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;var q=w/1440;" + (FIT_SCREEN ? "q=Math.min(q,window.innerHeight/760);" : "") + "var z=Math.min(Math.max(q,1),1920/1440);d.style.setProperty('--zm-zoom',String(z));d.style.setProperty('--zm-unzoom',String(1/z))}s();window.addEventListener('resize',s)})()";
 
 // Titles, descriptions and link previews (each page adds its own title and address). Search engines are let in only on
 // ziegermill.sk; on the test addresses every page says "noindex".
