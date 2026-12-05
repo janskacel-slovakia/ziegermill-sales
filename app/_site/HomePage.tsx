@@ -9,6 +9,7 @@ import Header, { OFFER_URL } from './Header';
 import Footer from './Footer';
 import Faq from './Faq';
 import Gallery from './Gallery';
+import type { SiteMedia, VisualMedia } from '../lib/media';
 import LocationMap from './LocationMap';
 import { OFFER_3D_URL } from './OfferHead';
 
@@ -33,7 +34,12 @@ function HistoryPhoto({ side, className = '' }: { side: 'left' | 'right'; classN
 const year = 'font-bold leading-[1.1] text-white text-[44px] lg:text-[72px]';
 
 // Figma "v3" (desktop 1440) and "HP Mobile - 402w".
-export default function HomePage() {
+const pic = (v: VisualMedia) => ({ src: v.mid, srcSet: `${v.thumb} 480w, ${v.mid} ${Math.round(v.w / 2)}w, ${v.img} ${v.w}w`, thumb: v.thumb });
+
+// site: the pictures Jano ticked in the Studio for the home page's places (app/lib/media.ts); a place with nothing ticked keeps its own file.
+export default function HomePage({ site }: { site?: SiteMedia | null }) {
+  const hero = site?.hero ? pic(site.hero) : { src: HERO_IMAGE, srcSet: undefined };
+  const model = site?.model ? pic(site.model) : { src: MODEL_IMAGE, srcSet: undefined };
   const { t, href } = useLang();
   const selector = href(OFFER_3D_URL); // the 3D inside the site, not the bare selector (Jano, 3 Dec 2026)
 
@@ -47,7 +53,7 @@ export default function HomePage() {
           <div className="zm-fit-hero relative hidden h-[974px] lg:block">
             <img src="/site/hero-pattern.svg" alt="" className="absolute inset-0 size-full" />
             <img src="/site/hero-logo.svg" alt="" className="absolute left-0 top-[43px] w-[46.77%]" />
-            <img src={HERO_IMAGE} alt={t.hero.imageAlt} className="zm-fit-hero-img absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover object-[78%_50%]" />
+            <img src={hero.src} srcSet={hero.srcSet} sizes="45vw" alt={t.hero.imageAlt} className="zm-fit-hero-img absolute left-[53.23%] top-[34px] h-[776px] w-[44.47%] object-cover object-[78%_50%]" />
             <div className="absolute left-[2.87%] top-[354px] min-h-[275px] w-[43.1%] bg-zm-orange px-[31px] pb-[33px] pt-[26px]">
               <p className="text-[24px] font-bold leading-none">{t.hero.lead}</p>
               <div className="mt-6 flex items-center justify-between gap-6">
@@ -61,7 +67,7 @@ export default function HomePage() {
             <div className="relative h-[507px]">
               <img src="/site/hero-pattern-m.svg" alt="" className="absolute inset-x-0 top-0 h-[441px] w-full" />
               <img src="/site/hero-logo.svg" alt="" className="absolute left-0 top-[22px] w-full" />
-              <img src={HERO_IMAGE} alt="" className="absolute -right-[10px] left-[53px] top-[202px] h-[305px] w-[calc(100%-43px)] object-cover object-[70%_45%]" />
+              <img src={hero.src} srcSet={hero.srcSet} sizes="100vw" alt="" className="absolute -right-[10px] left-[53px] top-[202px] h-[305px] w-[calc(100%-43px)] object-cover object-[70%_45%]" />
             </div>
             <div className="px-[10px]">
               <p className="mt-10 text-[20px] font-bold leading-none">{t.hero.lead}</p>
@@ -73,7 +79,7 @@ export default function HomePage() {
 
         {/* Gallery */}
         <section id="galeria" aria-label="Galéria" className="mx-auto mt-[52px] max-w-[1440px] scroll-mt-[68px] lg:mt-[30px] lg:scroll-mt-[86px] lg:px-6">
-          <Gallery images={GALLERY} alt={t.gallery.imageAlt} />
+          <Gallery images={site?.gallery.length ? site.gallery.map(pic) : GALLERY} alt={t.gallery.imageAlt} />
           <p className="px-5 pt-3 text-[13px] leading-[1.4] opacity-80 lg:px-0">{t.offer.visualNote}</p>
         </section>
 
@@ -165,7 +171,7 @@ export default function HomePage() {
             <p className={`${lead} max-w-[332px]`}><Rich text={t.model.text} /></p>
           </div>
           <div className="relative h-[700px] lg:-mr-6 lg:h-[868px] zm-fit-h">
-            <img src={MODEL_IMAGE} alt={t.model.imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+            <img src={model.src} srcSet={model.srcSet} sizes="(min-width: 1024px) 50vw, 100vw" alt={t.model.imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-black/55 to-transparent lg:hidden" />
             <h2 className="absolute inset-x-5 top-10 text-center text-[40px] font-bold uppercase leading-[1.1] tracking-[-1.2px] text-white lg:hidden">
               {t.model.title[0]} {t.model.title[1]}

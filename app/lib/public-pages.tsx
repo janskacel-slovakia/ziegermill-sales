@@ -8,7 +8,7 @@ import { content, type Lang } from '../_site/content';
 import { area, layoutOf, orientationLong, price, unitName, walkName } from '../_site/offer-format';
 import { pathFor, toLang } from '../_site/paths';
 import { getPublicUnits } from './units';
-import { getUnitMedia } from './media';
+import { getSiteMedia, getUnitMedia } from './media';
 import { META, SITE_NAME, SITE_URL, jsonLd, pageMeta } from './site';
 
 // The public pages, once for every language: app/page.tsx, app/cennik/... (Slovak) and app/[lang]/... (English, German)
@@ -26,7 +26,8 @@ const abs = (lang: Lang, path: string) => `${SITE_URL}${pathFor(lang, path)}`;
 // --- homepage (Figma "v3" and "HP Mobile - 402w": app/_site/HomePage.tsx) ---
 export const homeMeta = (lang: Lang): Metadata => pageMeta({ path: '/', lang });
 
-export function HomeView({ lang }: { lang: Lang }) {
+export async function HomeView({ lang }: { lang: Lang }) {
+  const site = await getSiteMedia();
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -43,7 +44,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(data)} />
-      <HomePage />
+      <HomePage site={site} />
     </>
   );
 }

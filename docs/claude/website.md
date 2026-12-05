@@ -323,3 +323,11 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   `zm-fit-*` rules at the end of `globals.css` cap hero, gallery, "37 ateliérov" box, map and 3D picture to the window height
   (desktop layout only), História's top padding 187 -> 96 px, the map's card sits higher. História's text is still longer than a screen.
 - `GALLERY_MENU`: `t.nav.gallery` (Galéria / Gallery / Galerie), first in the menu, to `#galeria` (the home gallery section).
+
+## 5 Dec: the manifest's places (Studio f5b3255; Fable's call: unit_page, home_gallery, home_hero, home_model)
+- `app/lib/media.ts`: every picture carries `places`; `getSiteMedia()` reads the top-level `site` (`home_gallery` ordered,
+  `home_hero`, `home_model` one each). `HomeView` passes it to `HomePage`; a place with nothing ticked keeps its own file
+  (`/hero.jpg`, `GALLERY`, `/gallery-4.jpg`), so nothing changes until the manifest with `site` is on R2.
+- Unit page: the slider shows the pictures ticked for `unit_page` (older manifest: the 4:3 ones, else all), first = main; its box
+  is a square below 1024 px (was a 362 px strip) so the 1:1 crop holds. Home pictures keep their focal points (hero 78 % / 50 %).
+- Tested with a made-up local manifest (gallery order, hero, 3D picture, unit slider "1 / 2", square at 768); not yet with real pictures.

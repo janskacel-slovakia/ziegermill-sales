@@ -98,7 +98,9 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
   const ownImage = unit ? UNIT_IMAGE[unit.id] : undefined;
   // pictures made for this box ("detail", 4:3) when the Studio has any, else whatever is ticked there, cut to the box
   const all = unit ? media?.visuals ?? [] : [];
-  const shots = all.some((v) => v.shape === 'detail') ? all.filter((v) => v.shape === 'detail') : all;
+  // the pictures ticked for this place ("unit_page", 5 Dec 2026); an older manifest without places: the 4:3 ones, else all
+  const placed = all.filter((v) => v.places.includes('unit_page'));
+  const shots = placed.length ? placed : all.some((v) => v.shape === 'detail') ? all.filter((v) => v.shape === 'detail') : all;
   const at = shots.length ? shot % shots.length : 0;
   const intro = unit && kind ? {
     title: o.intro[kind].title,
@@ -212,7 +214,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
               )}
             </div>
             {shots.length ? (
-              <div className="relative -mx-5 mt-8 h-[362px] w-[calc(100%+40px)] lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:h-[708px] lg:w-[49.17%]">
+              <div className="relative -mx-5 mt-8 aspect-square w-[calc(100%+40px)] lg:absolute lg:left-[50.83%] lg:right-0 lg:top-[104px] lg:mx-0 lg:mt-0 lg:aspect-auto lg:h-[708px] lg:w-[49.17%]">
                 <img key={shots[at].img} src={shots[at].mid} srcSet={`${shots[at].thumb} 480w, ${shots[at].mid} 1200w, ${shots[at].img} ${shots[at].w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
                   alt={[name, shots[at].room].filter(Boolean).join(' – ')} loading="lazy" decoding="async" className="size-full object-cover" />
                 {shots.length > 1 && (

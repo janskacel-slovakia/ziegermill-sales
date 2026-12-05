@@ -6,7 +6,10 @@ import { useLang } from './lang';
 
 // Figma homepage gallery: one large render, arrows and the thumbnail strip. The zoom square and the large view are
 // out (Jano, 3 Dec 2026: "stačia šípky, nebudeme otvárať väčšie obrázky"); on phones: swipe or the thumbnails.
-export default function Gallery({ images, alt }: { images: string[]; alt: string }) {
+// A picture is a file's address, or (from the Studio's manifest) its sizes: src with srcSet, and its own thumb.
+export type GalleryImage = string | { src: string; srcSet?: string; thumb?: string };
+export default function Gallery({ images: given, alt }: { images: GalleryImage[]; alt: string }) {
+  const images = given.map((g) => (typeof g === 'string' ? { src: g, srcSet: undefined, thumb: g } : { src: g.src, srcSet: g.srcSet, thumb: g.thumb ?? g.src }));
   const { t } = useLang();
   const [index, setIndex] = useState(0);
   const touch = useRef<number | null>(null);
@@ -35,8 +38,8 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
 
   return (
       <div className="zm-fit-h relative h-[550px] overflow-hidden lg:h-[800px]" {...swipe}>
-        {images.map((src, i) => (
-          <img key={src} src={src} alt={`${alt} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+        {images.map(({ src, srcSet }, i) => (
+          <img key={src} src={src} srcSet={srcSet} sizes={srcSet ? '100vw' : undefined} alt={`${alt} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
             className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${i === index ? 'opacity-100' : 'opacity-0'}`} />
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black/40 lg:hidden" />
@@ -45,11 +48,11 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
         {arrow('next', 'absolute right-8 top-1/2 hidden -translate-y-1/2 lg:flex')}
 
         <ul className="absolute bottom-[63px] left-0 flex max-w-full gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:bottom-8 lg:left-auto lg:right-[30px] lg:max-w-[664px] lg:px-0">
-          {images.map((src, i) => (
+          {images.map(({ src, thumb }, i) => (
             <li key={src} className="shrink-0">
               <button type="button" onClick={() => setIndex(i)} aria-label={`${i + 1} / ${n}`} aria-current={i === index}
                 className={`relative block size-[52px] lg:size-[104px] ${i === index ? 'outline-3 -outline-offset-3 outline-zm-orange lg:outline-5 lg:-outline-offset-5' : ''}`}>
-                <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                <img src={thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
               </button>
             </li>
           ))}
