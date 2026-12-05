@@ -344,3 +344,12 @@ Moved out of CLAUDE.md on 25 Nov 2026 (Jano: save tokens). Read this before work
   selector kept; Safari / Firefox report nothing and reload as before). Tested with the Studio's selector page
   (`NEXT_PUBLIC_SELECTOR_URL=http://127.0.0.1:8790/walk/selector/index.html`): A01 -> "Prejsť sa bytom" -> walk over the selector,
   address `/cennik/A01/3d`; Back -> the same selector frame at once, A01 still selected. Waits for the selector's R2 publish.
+
+## 5 Dec: the floor plan's scale bar is drawn by the page (Fable from Jano's shot web_1205_plan_scale_bar_cut_move_to_buttons.png)
+- `app/_site/PlanScale.tsx`: an SVG bar (0-1-2-... m, at most 5, as many as fit) right of the plan's buttons on desktop and
+  bottom-left in the large view; length from the picture as shown (ResizeObserver) and the manifest's `plan.m_per_px`
+  (metres per pixel of `plan.img` at its `w`; `PlanMedia.mPerPx`). No field = no bar. Phones: only in the large view.
+- The old bar's cut numbers were in the file itself (0-5 cut by the picture's bottom edge, "m" at its right edge), not the box.
+- Tested with a made-up manifest: scale taken from the picture's own bar (5 m = 1150 px of 1308) gives the same length on the
+  page (265.3 px both) and 4.83 m for the atelier's inner width. To prove again with the Studio's real `m_per_px`.
+- Same day: with FIT_SCREEN the home page's 3D picture no longer runs 24 px past the page's right edge (`zm-fit-edge`).

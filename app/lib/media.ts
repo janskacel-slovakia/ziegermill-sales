@@ -8,7 +8,8 @@
 // against the Studio: http://127.0.0.1:8790/media/units.json (add ?all=1 to see the pictures not ticked yet).
 
 export type Shape = 'detail' | 'wide' | 'square' | 'portrait' | 'free';
-export type PlanMedia = { img: string; thumb: string; pdf: string | null; w: number; h: number };
+// mPerPx: the metres one pixel of `img` stands for (manifest "m_per_px", 5 Dec 2026); without it the page draws no scale bar
+export type PlanMedia = { img: string; thumb: string; pdf: string | null; w: number; h: number; mPerPx: number | null };
 export type VisualMedia = { id: string; img: string; mid: string; thumb: string; w: number; h: number; shape: Shape; room: string; cover: boolean; places: string[] };
 // The site's own places (5 Dec 2026, top-level "site" of the manifest): the home page's gallery (ordered), its hero and its 3D picture.
 export type SiteMedia = { gallery: VisualMedia[]; hero: VisualMedia | null; model: VisualMedia | null };
@@ -59,7 +60,8 @@ export async function getUnitMedia(unitId: string): Promise<UnitMedia | null> {
   const p = u.plan && typeof u.plan === 'object' ? u.plan : null;
   const planImg = p ? url(p.img) : '';
   const plan: PlanMedia | null = p && planImg && size(p.w) && size(p.h)
-    ? { img: planImg, thumb: url(p.thumb) || planImg, pdf: url(p.pdf) || null, w: size(p.w), h: size(p.h) } : null;
+    ? { img: planImg, thumb: url(p.thumb) || planImg, pdf: url(p.pdf) || null, w: size(p.w), h: size(p.h),
+      mPerPx: typeof p.m_per_px === 'number' && p.m_per_px > 0 && p.m_per_px < 1 ? p.m_per_px : null } : null;
 
   // Jano's order from the Studio (first = the main picture); an older manifest marks it with "cover"
   const visuals = list(u.visuals);

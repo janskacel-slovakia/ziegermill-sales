@@ -76,4 +76,6 @@ html { scroll-behavior: smooth; }
   .zm-fit .zm-fit-history { padding-top: 96px; }
   .zm-fit .zm-fit-map { max-height: calc(100svh / var(--zm-zoom, 1) - 70px); min-height: 640px; }
   .zm-fit .zm-fit-card { margin-top: 40px; gap: 40px; }
+  /* the 3D picture ends at the page's right edge like the other sections (Jano, 5 Dec: "aligned ... to the blue button"); the design let it run 24 px further, to the window's edge */
+  .zm-fit .zm-fit-edge { margin-right: 0; }
 }

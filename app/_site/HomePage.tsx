@@ -170,7 +170,7 @@ export default function HomePage({ site }: { site?: SiteMedia | null }) {
             <h2 className={h2}>{t.model.title[0]}<br />{t.model.title[1]}</h2>
             <p className={`${lead} max-w-[332px]`}><Rich text={t.model.text} /></p>
           </div>
-          <div className="relative h-[700px] lg:-mr-6 lg:h-[868px] zm-fit-h">
+          <div className="relative h-[700px] lg:-mr-6 lg:h-[868px] zm-fit-h zm-fit-edge">
             <img src={model.src} srcSet={model.srcSet} sizes="(min-width: 1024px) 50vw, 100vw" alt={t.model.imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-x-0 top-0 h-[260px] bg-gradient-to-b from-black/55 to-transparent lg:hidden" />
             <h2 className="absolute inset-x-5 top-10 text-center text-[40px] font-bold uppercase leading-[1.1] tracking-[-1.2px] text-white lg:hidden">

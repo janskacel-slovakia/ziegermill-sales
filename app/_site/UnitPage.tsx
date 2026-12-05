@@ -8,6 +8,7 @@ import Header, { OFFER_URL } from './Header';
 import Footer from './Footer';
 import { badge } from './OfferTable';
 import type { UnitMedia } from '../lib/media';
+import PlanScale from './PlanScale';
 import { area, hasDetail, layoutOf, orientationLong, price, unitName, useUnits, walkUrl, type Unit } from './offer';
 
 // The second section is the unit's own (Jano, 3 Dec 2026): a text put together from its data by its type, and its own
@@ -32,6 +33,8 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
   // the page is as before: "Pôdorys pripravujeme" and the type's render.
   const plan = media?.plan ?? null;
   const [large, setLarge] = useState(false); // the plan's large view
+  const planImg = useRef<HTMLImageElement>(null);
+  const planLarge = useRef<HTMLImageElement>(null);
   const [shot, setShot] = useState(0);
   useEffect(() => {
     if (!large) return;
@@ -136,7 +139,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
                   {plan ? (
                     <button type="button" onClick={() => setLarge(true)} aria-label={`${o.planZoom}: ${name}`} title={o.planZoom}
                       className="absolute inset-x-3 bottom-[84px] top-3 cursor-zoom-in focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black lg:inset-x-8 lg:bottom-[120px] lg:top-8">
-                      <img src={plan.thumb} srcSet={`${plan.thumb} 480w, ${plan.img} ${plan.w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
+                      <img ref={planImg} src={plan.thumb} srcSet={`${plan.thumb} 480w, ${plan.img} ${plan.w}w`} sizes="(min-width: 1024px) 50vw, 100vw"
                         width={plan.w} height={plan.h} alt={`${o.plan} – ${name}`} decoding="async" className="size-full object-contain" />
                     </button>
                   ) : (
@@ -154,6 +157,7 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
                         <img src="/site/send.svg" alt="" width={22} height={22} className="size-[22px]" />
                       </button>
                     </div>
+                    {plan?.mPerPx && <PlanScale image={planImg} w={plan.w} h={plan.h} mPerPx={plan.mPerPx} className="ml-6 hidden flex-1 lg:block" />}
                   </div>
                   <p role="status" className={`absolute bottom-[84px] right-5 bg-zm-dark px-3 py-2 text-[14px] text-white lg:bottom-[115px] lg:left-12 lg:right-auto ${copied ? '' : 'hidden'}`}>{copied ? o.copied : ''}</p>
                 </div>
@@ -240,8 +244,13 @@ export default function UnitPage({ id, initial, media }: { id: string; initial?:
       {plan && large && (
         <div role="dialog" aria-modal="true" aria-label={`${o.plan} – ${name}`} onClick={() => setLarge(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 lg:p-10">
-          <img src={plan.img} width={plan.w} height={plan.h} alt={`${o.plan} – ${name}`} onClick={(e) => e.stopPropagation()}
+          <img ref={planLarge} src={plan.img} width={plan.w} height={plan.h} alt={`${o.plan} – ${name}`} onClick={(e) => e.stopPropagation()}
             className="max-h-full max-w-full bg-white object-contain" />
+          {plan.mPerPx && (
+            <div onClick={(e) => e.stopPropagation()} className="absolute bottom-3 left-3 w-[min(420px,calc(100%-24px))] bg-white px-3 pt-3 lg:bottom-6 lg:left-6">
+              <PlanScale image={planLarge} w={plan.w} h={plan.h} mPerPx={plan.mPerPx} />
+            </div>
+          )}
           <button type="button" autoFocus onClick={() => setLarge(false)} aria-label={o.planClose} title={o.planClose}
             className="absolute right-3 top-3 flex size-[52px] items-center justify-center bg-white text-[28px] leading-none text-zm-dark hover:bg-zm-neutral focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white lg:right-6 lg:top-6">×</button>
         </div>
